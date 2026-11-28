@@ -32,9 +32,9 @@ export const TRENDYOL = 'https://www.trendyol.com/magaza/vaelo-accessories-appar
 const kes = (t, n = 155) => t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n - 1)).replace(/[,;:]$/, '') + '…';
 function metaYaz(p, name) {
   if (isWatch(p)) return kes(`VAELO ${name}: quartz mekanizma, 5 ATM su geçirmez, 2 yıl garantili saat. Ücretsiz kargo, 14 gün iade.`);
-  if (isKadin(p)) return kes(`VAELO ${name}: kadın ${(kadinTur(p.name) || 'giyim').toLocaleLowerCase('tr-TR')}. Ücretsiz kargo, 14 gün içinde ücretsiz iade ve beden değişimi.`);
+  if (isKadin(p)) return kes(`VAELO ${name}: kadın ${(kadinTur(p.name) || 'giyim').toLocaleLowerCase('tr-TR')}. Ücretsiz kargo, 14 gün içinde iade ve beden değişimi.`);
   if (isHoodie(p.name)) return kes(`VAELO ${name}: %100 şardonlu pamuk, 380 GSM, oversize kapşonlu sweatshirt. S–XXL beden, ücretsiz kargo, 14 gün iade ve değişim.`);
-  return kes(`VAELO ${name}: premium ${kindLow(p.name)}, oversize kalıp, S–XXL beden. Ücretsiz kargo, 14 gün içinde ücretsiz iade ve beden değişimi.`);
+  return kes(`VAELO ${name}: premium ${kindLow(p.name)}, oversize kalıp, S–XXL beden. Ücretsiz kargo, 14 gün içinde iade ve beden değişimi.`);
 }
 // Kategori sayfaları (Google'da "kapşonlu sweatshirt" / "sweatshirt" aramaları için)
 const KATEGORILER = [
@@ -43,19 +43,19 @@ const KATEGORILER = [
     aciklama: 'VAELO kapşonlu sweatshirt modelleri: %100 şardonlu pamuk, 380 GSM yüksek gramaj, oversize kalıp. S–XXL beden, ücretsiz kargo, 14 gün iade.',
     metin: ['VAELO kapşonlu sweatshirtler, günlük rahatlığı premium bir duruşla buluşturmak için tasarlandı. Tüm modellerde %100 şardonlu pamuk ve 380 GSM yüksek gramajlı (heavyweight) kumaş kullanılır; içi yumuşak, dışı formunu koruyan bir doku sunar.',
       'Oversize kalıp omuzlarda rahat, bedende dengeli bir siluet verir. Signature Premium serisi sade ve zamansız V monogramıyla, Street Division serisi ise şehir stilini yansıtan grafik baskılarıyla öne çıkar. Logolar ve desenler baskıdır; ters çevirip düşük sıcaklıkta yıkandığında solma ya da çatlama yapmaz.',
-      'Tüm siparişlerde kargo ücretsizdir. Teslimattan itibaren 14 gün içinde ücretsiz iade ve beden değişimi yapılabilir. Bedeninizden emin değilseniz <a href="/rehber/kaliteli-kapsonlu-sweatshirt-nasil-secilir.html">kapşonlu sweatshirt seçim rehberimize</a> göz atın.'] },
+      'Tüm siparişlerde kargo ücretsizdir. Teslimattan itibaren 14 gün içinde iade ve beden değişimi yapılabilir. Bedeninizden emin değilseniz <a href="/rehber/kaliteli-kapsonlu-sweatshirt-nasil-secilir.html">kapşonlu sweatshirt seçim rehberimize</a> göz atın.'] },
   { dosya: 'sweatshirt.html', ad: 'Sweatshirt', sec: (p) => !isWatch(p) && !isKadin(p) && !isHoodie(p.name) && /sweat/i.test(p.name),
     baslik: 'Sweatshirt Modelleri – Oversize Premium Sweatshirt | VAELO',
     aciklama: 'VAELO sweatshirt modelleri: oversize kalıp, yumuşak dokulu kumaş, sade V monogram. S–XXL beden, ücretsiz kargo, 14 gün iade ve değişim.',
     metin: ['VAELO sweatshirtler, kapüşonsuz sade formuyla hem günlük kombinlerde hem katmanlı giyimde rahatça kullanılabilecek temel parçalardır. Oversize kalıp, yumuşak dokulu kumaş ve göğüste küçük, zarif V monogram baskı.',
       'Siyah, lacivert ve beyaz renk seçenekleriyle her gardıroba uyum sağlar. Kapüşonlu modelleri arıyorsanız <a href="/kapsonlu-sweatshirt.html">kapşonlu sweatshirt koleksiyonumuza</a> göz atın.',
-      'Tüm siparişlerde kargo ücretsizdir. Teslimattan itibaren 14 gün içinde ücretsiz iade ve beden değişimi yapılabilir.'] },
+      'Tüm siparişlerde kargo ücretsizdir. Teslimattan itibaren 14 gün içinde iade ve beden değişimi yapılabilir.'] },
   { dosya: 'tisort.html', ad: 'Tişört', sec: (p) => !isWatch(p) && !isKadin(p) && /ti[sş][oö]rt/i.test(p.name),
     baslik: 'Oversize Tişört Modelleri – Premium Pamuk Tişört | VAELO',
     aciklama: 'VAELO oversize tişört modelleri: %100 pamuk, sade V monogram ve grafik baskılı seçenekler. S–XXL beden, ücretsiz kargo, 14 gün iade.',
     metin: ['VAELO tişörtler, %100 pamuklu yumuşak kumaşı ve rahat oversize kalıbıyla gardırobun en çok kullanılan parçası olmak için tasarlandı.',
       'Signature Premium serisinde sade V monogram, Street Division serisinde şehir stilini yansıtan grafik baskılar bulunur. Üzerine bir <a href="/kapsonlu-sweatshirt.html">kapşonlu sweatshirt</a> ekleyerek katmanlı kombinler oluşturabilirsiniz.',
-      'Tüm siparişlerde kargo ücretsizdir. Siparişler 4–7 iş günü içinde teslim edilir; 14 gün içinde ücretsiz iade ve beden değişimi yapılabilir.'] },
+      'Tüm siparişlerde kargo ücretsizdir. Siparişler 4–7 iş günü içinde teslim edilir; 14 gün içinde iade ve beden değişimi yapılabilir.'] },
   { dosya: 'kol-saati.html', ad: 'Kol Saati', sec: isWatch,
     baslik: 'Kol Saati Modelleri – Erkek ve Kadın Saat | VAELO',
     aciklama: 'VAELO kol saati modelleri: Günlük, Signature ve Kadın serileri. Quartz mekanizma, 5 ATM su geçirmezlik, 2 yıl garanti, ücretsiz kargo.',
@@ -67,7 +67,7 @@ const KATEGORILER = [
     aciklama: 'VAELO kadın giyim koleksiyonu: elbise, manto, kaban, ceket, etek, gömlek ve takım modelleri. Ücretsiz kargo, 14 gün iade ve beden değişimi.',
     metin: ['VAELO kadın koleksiyonu; elbiseden mantoya, ceketten eteğe kadar her sezonun sade ve şık parçalarını bir araya getirir. Modeller, günlük kullanımda da özel davetlerde de rahatça kombinlenebilecek şekilde seçildi.',
       'Koleksiyonda elbise, manto, kaban, trençkot, ceket, hırka, kazak, gömlek, pantolon, etek ve takım modelleri bulunur. Kombininizi tamamlamak için <a href="/kol-saati.html">kadın saat modellerimize</a> de göz atabilirsiniz.',
-      'Tüm siparişlerde kargo ücretsizdir. Siparişler 4–7 iş günü içinde teslim edilir; 14 gün içinde ücretsiz iade ve beden değişimi yapılabilir.'] },
+      'Tüm siparişlerde kargo ücretsizdir. Siparişler 4–7 iş günü içinde teslim edilir; 14 gün içinde iade ve beden değişimi yapılabilir.'] },
 ];
 // Rehber (blog) yazıları — sitemap'e eklenir
 const REHBER = ['kaliteli-kapsonlu-sweatshirt-nasil-secilir', 'kol-saati-secerken-nelere-dikkat-edilmeli', 'oversize-sweatshirt-nasil-kombinlenir', 'kadin-saat-modelleri-nasil-secilir', 'kislik-kaban-ve-mont-nasil-secilir', 'sweatshirt-nasil-yikanir'];
@@ -260,7 +260,7 @@ fbq('track', 'ViewContent', { content_ids: ['${esc(p.id)}'], content_type: 'prod
     <p class="cat" lang="en">${isKadin(p) ? esc('VAELO Kadın · ' + (KGRUP[p.grup] || kind(p.name))) : isWatch(p) ? esc('VAELO Saat · ' + (GRUP[p.grup] || 'Koleksiyon')) : esc(/street/i.test(p.category || '') ? 'VAELO // Street Division' : 'Signature Premium') + ' · ' + kind(p.name)}</p>
     <h1>VAELO ${esc(name)}</h1>
     <p class="price">₺${fmt(p.price)}<small>KDV dahil</small></p>
-    <p class="hizli"><span>Ücretsiz kargo</span><span>14 gün ücretsiz iade${isWatch(p) ? '' : ' · değişim'}</span><span>${isWatch(p) ? '2 yıl garanti' : 'PayTR güvenli ödeme'}</span></p>
+    <p class="hizli"><span>Ücretsiz kargo</span><span>14 gün iade${isWatch(p) ? '' : ' · değişim'}</span><span>${isWatch(p) ? '2 yıl garanti' : 'PayTR güvenli ödeme'}</span></p>
     ${p.rozet ? `<p style="color:#d11a1a;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:6px 0 0">${esc(p.rozet)}</p>` : ''}
     ${paketNotu(p)}
     ${colorHtml}
@@ -268,12 +268,12 @@ fbq('track', 'ViewContent', { content_ids: ['${esc(p.id)}'], content_type: 'prod
     ${sizeTable(p.name)}
     ${p.tukendi ? `<p class="buy" style="opacity:.45;cursor:not-allowed">Sold Out</p>` : `<a class="buy" href="/#${back(p)}" rel="noopener">Satın Al</a>`}
     <a class="wa" href="https://wa.me/905513708320?text=${encodeURIComponent('Merhaba, VAELO ' + name + ' hakkında bilgi almak istiyorum.')}" target="_blank" rel="noopener">Bize Ulaşın</a>
-    ${isKadin(p) ? `<details class="note"><summary>Kargo, iade ve ödeme detayları</summary>Ödeme PayTR güvencesiyle yapılır. Tüm siparişlerde kargo ücretsiz. Siparişler 4–7 iş günü içinde kargoya verilir. Teslimattan itibaren 14 gün içinde iade talebi oluşturabilirsiniz, iade kargosu ücretsizdir; ürün bize ulaştıktan sonra incelenir, kullanılmamış, yıkanmamış ve etiketi sökülmemişse iade onaylanır. 14 gün içinde beden değişimi de yapılabilir. <a href="/iade-degisim.html">İade Politikası</a> · <a href="/mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a></details>` : isWatch(p) ? `<details class="note"><summary>Kargo, iade ve ödeme detayları</summary>Ödeme PayTR güvencesiyle yapılır. Tüm siparişlerde kargo ücretsiz. Saatler sınırlı sayıda ve siparişinize özel hazırlanır; teslimat süresi 4–7 iş günüdür. Hediye olacaksa yetişmesi gereken tarihi bize iletebilirsiniz. Teslimattan itibaren 14 gün içinde iade talebi oluşturabilirsiniz, iade kargosu ücretsizdir; ürün bize ulaştıktan sonra incelenir, kullanılmamış ve orijinal durumundaysa iade onaylanır. <a href="/iade-degisim.html">İade Politikası</a> · <a href="/mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a></details>` : `<details class="note"><summary>Kargo, iade ve ödeme detayları</summary>Ödeme PayTR güvencesiyle yapılır. Tüm siparişlerde kargo ücretsiz. Siparişler 4–7 iş günü içinde kargoya verilir. Ürünler siparişe özel üretilir. Teslimattan itibaren 14 gün içinde iade talebi oluşturabilirsiniz, iade kargosu ücretsizdir; ürün bize ulaştıktan sonra incelenir, kullanılmamış, yıkanmamış ve etiketi sökülmemişse iade onaylanır. 14 gün içinde beden değişimi de yapılabilir. <a href="/iade-degisim.html">İade Politikası</a> · <a href="/mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a></details>`}
+    ${isKadin(p) ? `<details class="note"><summary>Kargo, iade ve ödeme detayları</summary>Ödeme PayTR güvencesiyle yapılır. Tüm siparişlerde kargo ücretsiz. Siparişler 4–7 iş günü içinde kargoya verilir. Teslimattan itibaren 14 gün içinde iade talebi oluşturabilirsiniz, iade kargo ücreti alıcıya aittir; ürün bize ulaştıktan sonra incelenir, kullanılmamış, yıkanmamış ve etiketi sökülmemişse iade onaylanır. 14 gün içinde beden değişimi de yapılabilir. <a href="/iade-degisim.html">İade Politikası</a> · <a href="/mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a></details>` : isWatch(p) ? `<details class="note"><summary>Kargo, iade ve ödeme detayları</summary>Ödeme PayTR güvencesiyle yapılır. Tüm siparişlerde kargo ücretsiz. Saatler sınırlı sayıda ve siparişinize özel hazırlanır; teslimat süresi 4–7 iş günüdür. Hediye olacaksa yetişmesi gereken tarihi bize iletebilirsiniz. Teslimattan itibaren 14 gün içinde iade talebi oluşturabilirsiniz, iade kargo ücreti alıcıya aittir; ürün bize ulaştıktan sonra incelenir, kullanılmamış ve orijinal durumundaysa iade onaylanır. <a href="/iade-degisim.html">İade Politikası</a> · <a href="/mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a></details>` : `<details class="note"><summary>Kargo, iade ve ödeme detayları</summary>Ödeme PayTR güvencesiyle yapılır. Tüm siparişlerde kargo ücretsiz. Siparişler 4–7 iş günü içinde kargoya verilir. Ürünler siparişe özel üretilir. Teslimattan itibaren 14 gün içinde iade talebi oluşturabilirsiniz, iade kargo ücreti alıcıya aittir; ürün bize ulaştıktan sonra incelenir, kullanılmamış, yıkanmamış ve etiketi sökülmemişse iade onaylanır. 14 gün içinde beden değişimi de yapılabilir. <a href="/iade-degisim.html">İade Politikası</a> · <a href="/mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a></details>`}
     <ul class="guven" style="list-style:none;padding:14px 16px;margin:16px 0;border:1px solid #DFDBD2;font-size:13px;line-height:1.9">
       <li>✓ TÜRKPATENT tescilli marka</li>
       <li>✓ Mağazamızdan 750+ müşteriye 15.000+ ürün teslim edildi · <a href="${TRENDYOL}" target="_blank" rel="noopener">Yorumlara bak</a></li>
       <li>✓ Gerçek kullanım videoları: <a href="https://www.instagram.com/vaeloaccessories" target="_blank" rel="noopener">@vaeloaccessories</a></li>
-      <li>✓ ${isWatch(p) ? '2 yıl garanti · ' : ''}Ücretsiz kargo · 14 gün ücretsiz iade${isWatch(p) ? '' : ' ve beden değişimi'}</li>
+      <li>✓ ${isWatch(p) ? '2 yıl garanti · ' : ''}Ücretsiz kargo · 14 gün iade${isWatch(p) ? '' : ' ve beden değişimi'}</li>
     </ul>
     <div class="desc">${descHtml(p.description)}</div>
     ${isKadin(p) ? '<div class="desc"><h3>Bakım</h3><ul><li>Ürünün iç etiketindeki yıkama ve bakım talimatına uyun.</li><li>Kaban, trençkot, deri ve süet ürünlerde kuru temizleme önerilir.</li></ul></div>' : isWatch(p) ? '<div class="desc"><h3>Bakım ve Kullanım</h3><ul><li>Kullanımdan sonra yumuşak ve kuru bir bezle silin.</li><li>Parfüm, kimyasal ürünler ve güçlü manyetik alanlardan uzak tutun.</li><li>Sert darbelere ve aşırı sıcağa maruz bırakmayın.</li></ul></div>' : '<div class="desc"><h3>Yıkama Talimatı</h3><ul><li>Ters çevirerek yıkayın.</li><li>En düşük sıcaklıkta (en fazla 30°C) ve en hassas programda yıkayın.</li><li>Ağartıcı kullanmayın, kurutma makinesine atmayın, baskının üzerine ütü yapmayın.</li><li>Bu şartlarda yıkandığında baskı solma, çatlama veya atma yapmaz.</li><li>Baskı güvencesi: Talimata uyduğunuz hâlde baskıda solma veya çatlama olursa ürünü inceleyip size çözüm sunuyoruz.</li></ul></div>'}
