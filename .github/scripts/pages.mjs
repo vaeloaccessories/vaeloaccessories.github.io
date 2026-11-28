@@ -372,11 +372,22 @@ console.log(list.length + ' ürün sayfası yazıldı');
 const COLORS = ['Beyaz', 'Siyah', 'Lacivert', 'Gri', 'Bej', 'Kahverengi', 'Yeşil', 'Kırmızı', 'Mavi', 'Pembe', 'Camel', 'Ekru', 'Haki', 'Bordo', 'Füme', 'Antrasit', 'Vizon'];
 const colorOf = (n) => COLORS.find((c) => new RegExp(c, 'i').test(n)) || '';
 const x = (s) => esc(String(s || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ''));
+// Google "açıklamaya renk, desen, malzeme ekleyin" uyarısı için (29 Kas 2026)
+const renkAd = (n) => colorOf(n) || ((String(n).split(/\s[–-]\s/)[1] || '').split('/')[0].trim());
+const MALZ = [[/%\s*100\s*pamuk|pamuk|şardon/i, 'Pamuk'], [/yün/i, 'Yün'], [/keten/i, 'Keten'], [/viskon/i, 'Viskon'], [/kaşe/i, 'Kaşe'], [/triko|örgü/i, 'Triko'], [/kadife/i, 'Kadife'], [/saten/i, 'Saten'], [/denim|jean/i, 'Denim'], [/(^|[\s(])deri([\s,.)]|$)/i, 'Deri'], [/polyester/i, 'Polyester']];
+const malzemeOf = (p) => isWatch(p) ? '' : ((MALZ.find(([re]) => re.test(p.name + ' ' + (p.description || ''))) || [0, ''])[1]);
+const desenOf = (p) => {
+  if (isWatch(p)) return '';
+  const t = p.name + ' ' + (p.description || '');
+  if (/çizgi/i.test(t)) return 'Çizgili'; if (/ekose/i.test(t)) return 'Ekose'; if (/puantiye/i.test(t)) return 'Puantiyeli';
+  if (/çiçek/i.test(t)) return 'Çiçekli'; if (/baskı|grafik|logo/i.test(t)) return 'Baskılı'; return 'Düz';
+};
 const items = [];
 for (const p of list) {
   const name = clean(p.name), imgs = (p.images || []).filter((u) => /^https:\/\//.test(u));
   if (!imgs.length) continue;
-  const desc = fixText(p.description).replace(/\s+/g, ' ').trim().slice(0, 4900) || `VAELO premium ${kindLow(p.name)}`;
+  const ozet = [renkAd(name) && 'Renk: ' + renkAd(name), desenOf(p) && 'Desen: ' + desenOf(p), malzemeOf(p) && 'Malzeme: ' + malzemeOf(p)].filter(Boolean).join(' · ');
+  const desc = ((ozet ? ozet + '. ' : '') + (fixText(p.description).replace(/\s+/g, ' ').trim() || `VAELO premium ${kindLow(p.name)}`)).slice(0, 4900);
   const title = (isKadin(p) ? `VAELO ${name} | Kadın ${kind(p.name)}` : isWatch(p) ? `VAELO ${name} | Şık Kol Saati` : `VAELO ${name.replace(/\bHoodie\b/i, 'Kapşonlu Sweatshirt Hoodie')} | Oversize Unisex`).slice(0, 150);
   for (const size of (isWatch(p) ? ['Standart'] : isKadin(p) ? (p.bedenler || []).map((b) => b.beden) : ['S', 'M', 'L', 'XL', 'XXL'])) {
     items.push(`<item>
@@ -397,7 +408,9 @@ ${imgs.slice(1, 10).map((u) => `<g:additional_image_link>${x(u)}</g:additional_i
 <g:gender>${p.grup === 'kadin' || isKadin(p) ? 'female' : p.grup ? 'male' : 'unisex'}</g:gender>
 <g:age_group>adult</g:age_group>
 ${isWatch(p) || size === 'Standart' ? '' : `<g:size>${size}</g:size>`}
-${colorOf(name) ? `<g:color>${colorOf(name)}</g:color>` : ''}
+${renkAd(name) ? `<g:color>${x(renkAd(name))}</g:color>` : ''}
+${malzemeOf(p) ? `<g:material>${malzemeOf(p)}</g:material>` : ''}
+${desenOf(p) ? `<g:pattern>${desenOf(p)}</g:pattern>` : ''}
 <g:shipping><g:country>TR</g:country><g:price>${Number(ship).toFixed(2)} TRY</g:price></g:shipping>
 </item>`);
   }
