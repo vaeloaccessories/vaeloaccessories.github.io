@@ -140,6 +140,12 @@ fbq('track', 'PageView');
     .mobile-nav a:nth-child(7) { transition-delay: .38s; }
   }
 
+  .mn-grp { display: flex; flex-direction: column; gap: 6px; }
+  .mn-grp[hidden] { display: none; }
+  .mobile-nav .mn-sub { display: flex; flex-direction: column; gap: 6px; padding: 2px 0 6px 2px; }
+  .mobile-nav .mn-sub a { font-family: var(--sans); font-weight: 300; font-size: 1rem; letter-spacing: .04em; color: rgba(243,241,236,.72); }
+  .mobile-nav .mn-sub a.mn-outlet { color: #ff4d4d; font-weight: 400; }
+  .mobile-nav .mn-line { display: block; width: 40px; height: 1px; background: rgba(243,241,236,.3); margin: 8px 0; }
   nav { display: flex; gap: 34px; font-size: 0.98rem; }
   nav a { padding-bottom: 2px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .6s var(--ease); }
   nav a:hover { background-size: 100% 1px; }
@@ -715,10 +721,31 @@ html:not([data-view="home"]) #yeniAna{display:none}
   </button>
 </header>
 <nav class="mobile-nav" id="mobileNav">
-  <a id="nav-sig-m" href="#signature" data-view="signature">Signature</a>
-  <a id="nav-street-m" href="#street" data-view="street">Street Division</a>
-  <a id="nav-saat-m" href="#saat" data-view="saat">Saat</a>
-  <a id="nav-kadin-m" href="#kadin" data-view="kadin" hidden>Kadın</a>
+  <div class="mn-grp" id="nav-kadin-m" hidden>
+    <a class="mn-h" href="#kadin" data-view="kadin" data-grup="all">Kadın</a>
+    <div class="mn-sub">
+      <a href="#kadin" data-view="kadin" data-grup="dis,ceket">Dış Giyim</a>
+      <a href="#kadin" data-view="kadin" data-grup="ust,kazak">Üst Giyim</a>
+      <a href="#kadin" data-view="kadin" data-grup="alt">Alt Giyim</a>
+      <a href="#kadin" data-view="kadin" data-grup="outlet" class="mn-outlet">Outlet</a>
+    </div>
+  </div>
+  <div class="mn-grp">
+    <a class="mn-h" href="#signature" data-view="signature">Erkek</a>
+    <div class="mn-sub">
+      <a id="nav-street-m" href="#street" data-view="street">Street Division</a>
+      <a id="nav-sig-m" href="#signature" data-view="signature">Signature Premium</a>
+    </div>
+  </div>
+  <div class="mn-grp" id="nav-saat-m">
+    <a class="mn-h" href="#saat" data-view="saat" data-grup="all">Saat</a>
+    <div class="mn-sub">
+      <a href="#saat" data-view="saat" data-grup="gunluk">Günlük</a>
+      <a href="#saat" data-view="saat" data-grup="signature">Signature</a>
+      <a href="#saat" data-view="saat" data-grup="kadin">Kadın</a>
+    </div>
+  </div>
+  <span class="mn-line" aria-hidden="true"></span>
   <a href="#hesap">Giriş / Üye Ol</a>
   <a href="#hikaye">Hikâyemiz</a>
   <a href="#iletisim">İletişim</a>
@@ -1628,13 +1655,14 @@ function setKadinFilter(g) {                      // Kadın sayfası alt kategor
   var var_ = {};
   var sezonda = function (it) { var z = it.getAttribute('data-sezon'); return !z || z === kadinSezon; };
   Array.prototype.forEach.call(gr.children, function (it) { if (sezonda(it)) var_[it.getAttribute('data-grup')] = 1; });
-  if (kadinGrup !== 'all' && !var_[kadinGrup] && gr.children.length) kadinGrup = 'all';
+  var secili = kadinGrup.split(',');               // menüden birden çok grup gelebilir (ör. "dis,ceket")
+  if (kadinGrup !== 'all' && !secili.some(function (k) { return var_[k]; }) && gr.children.length) { kadinGrup = 'all'; secili = ['all']; }
   document.querySelectorAll('.kadin-tab').forEach(function (b) {
     var k = b.getAttribute('data-grup');
     b.hidden = k !== 'all' && gr.children.length > 0 && !var_[k];
-    b.classList.toggle('active', k === kadinGrup);
+    b.classList.toggle('active', secili.indexOf(k) >= 0);
   });
-  Array.prototype.forEach.call(gr.children, function (it) { it.hidden = !sezonda(it) || (kadinGrup !== 'all' && it.getAttribute('data-grup') !== kadinGrup); });
+  Array.prototype.forEach.call(gr.children, function (it) { it.hidden = !sezonda(it) || (kadinGrup !== 'all' && secili.indexOf(it.getAttribute('data-grup')) < 0); });
 }
 function setSaatFilter(g) {                       // Saat sayfası: Tümü / Günlük / Signature / Kadın
   saatGrup = g || 'all';
