@@ -46,14 +46,15 @@ const graph = {
       url: SITE,
       email: 'info@vaelo.com.tr',
       telephone: '+905513708320',
-      description: 'VAELO; premium kapşonlu sweatshirt (hoodie), oversize sweatshirt ve tişört üreten Türk premium giyim markasıdır.',
+      description: 'VAELO; premium saat, kapşonlu sweatshirt (hoodie), oversize sweatshirt, tişört ve kadın giyim sunan Türk premium aksesuar ve giyim markasıdır.',
       sameAs: ['https://www.instagram.com/vaeloaccessories', 'https://www.facebook.com/people/VA%C4%96LO-accessories-apparel/61591234456180/', 'https://www.trendyol.com/magaza/vaelo-accessories-apparel-m-1296204'],
     },
     { '@type': 'WebSite', '@id': SITE + '#site', url: SITE, name: 'VAELO', inLanguage: 'tr-TR', publisher: { '@id': SITE + '#marka' } },
     {
       '@type': 'ItemList',
-      name: 'VAELO kapşonlu sweatshirt, sweatshirt ve tişört koleksiyonu',
-      itemListElement: products.map((item, i) => ({ '@type': 'ListItem', position: i + 1, item })),
+      name: 'VAELO saat, kapşonlu sweatshirt, sweatshirt, tişört ve kadın giyim koleksiyonu',
+      // Ana sayfayı hafif tutmak için sadece ürün adı ve linki; ürünlerin tüm bilgisi kendi sayfalarında (urun/*.html)
+      itemListElement: products.map((item, i) => ({ '@type': 'ListItem', position: i + 1, url: item.url, name: item.name })),
     },
   ],
 };
