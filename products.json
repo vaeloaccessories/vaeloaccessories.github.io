@@ -6073,12 +6073,12 @@
         },
         {
           "beden": "L",
-          "stok": 2,
+          "stok": 1,
           "barkod": "2362505873939"
         },
         {
           "beden": "XL",
-          "stok": 2,
+          "stok": 1,
           "barkod": "2362505873946"
         }
       ],
@@ -6131,7 +6131,7 @@
       "bedenler": [
         {
           "beden": "L",
-          "stok": 3,
+          "stok": 2,
           "barkod": "2362505874011"
         },
         {
@@ -7279,7 +7279,7 @@
       "bedenler": [
         {
           "beden": "Standart",
-          "stok": 3,
+          "stok": 2,
           "barkod": "2362501584679"
         }
       ],
