@@ -355,7 +355,7 @@ async function siparisMailleri(env, oid, deneme) {
       obf + mss + `</div>` : '';
     try {
       await mailAt(env, o.email, 'Siparişiniz alındı · VAELO', mailSablon('Teşekkürler, siparişiniz alındı.',
-        `Merhaba ${e(o.name.split(' ')[0])},<br><br>Siparişiniz bize ulaştı. ${o.urunler.every((u) => u.maxi) ? 'Ürününüz hazırlanıp <strong>2–4 iş günü</strong> içinde' : 'Ürününüz sizin için özel olarak üretilecek ve <strong>2–4 iş günü</strong> içinde'} kargoya verilecek. Kargoya verildiğinde takip bilgisi ayrıca iletilecektir.` +
+        `Merhaba ${e(o.name.split(' ')[0])},<br><br>Siparişiniz bize ulaştı. ${o.urunler.every((u) => u.maxi) ? 'Ürününüz hazırlanıp <strong>4–7 iş günü</strong> içinde' : 'Ürününüz sizin için özel olarak üretilecek ve <strong>4–7 iş günü</strong> içinde'} kargoya verilecek. Kargoya verildiğinde takip bilgisi ayrıca iletilecektir.` +
         urunTablosu(o) +
         `<strong>Teslimat adresi</strong><br>${e(o.address)}<br>${e(o.district)} / ${e(o.city)}<br><br><span style="color:#6B6861;font-size:12px">Sipariş no: ${e(oid)}</span><br><br>Sorunuz olursa bu maile yanıt verebilir ya da bize ulaşabilirsiniz.` + ek), sahip);
       sonuc.push('musteri');
