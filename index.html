@@ -222,6 +222,8 @@ fbq('track', 'PageView');
   .fx-chip i { font-style: normal; }
   .fx-foot { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; opacity: .8; padding-bottom: 10px; }
   .fx-foot button { background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; font-family: var(--sans); font-size: .8rem; }
+  .gt-r { display: flex; align-items: center; justify-content: flex-end; gap: 20px; margin-left: auto; }
+  .grid-toolbar .gt-r:not(:first-child) { flex-basis: 100%; }
   .item.fx-off { display: none !important; }
   .fx-bos { grid-column: 1 / -1; text-align: center; padding: 40px 0; opacity: .7; }
   .viewtoggle { display: flex; gap: 6px; }
@@ -1739,7 +1741,9 @@ function kurFiltre(gridId) {
   if (!satirlar.length) { if (btn) btn.remove(); if (panel) panel.remove(); return; }
   if (!btn) {
     btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fx-btn';
-    bar.insertBefore(btn, bar.firstChild);
+    var sag = bar.querySelector('.gt-r');           // Filtrele + Sırala + görünüm her sayfada aynı sırada, aynı satırda
+    if (!sag) { sag = document.createElement('div'); sag.className = 'gt-r'; bar.appendChild(sag); }
+    sag.appendChild(btn); sag.appendChild(sel); var vt = bar.querySelector('.viewtoggle'); if (vt) sag.appendChild(vt);
     panel = document.createElement('div'); panel.className = 'fx'; panel.hidden = true; panel.setAttribute('data-grid', gridId);
     bar.parentNode.insertBefore(panel, bar.nextSibling);
     btn.addEventListener('click', function () { panel.hidden = !panel.hidden; btn.classList.toggle('on', !panel.hidden); });
