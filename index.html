@@ -208,6 +208,22 @@ fbq('track', 'PageView');
     background-repeat: no-repeat; background-position: right 2px center; background-size: 9px; }
   .sortsel:hover, .sortsel:focus { opacity: 1; }
   .street .sortsel { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23F3F1EC' stroke-width='1.2'/%3E%3C/svg%3E"); }
+  /* filtreler: renk / beden / ürün tipi / fiyat */
+  .fx-btn { background: none; border: 1px solid currentColor; color: inherit; font-family: var(--sans); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; padding: 7px 14px; cursor: pointer; opacity: .85; }
+  .fx-btn:hover, .fx-btn.on { opacity: 1; }
+  .fx-btn b { font-weight: 400; margin-left: 4px; }
+  .fx { margin: -14px 0 30px; padding: 18px 0 6px; border-top: 1px solid rgba(128,128,128,.3); border-bottom: 1px solid rgba(128,128,128,.3); }
+  .fx[hidden] { display: none; }
+  .fx-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .fx-row > span { width: 72px; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
+  .fx-chip { background: none; border: 1px solid rgba(128,128,128,.45); color: inherit; font-family: var(--sans); font-size: .82rem; padding: 6px 12px; cursor: pointer; border-radius: 999px; }
+  .fx-chip.on { background: currentColor; }
+  .fx-chip.on i { filter: invert(1); }
+  .fx-chip i { font-style: normal; }
+  .fx-foot { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; opacity: .8; padding-bottom: 10px; }
+  .fx-foot button { background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; font-family: var(--sans); font-size: .8rem; }
+  .item.fx-off { display: none !important; }
+  .fx-bos { grid-column: 1 / -1; text-align: center; padding: 40px 0; opacity: .7; }
   .viewtoggle { display: flex; gap: 6px; }
   .viewbtn { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: none; color: inherit; opacity: .4; cursor: pointer; transition: opacity .3s ease; }
   .viewbtn svg { width: 15px; height: 15px; display: block; }
@@ -1512,7 +1528,7 @@ function productCard(p, idx) {
   var name = String(p.name || '').replace(/^vaelo\s+/i, '');
   var desc = String(p.description || '').split('\n').map(function (l) { return l.trim(); })
     .filter(function (l) { return l.length >= 32; }).slice(0, 2).join(' ');
-  return '<article class="item" data-price="' + price + '" data-sold="' + sold + '" data-idx="' + (idx || 0) + '"' + (p.grup ? ' data-grup="' + esc(p.grup) + '"' : '') + (p.sezon ? ' data-sezon="' + esc(p.sezon) + '"' : '') + '><a class="ph" href="' + esc(url) + '" tabindex="-1" aria-hidden="true"><div class="ph-inner">' +
+  return '<article class="item" data-price="' + price + '" data-sold="' + sold + '" data-idx="' + (idx || 0) + '"' + (p.grup ? ' data-grup="' + esc(p.grup) + '"' : '') + (p.sezon ? ' data-sezon="' + esc(p.sezon) + '"' : '') + (Array.isArray(p.bedenler) ? ' data-beden="' + esc(p.bedenler.filter(function (x) { return (+x.stok || 0) > 0; }).map(function (x) { return x.beden; }).join(',')) + '"' : '') + '><a class="ph" href="' + esc(url) + '" tabindex="-1" aria-hidden="true"><div class="ph-inner">' +
     imgs.slice(0, 2).map(function (u) { return '<img src="' + esc(u) + '" alt="' + esc(altText(name)) + '" loading="lazy" referrerpolicy="no-referrer">'; }).join('') +
     '</div></a>' + (p.rozet ? '<p class="rozet">' + esc(p.rozet) + '</p>' : '') + '<h3>' + esc(name) + '</h3>' +
     (price ? '<p class="price"><span class="cur">₺</span>' + fmtPrice(price) + (p.tukendi ? ' <b style="color:#d11a1a;font-size:.75em;letter-spacing:.08em">SOLD OUT</b>' : '') + '</p>' : '') +
@@ -1685,6 +1701,85 @@ function applyGridState(gridId) {                 // re-apply the person's chose
   var st = gridState[gridId];
   g.classList.toggle('list-view', st.view === 'list');
   sortGrid(g, st.sort);
+  try { kurFiltre(gridId); } catch (e) {}
+}
+// ---- Filtreler (renk, beden, ürün tipi, fiyat) ----
+var fxSecim = {};                                  // grid başına seçimler: { renk: [], beden: [], tip: [], fiyat: [] }
+var FX_BEDEN = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '36', '38', '40', '42', '44', '46', '48', '50'];
+var FX_FIYAT = [['0-1500', '1.500 TL altı'], ['1500-2500', '1.500 – 2.500 TL'], ['2500-3500', '2.500 – 3.500 TL'], ['3500-999999', '3.500 TL üstü']];
+function fxBilgi(it, gridId) {
+  var ad = (it.querySelector('h3') || {}).textContent || '';
+  var parca = ad.split(/\s[–-]\s/);
+  var renk = parca.length > 1 ? parca[parca.length - 1].split('/')[0].trim() : '';
+  renk = renk ? renk.charAt(0).toLocaleUpperCase('tr-TR') + renk.slice(1).toLocaleLowerCase('tr-TR') : '';
+  var tip = /hoodie|kap[sşü]+on/i.test(ad) ? 'Kapşonlu' : /sweat/i.test(ad) ? 'Sweatshirt' : /ti[sş][oö]rt/i.test(ad) ? 'Tişört' : '';
+  var bd = it.getAttribute('data-beden');
+  var beden = bd != null ? (bd ? bd.split(',') : []) : (gridId === 'grid-premium' || gridId === 'grid-street') ? ['S', 'M', 'L', 'XL', 'XXL'] : [];
+  return { renk: renk, tip: gridId === 'grid-kadin' || gridId === 'grid-saat' ? '' : tip, beden: beden, fiyat: +it.getAttribute('data-price') || 0 };
+}
+function kurFiltre(gridId) {
+  var g = document.getElementById(gridId), sel = document.getElementById(gridId.replace('grid-', 'sort-'));
+  if (!g || !sel) return;
+  var bar = sel.parentNode, sec = fxSecim[gridId] || (fxSecim[gridId] = { renk: [], beden: [], tip: [], fiyat: [] });
+  var renk = {}, beden = {}, tip = {}, fiyat = {};
+  Array.prototype.forEach.call(g.querySelectorAll('.item'), function (it) {
+    var b = fxBilgi(it, gridId);
+    if (b.renk) renk[b.renk] = 1; if (b.tip) tip[b.tip] = 1;
+    b.beden.forEach(function (x) { beden[x] = 1; });
+    FX_FIYAT.forEach(function (f) { var r = f[0].split('-'); if (b.fiyat >= +r[0] && b.fiyat < +r[1]) fiyat[f[0]] = 1; });
+  });
+  var bedenler = FX_BEDEN.filter(function (x) { return beden[x]; }).concat(Object.keys(beden).filter(function (x) { return FX_BEDEN.indexOf(x) < 0; }));
+  var satirlar = [
+    ['tip', 'Ürün', Object.keys(tip).sort().map(function (x) { return [x, x]; })],
+    ['renk', 'Renk', Object.keys(renk).sort(function (a, b) { return a.localeCompare(b, 'tr'); }).map(function (x) { return [x, x]; })],
+    ['beden', 'Beden', bedenler.map(function (x) { return [x, x]; })],
+    ['fiyat', 'Fiyat', FX_FIYAT.filter(function (f) { return fiyat[f[0]]; })]
+  ].filter(function (r) { return r[2].length > 1; });
+  var btn = bar.querySelector('.fx-btn'), panel = bar.parentNode.querySelector('.fx[data-grid="' + gridId + '"]');
+  if (!satirlar.length) { if (btn) btn.remove(); if (panel) panel.remove(); return; }
+  if (!btn) {
+    btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fx-btn';
+    bar.insertBefore(btn, bar.firstChild);
+    panel = document.createElement('div'); panel.className = 'fx'; panel.hidden = true; panel.setAttribute('data-grid', gridId);
+    bar.parentNode.insertBefore(panel, bar.nextSibling);
+    btn.addEventListener('click', function () { panel.hidden = !panel.hidden; btn.classList.toggle('on', !panel.hidden); });
+  }
+  panel.innerHTML = satirlar.map(function (r) {
+    return '<div class="fx-row"><span>' + r[1] + '</span>' + r[2].map(function (o) {
+      return '<button type="button" class="fx-chip' + (sec[r[0]].indexOf(o[0]) >= 0 ? ' on' : '') + '" data-k="' + r[0] + '" data-v="' + esc(o[0]) + '"><i>' + esc(o[1]) + '</i></button>';
+    }).join('') + '</div>';
+  }).join('') + '<div class="fx-foot"><em class="fx-say"></em><button type="button" class="fx-sil">Filtreleri temizle</button></div>';
+  panel.querySelectorAll('.fx-chip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      var k = c.getAttribute('data-k'), v = c.getAttribute('data-v'), a = sec[k], i = a.indexOf(v);
+      if (i >= 0) a.splice(i, 1); else a.push(v);
+      c.classList.toggle('on', i < 0); uygulaFiltre(gridId);
+    });
+  });
+  panel.querySelector('.fx-sil').addEventListener('click', function () {
+    sec.renk = []; sec.beden = []; sec.tip = []; sec.fiyat = [];
+    panel.querySelectorAll('.fx-chip.on').forEach(function (c) { c.classList.remove('on'); }); uygulaFiltre(gridId);
+  });
+  uygulaFiltre(gridId);
+}
+function uygulaFiltre(gridId) {
+  var g = document.getElementById(gridId), sec = fxSecim[gridId]; if (!g || !sec) return;
+  var n = 0, toplam = sec.renk.length + sec.beden.length + sec.tip.length + sec.fiyat.length;
+  Array.prototype.forEach.call(g.querySelectorAll('.item'), function (it) {
+    var b = fxBilgi(it, gridId);
+    var ok = (!sec.renk.length || sec.renk.indexOf(b.renk) >= 0) &&
+      (!sec.tip.length || sec.tip.indexOf(b.tip) >= 0) &&
+      (!sec.beden.length || sec.beden.some(function (x) { return b.beden.indexOf(x) >= 0; })) &&
+      (!sec.fiyat.length || sec.fiyat.some(function (f) { var r = f.split('-'); return b.fiyat >= +r[0] && b.fiyat < +r[1]; }));
+    it.classList.toggle('fx-off', !ok);
+    if (ok && !it.hidden) n++;
+  });
+  var bos = g.querySelector('.fx-bos');
+  if (!n && toplam) { if (!bos) { bos = document.createElement('p'); bos.className = 'fx-bos'; bos.textContent = 'Bu filtrelere uygun ürün bulunamadı.'; g.appendChild(bos); } }
+  else if (bos) bos.remove();
+  var sel = document.getElementById(gridId.replace('grid-', 'sort-')), btn = sel && sel.parentNode.querySelector('.fx-btn');
+  if (btn) btn.innerHTML = 'Filtrele' + (toplam ? '<b>(' + toplam + ')</b>' : '');
+  var say = document.querySelector('.fx[data-grid="' + gridId + '"] .fx-say'); if (say) say.textContent = toplam ? n + ' ürün' : '';
 }
 function initGridControls() {
   document.querySelectorAll('.sortsel').forEach(function (sel) {
