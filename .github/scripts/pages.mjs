@@ -70,7 +70,7 @@ const KATEGORILER = [
       'Tüm siparişlerde kargo ücretsizdir. Siparişler 4–7 iş günü içinde teslim edilir; 14 gün içinde ücretsiz iade ve beden değişimi yapılabilir.'] },
 ];
 // Rehber (blog) yazıları — sitemap'e eklenir
-const REHBER = ['kaliteli-kapsonlu-sweatshirt-nasil-secilir', 'kol-saati-secerken-nelere-dikkat-edilmeli', 'oversize-sweatshirt-nasil-kombinlenir'];
+const REHBER = ['kaliteli-kapsonlu-sweatshirt-nasil-secilir', 'kol-saati-secerken-nelere-dikkat-edilmeli', 'oversize-sweatshirt-nasil-kombinlenir', 'kadin-saat-modelleri-nasil-secilir', 'kislik-kaban-ve-mont-nasil-secilir', 'sweatshirt-nasil-yikanir'];
 const kategoriOf = (p) => KATEGORILER.find((k) => k.sec(p));
 // ürünlerdeki logo ve desenler baskıdır, nakış değil
 const fixText = (s) => String(s || '').replace(/Baskı ve nakış detaylarını/gi, 'Baskı detaylarını')

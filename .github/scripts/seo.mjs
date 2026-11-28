@@ -98,6 +98,9 @@ const llms = `# VAELO
 - [Kaliteli kapşonlu sweatshirt nasıl seçilir?](${SITE}rehber/kaliteli-kapsonlu-sweatshirt-nasil-secilir.html): GSM, şardon ve kalıp rehberi
 - [Kol saati seçerken nelere dikkat edilmeli?](${SITE}rehber/kol-saati-secerken-nelere-dikkat-edilmeli.html): mekanizma, su geçirmezlik ve kasa ölçüsü rehberi
 - [Oversize sweatshirt nasıl kombinlenir?](${SITE}rehber/oversize-sweatshirt-nasil-kombinlenir.html): günlük, iş ve hafta sonu kombin önerileri
+- [Kadın saat modelleri nasıl seçilir?](${SITE}rehber/kadin-saat-modelleri-nasil-secilir.html): kasa ölçüsü, kordon ve renk rehberi
+- [Kışlık kaban ve mont nasıl seçilir?](${SITE}rehber/kislik-kaban-ve-mont-nasil-secilir.html): kumaş, boy ve beden rehberi
+- [Sweatshirt ve hoodie nasıl yıkanır?](${SITE}rehber/sweatshirt-nasil-yikanir.html): yıkama, kurutma ve ütü rehberi
 
 ## Signature Premium
 ${prem.map(line).join('\n')}
