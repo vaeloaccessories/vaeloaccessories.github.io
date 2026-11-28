@@ -82,17 +82,22 @@ const llms = `# VAELO
 - [Facebook](https://www.facebook.com/people/VA%C4%96LO-accessories-apparel/61591234456180/): VAĖLO Accessories & Apparel
 - [Kapşonlu sweatshirt koleksiyonu](${SITE}kapsonlu-sweatshirt.html)
 - [Sweatshirt koleksiyonu](${SITE}sweatshirt.html)
+- [Tişört koleksiyonu](${SITE}tisort.html)
+- [Kol saati koleksiyonu](${SITE}kol-saati.html)
+- [Kadın giyim koleksiyonu](${SITE}kadin-giyim.html)
 - [WhatsApp](https://wa.me/905513708320): +90 551 370 83 20, e-posta [info@vaelo.com.tr](mailto:info@vaelo.com.tr)
 - [İade ve değişim](${SITE}iade-degisim.html): kargo ve iade koşulları
 - İki seri: Signature Premium (sade, zamansız, V monogramlı) ve VAELO // Street Division (şehir stili, grafik baskılı)
 - Kapşonlu sweatshirtler: %100 şardonlu pamuk, 380 GSM yüksek gramaj (heavyweight), oversize kesim
 - Bedenler: S, M, L, XL, XXL (unisex oversize)
-- Kargo: tüm siparişlerde ücretsiz; siparişler 2–4 iş günü içinde kargoya verilir
+- Kargo: tüm siparişlerde ücretsiz; siparişler 4–7 iş günü içinde kargoya verilir
 - Teslimattan itibaren 14 gün içinde iade talebi, iade kargosu ücretsiz; inceleme sonrası onaylanır. 14 gün içinde beden değişimi de yapılabilir.
 - Yıkama: ters çevirerek, en düşük sıcaklıkta, hassas programda; bu şartlarda baskı atmaz
 
 ## Rehber
 - [Kaliteli kapşonlu sweatshirt nasıl seçilir?](${SITE}rehber/kaliteli-kapsonlu-sweatshirt-nasil-secilir.html): GSM, şardon ve kalıp rehberi
+- [Kol saati seçerken nelere dikkat edilmeli?](${SITE}rehber/kol-saati-secerken-nelere-dikkat-edilmeli.html): mekanizma, su geçirmezlik ve kasa ölçüsü rehberi
+- [Oversize sweatshirt nasıl kombinlenir?](${SITE}rehber/oversize-sweatshirt-nasil-kombinlenir.html): günlük, iş ve hafta sonu kombin önerileri
 
 ## Signature Premium
 ${prem.map(line).join('\n')}
