@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Ürününü değerlendir | VAELO</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F3F1EC;font-family:"Helvetica Neue",Arial,sans-serif;color:#0A0A0A;text-align:center}a{color:inherit}</style>
+</head>
+<body>
+<p id="m">Yorum sayfasına yönlendiriliyorsunuz…</p>
+<script>
+// Mailden gelen ?id=ÜRÜN_ID linkini ürün sayfasının yorum bölümüne yönlendirir.
+(function () {
+  var TR = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'İ': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'Ç': 'c', 'Ğ': 'g', 'Ö': 'o', 'Ş': 's', 'Ü': 'u', 'Ė': 'e', 'ė': 'e' };
+  function slug(p) {
+    return String(p.name).replace(/^vaelo\s+/i, '').trim().replace(/[^\x00-\x7F]/g, function (c) { return TR[c] || ''; }).toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + p.id;
+  }
+  var id = new URLSearchParams(location.search).get('id');
+  fetch('/products.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    var p = (d.products || []).find(function (x) { return String(x.id) === String(id); });
+    location.replace(p ? '/urun/' + slug(p) + '.html#yorumlar' : '/');
+  }).catch(function () { location.replace('/'); });
+})();
+</script>
+</body>
+</html>

@@ -532,6 +532,7 @@ async function paytrCallback(request, env) {
 // Ödemeden 10 gün sonra (ürün eline geçmiş olsun diye) bir kez gider.
 // İndirim teklifi içerdiği için (ticari ileti) YALNIZCA üyelikte kampanya iznini (bulten) veren müşteriye gider,
 // mailde "artık almak istemiyorum" bağlantısı bulunur.
+// İzni olmayan müşteriye ise indirimsiz, sadece "ürünü değerlendir" maili gider (29 Kas 2026).
 const YORUM_GUN = 10;
 async function izinliUye(env, H, email) {
   const r = await fetch(FS + ':runQuery', { method: 'POST', headers: H, body: JSON.stringify({ structuredQuery: {
@@ -556,7 +557,7 @@ async function yorumMailleri(env) {
       const t = Date.parse(o.odeme || o.odendi || o.created);
       if (!t || simdi - t < YORUM_GUN * gun || simdi - t > (YORUM_GUN + 14) * gun) continue;
       const uid = await izinliUye(env, H, String(o.email || '').trim());
-      if (!uid) { o.yorumMail = 'izin-yok'; await env.SIPARISLER.put(k.name, JSON.stringify(o), { expirationTtl: 60 * 60 * 24 * 60 }); continue; }
+      if (!uid) { o.yorumMail = 'degerlendirme'; try { const u0 = o.urunler && o.urunler[0]; const link = 'https://www.vaelo.com.tr/' + (u0 && u0.id ? 'yorum.html?id=' + encodeURIComponent(u0.id) : ''); const ad0 = e(String(o.name || '').split(' ')[0]); const urun0 = u0 ? e(String(u0.name).replace(/^Vaelo\s+/i, 'VAELO ')) : 'VAELO ürününüz'; await mailAt(env, o.email, 'Ürününüz nasıl? Değerlendirmeniz bizim için değerli · VAELO', mailSablon(`${ad0 ? ad0 + ', ' : ''}ürününüz nasıl?`, `${urun0} birkaç gündür sizinle. Umarız beklediğiniz gibi çıkmıştır.<br><br>Deneyiminizi birkaç cümleyle ve yıldızla paylaşırsanız hem bize hem de yeni müşterilerimize çok yardımcı olursunuz.<br><br><a href="${link}" style="display:inline-block;background:#0A0A0A;color:#F3F1EC;text-decoration:none;padding:14px 26px;font-size:13px;letter-spacing:2px">ÜRÜNÜ DEĞERLENDİR</a><br><br><span style="color:#6B6861;font-size:12px">Bir sorun yaşadıysanız bu maile yanıt vermeniz yeterli; hemen ilgilenelim. Sipariş no: ${e(k.name)}</span>`), 'info@vaelo.com.tr'); o.yorumMail = 'degerlendirme:' + new Date().toISOString(); } catch (err) { console.log('Değerlendirme maili gitmedi:', k.name, err.message); } await env.SIPARISLER.put(k.name, JSON.stringify(o), { expirationTtl: 60 * 60 * 24 * 60 }); continue; }
       const iptal = `https://vaelo-odeme.vaeloaccessories.workers.dev/abonelik-iptal?u=${encodeURIComponent(uid)}&k=${await iptalImza(env, uid)}`;
       const ad = e(String(o.name || '').split(' ')[0]);
       const urun = o.urunler && o.urunler[0] ? e(String(o.urunler[0].name).replace(/^Vaelo\s+/i, 'VAELO ')) : 'VAELO parçan';
