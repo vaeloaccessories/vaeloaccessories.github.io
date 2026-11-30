@@ -6064,7 +6064,7 @@
       "bedenler": [
         {
           "beden": "S",
-          "stok": 5,
+          "stok": 4,
           "barkod": "2362506894841"
         },
         {
@@ -6098,7 +6098,7 @@
       "bedenler": [
         {
           "beden": "S",
-          "stok": 2,
+          "stok": 1,
           "barkod": "2362505873915"
         },
         {
@@ -6168,11 +6168,6 @@
           "beden": "L",
           "stok": 2,
           "barkod": "2362505874011"
-        },
-        {
-          "beden": "XL",
-          "stok": 1,
-          "barkod": "2362505874028"
         }
       ],
       "tedarik": "maxi"
