@@ -6168,11 +6168,30 @@
           "beden": "S",
           "stok": 1,
           "barkod": "2362505873991"
-        },
+        }
+      ],
+      "tedarik": "maxi"
+    },
+    {
+      "id": "mm73408",
+      "name": "Kürk Yakalı Kemerli Uzun Kaşe Kaban – Kahverengi",
+      "price": 4049,
+      "images": [
+        "https://api.sakans.com/storage/media/34/products/2RTGCoRWZyqcYpRuIocI.jpg",
+        "https://api.sakans.com/storage/media/34/products/ZAljNBodsx5giZ9oQTQk.jpg",
+        "https://api.sakans.com/storage/media/34/products/NniL5MYCIuadPUF7cm5F.jpg",
+        "https://api.sakans.com/api/storefront/feed-img?src=https%3A%2F%2Fapi.sakans.com%2Fstorage%2Fmedia%2F34%2Fproducts%2FsuW6owJzFsAydH0H30at.png&fit=oran&w=1000"
+      ],
+      "description": "Kürk yakalı, kemerli uzun kaşe kaban; zarif tasarımı ve modern kesimiyle sonbahar ve kış kombinlerinize şık bir dokunuş katar. Dolgun ve yumuşak dokulu kürk yakası, kabanın en dikkat çekici detaylarından biri olarak öne çıkar. Kahverengi tonuyla pek çok parçayla uyum sağlayan feminen bir seçenek sunar.\nMateryal ve Kalite\nKaşe dokulu kumaşıyla hazırlanan kaban, geniş yakasındaki dolgun ve yumuşak kürk detayıyla dokusal bir zenginlik sunar. Kaşe dokusu ile kürk yakanın birleşimi, kabana hem sıcak hem de şık bir karakter kazandırır.\nKalıp ve Beden Önerisi\nBelden kuşaklı, aşağı doğru genişleyen bir kalıba sahip olan kaban S, M, L ve XL bedenlerde sunulur. Kuşak kemeri sayesinde bel hattı istediğiniz gibi ayarlanabildiğinden, kendi bedeninize uygun ölçüyü tercih etmeniz yeterlidir.\nKullanım Alanı\nGünlük kullanımda, ofis kombinlerinde ve özel günlerde rahatlıkla tercih edilebilen bu kaban, sonbahar ve kış sezonuna uygun bir parça olarak öne çıkar.\nKombin Önerisi\nElbise, etek, pantolon ve çizmelerle kolayca kombinlenebilen kaban, feminen bir görünüm arayan kombinler için tamamlayıcı bir seçenek sunar.\nÖne Çıkan Özellikler\nDolgun ve yumuşak dokulu kürk yaka\nBelden bağlamalı kuşak kemer\nÖnü düğmeli kapama\nKol uçlarında dekoratif kemer görünümlü manşetler\nYan cepler\nUzun ve geniş yaka formu\nSık Sorulan Sorular\nKabanın yaka detayı nasıl?\nYaka kısmında dolgun ve yumuşak dokulu kürk detayı bulunur; geniş yaka formuyla feminen bir görünüm sunar.\nKabanın kalıbı nasıl, bol mu dar mı?\nBelden kuşaklı, aşağı doğru genişleyen bir kalıba sahiptir; kuşak kemeri ile bel hattı ayarlanabilir.\nHangi mevsimde kullanılabilir?\nSonbahar ve kış sezonuna uygun bir kaban modelidir.\nHangi kombinlerle kullanılabilir?\nElbise, etek, pantolon ve çizmelerle kolayca kombinlenebilir; günlük, ofis ve özel gün kullanımına uygundur.\nÜrün Bilgileri\nÜrün Tipi: Kadın kaşe kaban\nModel: Uzun kaban\nYaka Tipi: Kürk detaylı geniş yaka\nKürk Dokusu: Dolgun ve yumuşak\nKumaş Görünümü: Kaşe dokulu\nKalıp: Belden kuşaklı, aşağı doğru genişleyen kesim\nKapama Şekli: Önü düğmeli\nKemer: Bağlamalı kuşak kemer\nKol Tipi: Uzun kol\nManşet: Düğmeli ve kemer detaylı\nCep: Yan cepler\nKullanım Alanı: Günlük, ofis ve özel gün kombinleri\nSezon: Sonbahar / Kış",
+      "url": "",
+      "category": "Kadın",
+      "grup": "dis",
+      "sezon": "kis",
+      "bedenler": [
         {
           "beden": "L",
           "stok": 1,
-          "barkod": "2362505874011"
+          "barkod": "2362505874059"
         }
       ],
       "tedarik": "maxi"
@@ -7868,7 +7887,7 @@
         },
         {
           "beden": "XL",
-          "stok": 5,
+          "stok": 4,
           "barkod": "2362506920441"
         }
       ],
