@@ -6142,7 +6142,7 @@
         },
         {
           "beden": "XL",
-          "stok": 2,
+          "stok": 3,
           "barkod": "2362505873984"
         }
       ],
@@ -6165,9 +6165,9 @@
       "sezon": "kis",
       "bedenler": [
         {
-          "beden": "S",
-          "stok": 1,
-          "barkod": "2362505873991"
+          "beden": "L",
+          "stok": 2,
+          "barkod": "2362505874011"
         }
       ],
       "tedarik": "maxi"
@@ -6679,11 +6679,6 @@
       "sezon": "kis",
       "bedenler": [
         {
-          "beden": "46",
-          "stok": 1,
-          "barkod": "2362501588288"
-        },
-        {
           "beden": "48",
           "stok": 1,
           "barkod": "2362501588295"
@@ -7033,7 +7028,7 @@
         },
         {
           "beden": "L",
-          "stok": 5,
+          "stok": 4,
           "barkod": "2362508504540"
         },
         {
@@ -7478,11 +7473,6 @@
           "beden": "M",
           "stok": 2,
           "barkod": "2362501581050"
-        },
-        {
-          "beden": "L",
-          "stok": 1,
-          "barkod": "2362501581043"
         }
       ],
       "video": "/assets/video/y6FemwnFMFmNnbdBFXJQ.mp4",
@@ -8770,7 +8760,7 @@
       "bedenler": [
         {
           "beden": "Standart",
-          "stok": 39,
+          "stok": 40,
           "barkod": "2362501586161"
         }
       ],
@@ -9151,7 +9141,7 @@
       "bedenler": [
         {
           "beden": "S",
-          "stok": 1,
+          "stok": 2,
           "barkod": "2362506914693"
         },
         {
@@ -10512,11 +10502,6 @@
           "beden": "S",
           "stok": 2,
           "barkod": "2362509764707"
-        },
-        {
-          "beden": "M",
-          "stok": 1,
-          "barkod": "2362509764691"
         },
         {
           "beden": "L",
