@@ -50,7 +50,9 @@ fbq('track', 'PageView');
 <script>
 (function (d) {
   var r = d.documentElement; r.classList.add('js');
-  var h = location.hash.replace('#', ''); r.setAttribute('data-view', h === 'signature' || h === 'street' || h === 'saat' || h === 'kadin' ? h : 'home');
+  var h = location.hash.replace('#', '');
+  /* GEÇİCİ: giyim kapalı, site saat odaklı */ if (h === 'signature' || h === 'street' || h === 'kadin') { h = 'saat'; try { history.replaceState(null, '', '#saat'); } catch (e) {} }
+  r.setAttribute('data-view', h === 'signature' || h === 'street' || h === 'saat' || h === 'kadin' ? h : 'home');
   try { if (sessionStorage.getItem('vaelo-seen')) r.classList.add('seen'); else sessionStorage.setItem('vaelo-seen', '1'); } catch (e) {}
   if (!r.classList.contains('seen')) { r.classList.add('lock'); setTimeout(function () { r.classList.remove('lock'); }, 3300); }
 })(document);
@@ -716,11 +718,17 @@ html:not([data-view="home"]) #yeniAna{display:none}
 @media(max-width:899px){.grid{gap:36px 10px!important}}
 @media(min-width:1700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 </style>
+<style id="giyim-kapali">
+/* GECICI: Kadin ve Erkek giyim kapali. Geri acmak icin bu style blogunu ve GIYIM_KAPALI satirlarini sil */
+#nav-sig,#nav-street,#nav-kadin,#nav-kadin-m,#nav-erkek-m,
+.ya-duo,#vitrin-sig,#koleksiyon,#vitrin-street,#street,#kadin,#kadinbanner,#gateway,#paket,
+.ya-btns a[href="#kadin"]{display:none!important}
+</style>
 </head>
 <body>
 
 <div class="intro" aria-hidden="true"><div class="intro-half l"></div><div class="intro-half r"></div><div class="logo"></div></div>
-<div class="promo" role="note" aria-label="Tüm siparişlerde kargo bedava, 3’lü pakette özel fiyat, 14 gün iade"><div class="track" aria-hidden="true"><span>Tüm siparişlerde kargo bedava</span><i></i><span>3’lü pakette özel fiyat</span><i></i><span>14 gün iade ve değişim hakkı</span><i></i><span>Tüm siparişlerde kargo bedava</span><i></i><span>3’lü pakette özel fiyat</span><i></i><span>14 gün iade ve değişim hakkı</span><i></i><span>Tüm siparişlerde kargo bedava</span><i></i><span>3’lü pakette özel fiyat</span><i></i><span>14 gün iade ve değişim hakkı</span><i></i><span>Tüm siparişlerde kargo bedava</span><i></i><span>3’lü pakette özel fiyat</span><i></i><span>14 gün iade ve değişim hakkı</span><i></i><span>Tüm siparişlerde kargo bedava</span><i></i><span>3’lü pakette özel fiyat</span><i></i><span>14 gün iade ve değişim hakkı</span><i></i><span>Tüm siparişlerde kargo bedava</span><i></i><span>3’lü pakette özel fiyat</span><i></i><span>14 gün iade ve değişim hakkı</span><i></i></div></div>
+<div class="promo" role="note" aria-label="Tüm siparişlerde kargo bedava, 14 gün iade"><div class="track" aria-hidden="true"><span>Tüm siparişlerde kargo bedava</span><i></i><span>14 gün iade ve değişim hakkı</span><i></i><span>Tüm siparişlerde kargo bedava</span><i></i><span>14 gün iade ve değişim hakkı</span><i></i><span>Tüm siparişlerde kargo bedava</span><i></i><span>14 gün iade ve değişim hakkı</span><i></i><span>Tüm siparişlerde kargo bedava</span><i></i><span>14 gün iade ve değişim hakkı</span><i></i><span>Tüm siparişlerde kargo bedava</span><i></i><span>14 gün iade ve değişim hakkı</span><i></i><span>Tüm siparişlerde kargo bedava</span><i></i><span>14 gün iade ve değişim hakkı</span><i></i></div></div>
 <header>
   <a class="logo" href="#" data-view="home" aria-label="VAELO"></a>
   <nav>
@@ -749,7 +757,7 @@ html:not([data-view="home"]) #yeniAna{display:none}
       <a href="#kadin" data-view="kadin" data-grup="outlet" class="mn-outlet">Outlet</a>
     </div>
   </div>
-  <div class="mn-grp">
+  <div class="mn-grp" id="nav-erkek-m">
     <a class="mn-h" href="#signature" data-view="signature">Erkek</a>
     <div class="mn-sub">
       <a id="nav-street-m" href="#street" data-view="street">Street Division</a>
@@ -1541,7 +1549,8 @@ function productCard(p, idx) {
 
 // ---- pages: gateway (home) / Signature / Street Division ----
 var currentView = 'home', busy = false;
-function hashView() { var h = location.hash.replace('#', ''); return h === 'signature' || h === 'street' || h === 'saat' || h === 'kadin' ? h : 'home'; }
+var GIYIM_KAPALI = { signature: 1, street: 1, kadin: 1 };
+function hashView() { var h = location.hash.replace('#', ''); if (GIYIM_KAPALI[h]) return 'saat'; return h === 'signature' || h === 'street' || h === 'saat' || h === 'kadin' ? h : 'home'; }
 function isViewHash() { var h = location.hash.replace('#', ''); return h === '' || h === 'signature' || h === 'street' || h === 'saat' || h === 'kadin'; }
 function showView(v) {
   currentView = v;
@@ -1555,6 +1564,7 @@ function showView(v) {
   }
 }
 function switchView(v, push) {
+  if (GIYIM_KAPALI[v]) v = 'saat';
   if (busy) return;
   if (v === currentView) { if (window.__lenis) window.__lenis.scrollTo(0); else window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   var done = function () { if (push) history.pushState(null, '', v === 'home' ? location.pathname + location.search : '#' + v); showView(v); };
