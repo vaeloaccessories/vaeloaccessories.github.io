@@ -6104,7 +6104,7 @@
         },
         {
           "beden": "M",
-          "stok": 2,
+          "stok": 1,
           "barkod": "2362505873922"
         },
         {
@@ -8044,31 +8044,6 @@
       "tedarik": "maxi"
     },
     {
-      "id": "mm16858",
-      "name": "Kuşaklı Kürk Detaylı Kısa Kaşe Kaban – Siyah",
-      "price": 2949,
-      "images": [
-        "https://api.sakans.com/storage/maximodena/p-37/4a7019fd7d074d725cd0407702f9482a14cb919a.jpg",
-        "https://api.sakans.com/storage/maximodena/p-37/321aa5f70b09c54e3f0241ab9f5d6c55e7d7ca71.jpg",
-        "https://api.sakans.com/storage/maximodena/p-37/e32fe782e6f62a0997a0d9489a23b194187eec3c.jpg",
-        "https://api.sakans.com/storage/maximodena/p-37/cd6b15ea0c7759199c45c2e77f97752cde5a0591.jpg",
-        "https://api.sakans.com/api/storefront/feed-img?src=https%3A%2F%2Fapi.sakans.com%2Fstorage%2Fmedia%2F34%2Fproducts%2Fm3tygLmQAcUyfZ9sgeJu.png&fit=oran&w=1000"
-      ],
-      "description": "Kuşaklı kürk detaylı kısa kaşe kaban, soğuk havalarda şıklıktan ödün vermek istemeyen kadınlar için tasarlandı. Kürk yaka ve manşet detaylarıyla belden bağlamalı kuşağı, görünüme hem zarif hem de modern bir hava katıyor. Siyah rengiyle her kombine kolayca uyum sağlıyor.\nMateryal ve Kalite\nKaban, yumuşak dokulu kaşe kumaştan üretilmiş olup kürk yaka ve manşet detaylarıyla tamamlanıyor. Bu birleşim, kabanın hem sıcak tutmasını hem de şık bir görünüm sunmasını sağlıyor. Kaşe kumağın zengin dokusu, parçaya kaliteli ve soft bir his veriyor.\nKullanım Alanı\nGünlük kullanımdan özel davet stiline kadar geniş bir yelpazeye uyum sağlayan bu kaban, hem günlük şıklığınızı tamamlamak hem de özel davetlerde dikkat çekmek isteyenler için ideal bir seçimdir. Farklı ortamlar arasında rahatlıkla taşıyabileceğiniz çok yönlü bir parça.\nKimlere Uygun\nModern, güçlü ve feminen bir görünüm arayan; belden bağlamalı kuşak detayıyla vücut hatlarını vurgulamak isteyen kadınlar için uygun bir parçadır.\nKombin Önerisi\nSiyah kaban, belden kuşaklı kesimiyle hem dar hem de bol parçalarla kolayca kombinlenir. Günlük bir stil için jean ve bot ile, özel davetler için ise elbise ve topuklu ayakkabılarla şık bir bütünlük yakalayabilirsiniz. Kürk yaka ve manşet detayları, sade kombinleri bile zarif bir çizgiye taşır.\nÖne Çıkan Özellikler\nYumuşak dokulu kaşe kumaş\nKürk yaka ve manşet detayı\nBelden bağlamalı kuşak\nKısa boy kesim\nGünlük ve özel davet kullanımına uygun\nSık Sorulan Sorular\nKabanın kumaşı nasıl bir dokuya sahip?\nKaban, yumuşak dokulu kaşe kumaştan üretilmiştir.\nKürk detaylar neresinde yer alıyor?\nKürk detaylar yaka ve manşet kısımlarında bulunuyor.\nKabanın kesimi nasıl?\nKısa boy kesime sahip olup belden bağlamalı kuşak detayıyla vücut formunu ortaya çıkaran modern bir siluet sunuyor.\nBu kaban hangi ortamlarda giyilebilir?\nGünlük kullanımdan özel davet stiline kadar farklı ortamlarda rahatlıkla tercih edilebilir.\nÜrün Bilgileri\nYumuşak dokulu kaşe kumaş\nKürk yaka ve manşet detayı\nBelden bağlamalı kuşak\nGünlük kullanımdan özel davet stiline kadar uyumlu\nModern, güçlü ve feminen görünüm",
-      "url": "",
-      "category": "Kadın",
-      "grup": "dis",
-      "sezon": "kis",
-      "bedenler": [
-        {
-          "beden": "L",
-          "stok": 1,
-          "barkod": "2362501585911"
-        }
-      ],
-      "tedarik": "maxi"
-    },
-    {
       "id": "mm16869",
       "name": "Kuşaklı Kürk Detaylı Kısa Kaşe Kaban – Bej",
       "price": 2949,
@@ -8085,11 +8060,6 @@
       "grup": "dis",
       "sezon": "kis",
       "bedenler": [
-        {
-          "beden": "L",
-          "stok": 1,
-          "barkod": "2362501585959"
-        },
         {
           "beden": "XL",
           "stok": 1,
@@ -9657,7 +9627,7 @@
       "bedenler": [
         {
           "beden": "S",
-          "stok": 2,
+          "stok": 1,
           "barkod": "2362505873168"
         },
         {
