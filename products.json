@@ -8034,11 +8034,6 @@
           "beden": "L",
           "stok": 1,
           "barkod": "2362501585874"
-        },
-        {
-          "beden": "XL",
-          "stok": 1,
-          "barkod": "2362501585881"
         }
       ],
       "tedarik": "maxi"
@@ -11298,31 +11293,6 @@
           "beden": "Standart",
           "stok": 5,
           "barkod": "2362506916888"
-        }
-      ],
-      "tedarik": "maxi"
-    },
-    {
-      "id": "mm93146",
-      "name": "Pileli Gömlek – Kahverengi",
-      "price": 1249,
-      "images": [
-        "https://api.sakans.com/storage/maximodena/xml2-7354/80a312f96eb16d13.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-7354/c885333ee67dff6a.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-7354/4ec45dd32f21db24.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-7354/49ddb92dceb6fce1.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-7354/2a67555418cb29b7.jpg"
-      ],
-      "description": "Kahverengi Pileli Gömlek\nMateryal ve Kalite\nGömlek %100 pamuklu kumaştan üretilmiştir. Pamuklu yapısı sayesinde cilt dostu ve nefes alabilen bir kullanım imkânı sağlar.\nKalıp ve Beden Önerisi\nÜründe kullanılan numune, 163 cm boyunda ve 51 kg ağırlığındaki mankenin üzerinde S/36 beden olarak gösterilmiştir. Mankenin göğüs ölçüsü 84 cm, bel ölçüsü 63 cm, kalça ölçüsü 96 cm ve kol uzunluğu 56 cm'dir. Ürünlerin bedenleri Avrupa beden standartlarına göre hazırlanmıştır, beden seçiminde bu ölçüleri referans alabilirsiniz.\nÖne Çıkan Özellikler\n%100 pamuklu kumaş\nKahverengi renk\nPileli detay tasarım\nAvrupa beden standardına uygun kalıp\nSık Sorulan Sorular\nGömleğin kumaşı nedir?\nGömlek %100 pamuklu kumaştan üretilmiştir.\nBeden seçimimi nasıl yapmalıyım?\nÜrünlerin bedenleri Avrupa beden standartlarındadır. Numune üründe manken 163 cm boy, 51 kg ağırlık ölçülerinde S/36 beden giymektedir, bu ölçüleri kendi ölçülerinizle karşılaştırarak beden seçimi yapabilirsiniz.\nGömleğin bakımı nasıl yapılmalı?\nÜrünün kuru temizleme ile temizlenmesi önerilmektedir.\nÜrün Bilgileri\nKumaş İçeriği: %100 Pamuk\nModel Ölçüleri: Boy 163 cm, Kilo 51 kg, Kol Uzunluğu 56 cm, Göğüs 84 cm, Bel 63 cm, Kalça 96 cm\nMankenin üzerindeki numune S/36 bedendir\nÜrünlerimizin bedenleri Avrupa beden standartlarındadır\nEtiketi sökülmüş ve kullanım hatası olan ürünlerden firmamız sorumlu değildir\nKuru temizleme yapınız",
-      "url": "",
-      "category": "Kadın",
-      "grup": "ust",
-      "sezon": "kis",
-      "bedenler": [
-        {
-          "beden": "L",
-          "stok": 1,
-          "barkod": "2362506915768"
         }
       ],
       "tedarik": "maxi"
