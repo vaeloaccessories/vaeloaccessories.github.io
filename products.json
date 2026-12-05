@@ -42,6 +42,86 @@
   ],
   "products": [
     {
+      "id": "79004",
+      "name": "Vaelo Noel 2'li Paket Royal Gold + Champagne Saat",
+      "price": 9149,
+      "images": [
+        "https://www.vaelo.com.tr/assets/saat/1960.webp",
+        "https://www.vaelo.com.tr/assets/saat/1957.webp"
+      ],
+      "description": "Noel'e özel 2'li paket: Royal Gold Saat ve Champagne Saat birlikte. ayrı ayrı almaktan 1.649 TL daha uygun.\nPaketin en gösterişlisi: Royal Gold ve Champagne yan yana.\nPaket İçeriği\n1 adet Royal Gold Saat ve 1 adet Champagne Saat.\nİki saat de kadranda VAELO V imzalı. paslanmaz çelik kasa.\nMekanizma ve Garanti\nPilli (quartz) mekanizma.\nSu geçirmezlik: 5 ATM (50 metre).\nHer iki saat için 2 yıl garanti.\nÖne Çıkanlar\nYılbaşına yetişmesi için 21 Aralık'a kadar sipariş verin.\nSepette hediye paketini seçerek notunuzla gönderebilirsiniz.\nÖzel üretimdir; teslimat süresi 4–7 iş günüdür.\nTüm siparişlerde kargo ücretsiz. 14 gün iade.",
+      "category": "Saat",
+      "grup": "noel",
+      "sold": 0,
+      "noel": {
+        "normal": 10798,
+        "ids": [
+          "71960",
+          "71957"
+        ]
+      }
+    },
+    {
+      "id": "79003",
+      "name": "Vaelo Noel 2'li Paket Velocity Chrono + Obsidian Saat",
+      "price": 8849,
+      "images": [
+        "https://www.vaelo.com.tr/assets/saat/1975.webp",
+        "https://www.vaelo.com.tr/assets/saat/1977.webp"
+      ],
+      "description": "Noel'e özel 2'li paket: Velocity Chrono Saat ve Obsidian Saat birlikte. ayrı ayrı almaktan 1.649 TL daha uygun.\nKronograf ve koyu Signature: iki farklı karakter. tek kutu.\nPaket İçeriği\n1 adet Velocity Chrono Saat ve 1 adet Obsidian Saat.\nİki saat de kadranda VAELO V imzalı. paslanmaz çelik kasa.\nMekanizma ve Garanti\nPilli (quartz) mekanizma.\nSu geçirmezlik: 5 ATM (50 metre).\nHer iki saat için 2 yıl garanti.\nÖne Çıkanlar\nYılbaşına yetişmesi için 21 Aralık'a kadar sipariş verin.\nSepette hediye paketini seçerek notunuzla gönderebilirsiniz.\nÖzel üretimdir; teslimat süresi 4–7 iş günüdür.\nTüm siparişlerde kargo ücretsiz. 14 gün iade.",
+      "category": "Saat",
+      "grup": "noel",
+      "sold": 0,
+      "noel": {
+        "normal": 10498,
+        "ids": [
+          "71975",
+          "71977"
+        ]
+      }
+    },
+    {
+      "id": "79002",
+      "name": "Vaelo Noel 2'li Paket GMT Emerald + Imperial Saat",
+      "price": 7549,
+      "images": [
+        "https://www.vaelo.com.tr/assets/saat/1947.webp",
+        "https://www.vaelo.com.tr/assets/saat/1935.webp"
+      ],
+      "description": "Noel'e özel 2'li paket: GMT Emerald Saat ve Imperial Saat birlikte. ayrı ayrı almaktan 1.349 TL daha uygun.\nYeşilin iki hâli: sportif GMT Emerald ve klasik Imperial bir arada.\nPaket İçeriği\n1 adet GMT Emerald Saat ve 1 adet Imperial Saat.\nİki saat de kadranda VAELO V imzalı. paslanmaz çelik kasa.\nMekanizma ve Garanti\nPilli (quartz) mekanizma.\nSu geçirmezlik: 5 ATM (50 metre).\nHer iki saat için 2 yıl garanti.\nÖne Çıkanlar\nYılbaşına yetişmesi için 21 Aralık'a kadar sipariş verin.\nSepette hediye paketini seçerek notunuzla gönderebilirsiniz.\nÖzel üretimdir; teslimat süresi 4–7 iş günüdür.\nTüm siparişlerde kargo ücretsiz. 14 gün iade.",
+      "category": "Saat",
+      "grup": "noel",
+      "sold": 0,
+      "noel": {
+        "normal": 8898,
+        "ids": [
+          "71947",
+          "71935"
+        ]
+      }
+    },
+    {
+      "id": "79001",
+      "name": "Vaelo Noel 2'li Paket Marina + Rose Gem Saat",
+      "price": 6449,
+      "images": [
+        "https://www.vaelo.com.tr/assets/saat/1926.webp",
+        "https://www.vaelo.com.tr/assets/saat/1966.webp"
+      ],
+      "description": "Noel'e özel 2'li paket: Marina Saat ve Rose Gem Saat birlikte. ayrı ayrı almaktan 1.249 TL daha uygun.\nÇift saati: onun için sportif Marina. sevdiğin için taşlı Rose Gem.\nPaket İçeriği\n1 adet Marina Saat ve 1 adet Rose Gem Saat.\nİki saat de kadranda VAELO V imzalı. paslanmaz çelik kasa.\nMekanizma ve Garanti\nPilli (quartz) mekanizma.\nSu geçirmezlik: 5 ATM (50 metre).\nHer iki saat için 2 yıl garanti.\nÖne Çıkanlar\nYılbaşına yetişmesi için 21 Aralık'a kadar sipariş verin.\nSepette hediye paketini seçerek notunuzla gönderebilirsiniz.\nÖzel üretimdir; teslimat süresi 4–7 iş günüdür.\nTüm siparişlerde kargo ücretsiz. 14 gün iade.",
+      "category": "Saat",
+      "grup": "noel",
+      "sold": 0,
+      "noel": {
+        "normal": 7698,
+        "ids": [
+          "71926",
+          "71966"
+        ]
+      }
+    },
+    {
       "id": "50995025",
       "name": "Vaelo Signature Sweatshirt – Beyaz",
       "price": 1499,

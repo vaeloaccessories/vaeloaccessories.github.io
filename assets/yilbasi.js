@@ -126,6 +126,7 @@
       bayi.parentNode.insertBefore(kurum, bayi);
     }
     noel(ana, hero);
+    anaPaket(ana);
   }
 
   /* ---------- NOEL SÜSLERİ ---------- */
@@ -333,6 +334,70 @@
         '<div><b>Yılbaşına yetişsin</b>21 Aralık\'a kadar sipariş verin. Sepette hediye paketini seçin, notunuzla gönderelim.</div>');
       buy.parentNode.insertBefore(h, buy);
     }
+    urunPaket();
+  }
+
+  /* ---------- NOEL 2'Lİ PAKETLER ---------- */
+  var TRH = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'İ': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'Ç': 'c', 'Ğ': 'g', 'Ö': 'o', 'Ş': 's', 'Ü': 'u', 'Ė': 'e', 'ė': 'e' };
+  function slug(p) {
+    return String(p.name).replace(/^vaelo\s+/i, '').trim().replace(/[^\x00-\x7F]/g, function (c) { return TRH[c] || ''; }).toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + p.id;
+  }
+  function tl(n) { return '₺' + Number(n).toLocaleString('tr-TR'); }
+  function paketler(cb) {
+    fetch('/products.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+      cb((d.products || []).filter(function (p) { return p.grup === 'noel' && p.noel && !p.gizli; }));
+    }).catch(function () {});
+  }
+  var pcss = '' +
+    '.yb-pk{background:#0a0a0a;color:#fff;padding:80px 0;position:relative;overflow:hidden}' +
+    '.yb-pk .ya-wrap{position:relative;z-index:1}' +
+    '.yb-pk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}' +
+    '.yb-pk-k{display:flex;flex-direction:column;gap:12px;color:#fff;text-decoration:none}' +
+    '.yb-pk-ph{position:relative;background:#fff;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:18px 10px 40px;box-sizing:border-box;gap:4px}' +
+    '.yb-pk-ph img{width:48%!important;height:100%!important;max-width:none!important;object-fit:contain!important;display:block}' +
+    '.yb-pk-av{position:absolute;bottom:12px;left:12px;background:#6e1a26;color:#fff;font-size:11px;letter-spacing:.12em;padding:6px 10px;text-transform:uppercase}' +
+    '.yb-pk-k h3{margin:4px 0 0;font-size:16px;font-weight:400;letter-spacing:.02em}' +
+    '.yb-pk-f{display:flex;gap:10px;align-items:baseline;font-size:16px}.yb-pk-f s{color:#8a8780;font-size:14px}' +
+    '.yb-pk-b{display:block;margin-top:4px;text-align:center;border:1px solid #fff;padding:14px!important;line-height:1.2;font-size:12px;letter-spacing:.2em;text-transform:uppercase}' +
+    '.yb-pk-k:hover .yb-pk-b{background:#fff;color:#0a0a0a}' +
+    '.yb-pk-u{display:flex;gap:14px;align-items:center;margin:12px 0 16px;padding:14px 16px;border:1px solid #1f4d3a;color:inherit;text-decoration:none;font-size:13px;line-height:1.5}' +
+    '.yb-pk-u img{width:54px;height:54px;object-fit:contain;background:#f4f3f0;flex:0 0 auto}.yb-pk-u b{display:block;font-weight:500;color:#1f4d3a}' +
+    '@media(max-width:1000px){.yb-pk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
+    '@media(max-width:560px){.yb-pk-grid{grid-template-columns:1fr}.yb-pk{padding:56px 0}}';
+  function pkStil() { if (q('#yb-pk-css')) return; var st = el('style'); st.id = 'yb-pk-css'; st.textContent = pcss; document.head.appendChild(st); }
+
+  function anaPaket(ana) {
+    paketler(function (list) {
+      if (!list.length) return;
+      pkStil();
+      var sec = el('section', 'yb-pk'); sec.id = 'noel-paket';
+      var kart = list.map(function (p) {
+        var imgs = (p.images || []).slice(0, 2).map(function (u) { return '<img src="' + u + '" alt="" loading="lazy" referrerpolicy="no-referrer">'; }).join('');
+        var ad = String(p.name).replace(/^vaelo\s+/i, '').replace(/^Noel 2'li Paket\s*/i, '').replace(/\s*Saat$/i, '');
+        return '<a class="yb-pk-k" href="/urun/' + slug(p) + '.html"><div class="yb-pk-ph">' + imgs + '<span class="yb-pk-av">' + tl(p.noel.normal - p.price).replace('₺', '') + ' TL avantaj</span></div>' +
+          '<h3>' + ad + '</h3><div class="yb-pk-f"><span>' + tl(p.price) + '</span><s>' + tl(p.noel.normal) + '</s></div><span class="yb-pk-b">Paketi İncele</span></a>';
+      }).join('');
+      sec.innerHTML = '<div class="ya-wrap"><div class="ya-head"><div><p class="ya-eyebrow" style="color:#cfcac0">Noel\'e özel</p><h2 class="ya-serif" style="color:#fff">2\'li paketler.</h2></div>' +
+        '<p style="margin:0;max-width:360px;font-size:14px;line-height:1.6;color:#cfcac0">İki saat, tek kutu. Biri sana, biri sevdiğine; ayrı ayrı almaktan daha uygun.</p></div><div class="yb-pk-grid">' + kart + '</div></div>';
+      sec.insertBefore(desen('#ffffff'), sec.firstChild);
+      var reh = q('#yb-rehber', ana);
+      if (reh) reh.parentNode.insertBefore(sec, reh); else return;
+    });
+  }
+
+  function urunPaket() {
+    var info = q('main .info[data-id]'); if (!info) return;
+    var id = info.getAttribute('data-id');
+    paketler(function (list) {
+      var p = list.filter(function (x) { return x.noel.ids.indexOf(id) >= 0; })[0];
+      if (!p) return;
+      pkStil();
+      var ad = String(p.name).replace(/^vaelo\s+/i, '').replace(/\s*Saat$/i, '');
+      var a = el('a', 'yb-pk-u', '<img src="' + (p.images[0] || '') + '" alt="" referrerpolicy="no-referrer"><div><b>Bu saat Noel 2\'li paketinde</b>' + ad + ' · ' + tl(p.price) + ' (' + tl(p.noel.normal - p.price).replace('₺', '') + ' TL avantaj) →</div>');
+      a.href = '/urun/' + slug(p) + '.html';
+      var h = q('.yb-hediye'); (h || q('main .info .buy') || info.lastChild).parentNode.insertBefore(a, (h ? h.nextSibling : null));
+    });
   }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', kur) : kur();
 })();
