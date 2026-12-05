@@ -1,12 +1,14 @@
-/* VAELO Yılbaşı konsepti (DEMO)
- * Şimdilik yalnızca adresin sonuna ?yilbasi=1 eklenince görünür; müşteriler normal siteyi görür.
- * Canlıya almak için aşağıdaki DEMO satırını  var acik = true;  yap.
+/* VAELO Yılbaşı / Noel teması (CANLI)
+ * 2 Ocak 2027 00:00'a kadar herkese görünür, sonra kendiliğinden kapanır.
+ * ?yilbasi=1 ile her zaman açılır, ?yilbasi=0 ile kapalı görülür.
+ * Ana sayfa + tüm ürün sayfaları (urun/) bu dosyayı yükler.
  * Ana sayfadaki hero yazılarını yılbaşına çevirir, kar efekti + geri sayım ekler,
  * bütçeye göre "Hediye Rehberi" ve "Hediye Kutusu / Kurumsal" bölümlerini ekler.
  */
 (function () {
   'use strict';
-  var acik = /[?&]yilbasi=1/.test(location.search); // DEMO
+  var BITIS = new Date('2027-01-02T00:00:00+03:00').getTime();
+  var acik = /[?&]yilbasi=1/.test(location.search) || (Date.now() < BITIS && !/[?&]yilbasi=0/.test(location.search));
   if (!acik) return;
   var HEDEF = new Date('2027-01-01T00:00:00+03:00').getTime();
 
@@ -44,7 +46,8 @@
   function fiyat(card) { var p = q('.ya-pr', card); return p ? parseInt(p.textContent.replace(/[^0-9]/g, ''), 10) || 0 : 0; }
 
   function kur() {
-    var ana = q('#yeniAna'); if (!ana) return;
+    var ana = q('#yeniAna');
+    if (!ana) { if (q('main .info[data-id]')) urun(); return; }
     var st = el('style'); st.id = 'yilbasi-css'; st.textContent = css; document.head.appendChild(st);
 
     /* 1) Hero yazıları */
@@ -270,6 +273,66 @@
     }
     var kurum = q('.yb-kurum', ana);
     if (kurum) kurum.insertBefore(desen('#ffffff'), kurum.firstChild);
+  }
+
+  /* ---------- ÜRÜN SAYFALARI ---------- */
+  function urun() {
+    var st = el('style'); st.textContent = '' +
+      'body{position:relative}' +
+      '.yb-isik2{position:relative;height:34px;margin-top:-6px;pointer-events:none;overflow:hidden}' +
+      '.yb-isik2 svg{width:100%;height:34px;display:block}' +
+      '.yb-isik2 circle{animation:ybyan 1.6s ease-in-out infinite}@keyframes ybyan{0%,100%{opacity:1}50%{opacity:.25}}' +
+      '.yb-dal2{position:absolute;top:0;width:min(16vw,200px);pointer-events:none;z-index:3}.yb-dal2.l{left:0}.yb-dal2.r{right:0;transform:scaleX(-1)}' +
+      '.yb-kar2{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}' +
+      '.yb-kar2 svg{position:absolute;top:-30px;animation:ybfall2 linear infinite;opacity:.8}@keyframes ybfall2{to{transform:translateY(110vh) translateX(30px) rotate(90deg)}}' +
+      'main .gallery{position:relative}' +
+      '.yb-g-rozet{position:absolute;top:14px;left:14px;z-index:2;background:#1f4d3a;color:#fff;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:7px 11px;pointer-events:none}' +
+      '.yb-g-fiyonk{position:absolute;top:0;right:0;width:92px;height:92px;z-index:2;pointer-events:none}' +
+      '.yb-hediye{display:flex;gap:14px;align-items:center;margin:16px 0;padding:14px 16px;background:#6e1a26;color:#fff;font-size:13px;line-height:1.55}' +
+      '.yb-hediye svg{flex:0 0 auto}.yb-hediye b{display:block;font-weight:500;letter-spacing:.04em}' +
+      '.more{position:relative}' +
+      '@media(max-width:800px){.yb-dal2{width:24vw}.yb-g-fiyonk{width:70px;height:70px}}' +
+      '@media(prefers-reduced-motion:reduce){.yb-isik2 circle,.yb-kar2 svg{animation:none}}';
+    document.head.appendChild(st);
+
+    var hd = q('header');
+    if (hd) {
+      var w = 1600, n = 40, svg = '<svg viewBox="0 0 ' + w + ' 34" preserveAspectRatio="none" aria-hidden="true"><path d="';
+      for (var i = 0; i <= n; i++) { var x = i * w / n; svg += (i ? ' Q' + (x - w / n / 2) + ' 22 ' : 'M') + x + ' 4'; }
+      svg += '" stroke="#2b2b2b" stroke-width="1.5" fill="none"/>';
+      var renk = ['#e6343f', '#f2c14e', '#3fbf6a', '#4aa3f0', '#c9ccd1'];
+      for (var j = 0; j < n; j++) { var cx = j * w / n + w / n / 2; svg += '<rect x="' + (cx - 2.5) + '" y="11" width="5" height="5" fill="#333"/><circle cx="' + cx + '" cy="21" r="5.5" fill="' + renk[j % 5] + '" style="animation-delay:-' + (j % 5) * 0.32 + 's"/>'; }
+      var isik = el('div', 'yb-isik2', svg + '</svg>');
+      hd.parentNode.insertBefore(isik, hd.nextSibling);
+      var l = el('div', 'yb-dal2 l', dalSvg()), r = el('div', 'yb-dal2 r', dalSvg());
+      var ut = Math.round(hd.getBoundingClientRect().bottom + window.scrollY) + 'px';
+      l.style.top = r.style.top = ut;
+      document.body.appendChild(l); document.body.appendChild(r);
+    }
+
+    var kar = el('div', 'yb-kar2'); kar.setAttribute('aria-hidden', 'true');
+    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      for (var k = 0; k < 26; k++) {
+        var wr = el('span'); wr.innerHTML = kristal(9 + (k % 4) * 5, k % 3 ? '#b8c6d3' : '#cfd8e0');
+        var sv = wr.firstChild;
+        sv.style.left = ((k * 53 + 7) % 100) + '%'; sv.style.animationDuration = (12 + (k % 5) * 3) + 's'; sv.style.animationDelay = '-' + ((k * 2.3) % 18).toFixed(1) + 's';
+        kar.appendChild(sv);
+      }
+    }
+    document.body.appendChild(kar);
+
+    var gal = q('main .gallery');
+    if (gal) {
+      gal.appendChild(el('span', 'yb-g-rozet', 'Noel hediyesi'));
+      gal.insertAdjacentHTML('beforeend', '<svg class="yb-g-fiyonk" viewBox="0 0 70 70" aria-hidden="true"><path d="M20 0 L70 50 L70 64 L6 0 Z" fill="' + BORDO + '"/>' +
+        '<path d="M44 20 q-16 -16 -6 -18 q8 0 6 18 z" fill="#8c2433"/><path d="M44 20 q16 -8 18 2 q-2 8 -18 -2 z" fill="#8c2433"/><circle cx="44" cy="20" r="4" fill="#5a121d"/></svg>');
+    }
+    var buy = q('main .info .buy');
+    if (buy) {
+      var h = el('div', 'yb-hediye', '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="16" width="28" height="20" fill="#0a0a0a"/><rect x="4" y="11" width="32" height="7" fill="#161616"/><rect x="18" y="11" width="4" height="25" fill="#fff"/><path d="M20 11 q-10 -12 -12 -4 q0 4 12 4z M20 11 q10 -12 12 -4 q0 4 -12 4z" fill="#fff"/></svg>' +
+        '<div><b>Yılbaşına yetişsin</b>21 Aralık\'a kadar sipariş verin. Sepette hediye paketini seçin, notunuzla gönderelim.</div>');
+      buy.parentNode.insertBefore(h, buy);
+    }
   }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', kur) : kur();
 })();
