@@ -1,0 +1,53 @@
+name: Instagram görsellerini üret
+
+# .github/insta/*.html tasarımlarını 1080 genişlikte JPG'ye çevirir ve assets/insta/ altına kaydeder.
+on:
+  push:
+    paths:
+      - '.github/insta/**'
+      - '.github/workflows/insta.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Playwright kur
+        run: |
+          npm i --no-save playwright@1.47.2
+          npx playwright install --with-deps chromium
+      - name: Görselleri üret
+        run: |
+          mkdir -p assets/insta
+          cat > render.mjs <<'EOF'
+          import { chromium } from 'playwright';
+          import fs from 'node:fs';
+          const b = await chromium.launch();
+          for (const f of fs.readdirSync('.github/insta').filter((x) => x.endsWith('.html'))) {
+            const story = f.startsWith('S');
+            const p = await b.newPage({ viewport: { width: 1080, height: story ? 1920 : 1350 } });
+            await p.goto('file://' + process.cwd() + '/.github/insta/' + f, { waitUntil: 'networkidle' });
+            await p.evaluate(() => document.fonts.ready);
+            await p.waitForTimeout(800);
+            await p.screenshot({ path: 'assets/insta/' + f.replace('.html', '').toLowerCase() + '.jpg', type: 'jpeg', quality: 92 });
+            await p.close();
+          }
+          await b.close();
+          EOF
+          node render.mjs
+          ls -la assets/insta
+      - name: Kaydet
+        run: |
+          git config user.name "vaelo-panel"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/insta
+          git commit -m "Instagram görselleri üretildi" || exit 0
+          git pull --rebase -q
+          git push
