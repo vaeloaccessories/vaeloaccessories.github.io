@@ -122,6 +122,154 @@
       bayi.parentNode.insertBefore(kutu, bayi);
       bayi.parentNode.insertBefore(kurum, bayi);
     }
+    noel(ana, hero);
+  }
+
+  /* ---------- NOEL SÜSLERİ ---------- */
+  var YESIL = '#1f4d3a', YESIL2 = '#2f6b4f', BORDO = '#6e1a26', GUMUS = '#c9ccd1';
+  var ncss = '' +
+    '.yb-isik{position:absolute;left:0;right:0;top:100%;height:34px;pointer-events:none;z-index:5}' +
+    '.yb-isik svg{width:100%;height:34px;display:block}' +
+    '.yb-isik circle{animation:ybyan 1.6s ease-in-out infinite}' +
+    '@keyframes ybyan{0%,100%{opacity:1}50%{opacity:.25}}' +
+    '#yeniAna .ya-hero2{padding-top:calc(var(--bar,0px) + 230px)!important}' +
+    '#yeniAna .yb-dal{position:absolute;top:0;width:min(26vw,300px);pointer-events:none;z-index:2}' +
+    '#yeniAna .yb-dal.l{left:0}#yeniAna .yb-dal.r{right:0;transform:scaleX(-1)}' +
+    '#yeniAna .yb-top{position:absolute;top:0;pointer-events:none;z-index:2;transform-origin:50% 0;animation:ybsal 4s ease-in-out infinite}' +
+    '@keyframes ybsal{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}' +
+    '#yeniAna .yb-snow svg{position:absolute;top:-30px;animation:ybfall linear infinite}' +
+        '#yeniAna .yb-kar-ust{position:absolute;left:0;right:0;top:0;height:22px;pointer-events:none;z-index:3}' +
+    '#yeniAna .yb-kar-ust svg{width:100%;height:22px;display:block}' +
+    '#yeniAna .yb-rehber,#yeniAna .yb-kutu,#yeniAna .yb-kurum{position:relative;overflow:hidden}' +
+    '#yeniAna .yb-desen{position:absolute;inset:0;pointer-events:none;opacity:.07}' +
+    '#yeniAna .yb-rehber .ya-wrap,#yeniAna .yb-kutu .ya-wrap,#yeniAna .yb-kurum .ya-wrap{position:relative;z-index:1}' +
+    '#yeniAna .yb-rehber .ya-ph{position:relative}' +
+    '#yeniAna .yb-fiyonk{position:absolute;top:-2px;right:-2px;width:70px;height:70px;pointer-events:none;z-index:2}' +
+    '#yeniAna .yb-kutu-svg{width:190px;height:auto;flex:0 0 auto;pointer-events:none}' +
+    '@media(max-width:900px){#yeniAna .ya-hero2{padding-top:calc(var(--bar,0px) + 150px)!important}}' +
+    '@media(max-width:800px){#yeniAna .yb-dal{width:38vw}#yeniAna .yb-top{display:none}#yeniAna .yb-top.m{display:block}#yeniAna .yb-kutu-svg{display:none}}' +
+    '@media(prefers-reduced-motion:reduce){.yb-isik circle,#yeniAna .yb-top,#yeniAna .yb-snow svg{animation:none}}';
+
+  function dalSvg() {
+    var g = '';
+    function dal(x0, y0, uz, aci, kal) {
+      var r = aci * Math.PI / 180, dx = Math.cos(r), dy = Math.sin(r);
+      g += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + (x0 + dx * uz).toFixed(1) + '" y2="' + (y0 + dy * uz).toFixed(1) + '" stroke="#4a3a2a" stroke-width="' + kal + '" stroke-linecap="round"/>';
+      for (var t = 6; t < uz; t += 5) {
+        var px = x0 + dx * t, py = y0 + dy * t, n = 26 * (1 - t / uz) + 8;
+        [-1, 1].forEach(function (s, j) {
+          var a = r + s * 0.95 + (t % 3 - 1) * 0.08, c = (t + j) % 3 ? YESIL : YESIL2;
+          g += '<line x1="' + px.toFixed(1) + '" y1="' + py.toFixed(1) + '" x2="' + (px + Math.cos(a) * n).toFixed(1) + '" y2="' + (py + Math.sin(a) * n).toFixed(1) + '" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round"/>';
+        });
+      }
+    }
+    dal(-10, -10, 300, 18, 3); dal(-10, -10, 210, 48, 2.6); dal(60, 10, 150, 5, 2); dal(10, 40, 120, 70, 2);
+    var top = '';
+    [[150, 70, BORDO], [228, 88, GUMUS], [92, 124, BORDO]].forEach(function (b) {
+      top += '<line x1="' + b[0] + '" y1="' + (b[1] - 30) + '" x2="' + b[0] + '" y2="' + (b[1] - 12) + '" stroke="#9a948a" stroke-width="1"/><rect x="' + (b[0] - 4) + '" y="' + (b[1] - 14) + '" width="8" height="5" fill="#b9b4aa"/><circle cx="' + b[0] + '" cy="' + b[1] + '" r="11" fill="' + b[2] + '"/><circle cx="' + (b[0] - 4) + '" cy="' + (b[1] - 4) + '" r="3" fill="#fff" opacity=".55"/>';
+    });
+    var berry = '';
+    [[40, 36], [47, 42], [38, 46], [178, 40], [185, 34]].forEach(function (b) { berry += '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="5" fill="#a3172a"/>'; });
+    return '<svg viewBox="0 0 360 240" aria-hidden="true">' + g + top + berry + '</svg>';
+  }
+  function topSvg(renk, ip) {
+    return '<svg width="54" height="' + (ip + 64) + '" viewBox="0 0 54 ' + (ip + 64) + '" aria-hidden="true"><line x1="27" y1="0" x2="27" y2="' + ip + '" stroke="#b5afa4" stroke-width="1"/>' +
+      '<rect x="20" y="' + ip + '" width="14" height="9" rx="2" fill="#bdb8ae"/><circle cx="27" cy="' + (ip + 32) + '" r="24" fill="' + renk + '"/>' +
+      '<path d="M5 ' + (ip + 28) + ' Q27 ' + (ip + 40) + ' 49 ' + (ip + 28) + '" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none"/>' +
+      '<path d="M4 ' + (ip + 38) + ' Q27 ' + (ip + 50) + ' 50 ' + (ip + 38) + '" stroke="#fff" stroke-opacity=".2" stroke-width="2" fill="none"/>' +
+      '<circle cx="18" cy="' + (ip + 22) + '" r="6" fill="#fff" opacity=".45"/></svg>';
+  }
+  function kristal(b, renk) {
+    var k = '';
+    for (var i = 0; i < 6; i++) {
+      k += '<g transform="rotate(' + i * 60 + ' 12 12)"><line x1="12" y1="12" x2="12" y2="1" /><line x1="12" y1="5" x2="9" y2="2.5"/><line x1="12" y1="5" x2="15" y2="2.5"/></g>';
+    }
+    return '<svg width="' + b + '" height="' + b + '" viewBox="0 0 24 24" fill="none" stroke="' + renk + '" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">' + k + '</svg>';
+  }
+  function desen(renk) {
+    var d = el('div', 'yb-desen'); d.setAttribute('aria-hidden', 'true');
+    var s = kristal(36, renk).replace('<svg ', '<svg x="0" y="0" ');
+    d.style.backgroundImage = 'url("data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140">' +
+      s.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace('x="0" y="0"', 'x="20" y="20"') +
+      kristal(22, renk).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" x="95" y="90" ') + '</svg>') + '")';
+    return d;
+  }
+
+  function noel(ana, hero) {
+    var st = el('style'); st.textContent = ncss; document.head.appendChild(st);
+
+    /* yılbaşı ışıkları: menünün altında */
+    var hd = q('header');
+    if (hd) {
+      if (getComputedStyle(hd).position === 'static') hd.style.position = 'relative';
+      var isik = el('div', 'yb-isik'); isik.setAttribute('aria-hidden', 'true');
+      var w = 1600, n = 40, svg = '<svg viewBox="0 0 ' + w + ' 34" preserveAspectRatio="none"><path d="';
+      for (var i = 0; i <= n; i++) { var x = i * w / n; svg += (i ? ' Q' + (x - w / n / 2) + ' 22 ' : 'M') + x + ' 4'; }
+      svg += '" stroke="#2b2b2b" stroke-width="1.5" fill="none"/>';
+      var renk = ['#e6343f', '#f2c14e', '#3fbf6a', '#4aa3f0', '#ffffff'];
+      for (var j = 0; j < n; j++) {
+        var cx = j * w / n + w / n / 2;
+        svg += '<rect x="' + (cx - 2.5) + '" y="11" width="5" height="5" fill="#333"/><circle cx="' + cx + '" cy="21" r="5.5" fill="' + renk[j % 5] + '" style="animation-delay:-' + (j % 5) * 0.32 + 's"/>';
+      }
+      isik.innerHTML = svg + '</svg>';
+      hd.appendChild(isik);
+    }
+
+    if (hero) {
+      /* çam dalları köşelerde */
+      var l = el('div', 'yb-dal l', dalSvg()), r = el('div', 'yb-dal r', dalSvg());
+      hero.appendChild(l); hero.appendChild(r);
+      /* asılı Noel topları */
+      var ust = 0;
+      if (hd) ust = Math.max(0, Math.round(hd.getBoundingClientRect().bottom - hero.getBoundingClientRect().top));
+      l.style.top = r.style.top = ust + 'px';
+      var mob = window.innerWidth <= 800;
+      (mob ? [[84, YESIL, 14]] : [[33, BORDO, 110], [50, YESIL, 18], [76, GUMUS, 20], [44, GUMUS, 60], [96, BORDO, 120]]).forEach(function (t, i) {
+        var e = el('div', 'yb-top m', topSvg(t[1], t[2]));
+        e.style.left = t[0] + '%'; e.style.top = ust + 'px'; e.style.animationDelay = '-' + i * 0.9 + 's';
+        hero.appendChild(e);
+      });
+      /* daha belirgin kar taneleri */
+      var kar = q('.yb-snow', hero);
+      if (kar) for (var k = 0; k < 22; k++) {
+        var wrap = el('span'); wrap.innerHTML = kristal(10 + (k % 4) * 5, k % 3 ? '#b8c6d3' : '#cfd8e0');
+        var sv = wrap.firstChild;
+        sv.style.left = ((k * 53 + 7) % 100) + '%'; sv.style.animationDuration = (12 + (k % 5) * 3) + 's';
+        sv.style.animationDelay = '-' + ((k * 2.3) % 18).toFixed(1) + 's';
+        kar.appendChild(sv);
+      }
+    }
+
+    /* şeridin üstüne kar birikintisi */
+    var tick = q('.yb-kurum', ana);
+    if (tick) {
+      var ku = el('div', 'yb-kar-ust'); ku.setAttribute('aria-hidden', 'true');
+      var p = 'M0 0 L0 8';
+      for (var x2 = 0; x2 <= 1600; x2 += 40) p += ' Q' + (x2 + 20) + ' ' + (x2 % 80 ? 22 : 16) + ' ' + (x2 + 40) + ' ' + (x2 % 120 ? 8 : 11);
+      ku.innerHTML = '<svg viewBox="0 0 1600 22" preserveAspectRatio="none"><path d="' + p + ' L1600 0 Z" fill="#ffffff"/></svg>';
+      tick.appendChild(ku);
+    }
+
+    /* rehber kartlarına fiyonk + kar deseni */
+    var reh = q('#yb-rehber');
+    if (reh) {
+      reh.insertBefore(desen('%231f4d3a'.replace('%23', '#')), reh.firstChild);
+      reh.querySelectorAll('.ya-ph').forEach(function (ph) {
+        ph.insertAdjacentHTML('beforeend', '<svg class="yb-fiyonk" viewBox="0 0 70 70" aria-hidden="true"><path d="M20 0 L70 50 L70 64 L6 0 Z" fill="' + BORDO + '"/>' +
+          '<path d="M44 20 q-16 -16 -6 -18 q8 0 6 18 z" fill="#8c2433"/><path d="M44 20 q16 -8 18 2 q-2 8 -18 -2 z" fill="#8c2433"/><circle cx="44" cy="20" r="4" fill="#5a121d"/></svg>');
+      });
+      var rz = reh.querySelectorAll('.ya-rozet'); rz.forEach(function (z) { z.textContent = 'Noel hediyesi'; z.style.background = YESIL; });
+    }
+    var kutu = q('.yb-kutu', ana);
+    if (kutu) {
+      kutu.insertBefore(desen(BORDO), kutu.firstChild);
+      var kw = q('.yb-kurum .ya-wrap', ana), kb = kw && q('.ya-btn', kw);
+      if (kb) kb.insertAdjacentHTML('beforebegin', '<svg class="yb-kutu-svg" viewBox="0 0 260 220" aria-hidden="true"><rect x="40" y="90" width="180" height="130" fill="#0a0a0a"/><rect x="30" y="70" width="200" height="32" fill="#161616"/>' +
+        '<rect x="118" y="70" width="24" height="150" fill="' + BORDO + '"/><path d="M130 70 q-60 -70 -70 -20 q0 20 70 20z" fill="#8c2433"/><path d="M130 70 q60 -70 70 -20 q0 20 -70 20z" fill="#8c2433"/>' +
+        '<circle cx="130" cy="68" r="9" fill="#5a121d"/><text x="130" y="170" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="22" letter-spacing="6" fill="#fff">VAĖLO</text></svg>');
+    }
+    var kurum = q('.yb-kurum', ana);
+    if (kurum) kurum.insertBefore(desen('#ffffff'), kurum.firstChild);
   }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', kur) : kur();
 })();
