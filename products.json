@@ -42,83 +42,141 @@
   ],
   "products": [
     {
-      "id": "79004",
-      "name": "Vaelo Noel 2'li Paket Royal Gold + Champagne Saat",
-      "price": 9149,
-      "images": [
-        "https://www.vaelo.com.tr/assets/saat/1960.webp",
-        "https://www.vaelo.com.tr/assets/saat/1957.webp"
-      ],
-      "description": "Noel'e özel 2'li paket: Royal Gold Saat ve Champagne Saat birlikte. ayrı ayrı almaktan 1.649 TL daha uygun.\nPaketin en gösterişlisi: Royal Gold ve Champagne yan yana.\nPaket İçeriği\n1 adet Royal Gold Saat ve 1 adet Champagne Saat.\nİki saat de kadranda VAELO V imzalı. paslanmaz çelik kasa.\nMekanizma ve Garanti\nPilli (quartz) mekanizma.\nSu geçirmezlik: 5 ATM (50 metre).\nHer iki saat için 2 yıl garanti.\nÖne Çıkanlar\nYılbaşına yetişmesi için 21 Aralık'a kadar sipariş verin.\nSepette hediye paketini seçerek notunuzla gönderebilirsiniz.\nÖzel üretimdir; teslimat süresi 4–7 iş günüdür.\nTüm siparişlerde kargo ücretsiz. 14 gün iade.",
-      "category": "Saat",
-      "grup": "noel",
-      "sold": 0,
-      "noel": {
-        "normal": 10798,
-        "ids": [
-          "71960",
-          "71957"
-        ]
-      }
-    },
-    {
-      "id": "79003",
-      "name": "Vaelo Noel 2'li Paket Velocity Chrono + Obsidian Saat",
-      "price": 8849,
-      "images": [
-        "https://www.vaelo.com.tr/assets/saat/1975.webp",
-        "https://www.vaelo.com.tr/assets/saat/1977.webp"
-      ],
-      "description": "Noel'e özel 2'li paket: Velocity Chrono Saat ve Obsidian Saat birlikte. ayrı ayrı almaktan 1.649 TL daha uygun.\nKronograf ve koyu Signature: iki farklı karakter. tek kutu.\nPaket İçeriği\n1 adet Velocity Chrono Saat ve 1 adet Obsidian Saat.\nİki saat de kadranda VAELO V imzalı. paslanmaz çelik kasa.\nMekanizma ve Garanti\nPilli (quartz) mekanizma.\nSu geçirmezlik: 5 ATM (50 metre).\nHer iki saat için 2 yıl garanti.\nÖne Çıkanlar\nYılbaşına yetişmesi için 21 Aralık'a kadar sipariş verin.\nSepette hediye paketini seçerek notunuzla gönderebilirsiniz.\nÖzel üretimdir; teslimat süresi 4–7 iş günüdür.\nTüm siparişlerde kargo ücretsiz. 14 gün iade.",
-      "category": "Saat",
-      "grup": "noel",
-      "sold": 0,
-      "noel": {
-        "normal": 10498,
-        "ids": [
-          "71975",
-          "71977"
-        ]
-      }
-    },
-    {
-      "id": "79002",
-      "name": "Vaelo Noel 2'li Paket GMT Emerald + Imperial Saat",
+      "id": "79011",
+      "name": "Vaelo Noel Çift Paketi Kırmızı GMT Crimson ve Rubis Saat",
       "price": 7549,
       "images": [
-        "https://www.vaelo.com.tr/assets/saat/1947.webp",
-        "https://www.vaelo.com.tr/assets/saat/1935.webp"
+        "https://www.vaelo.com.tr/assets/saat/1950.webp",
+        "https://www.vaelo.com.tr/assets/saat/1971.webp"
       ],
-      "description": "Noel'e özel 2'li paket: GMT Emerald Saat ve Imperial Saat birlikte. ayrı ayrı almaktan 1.349 TL daha uygun.\nYeşilin iki hâli: sportif GMT Emerald ve klasik Imperial bir arada.\nPaket İçeriği\n1 adet GMT Emerald Saat ve 1 adet Imperial Saat.\nİki saat de kadranda VAELO V imzalı. paslanmaz çelik kasa.\nMekanizma ve Garanti\nPilli (quartz) mekanizma.\nSu geçirmezlik: 5 ATM (50 metre).\nHer iki saat için 2 yıl garanti.\nÖne Çıkanlar\nYılbaşına yetişmesi için 21 Aralık'a kadar sipariş verin.\nSepette hediye paketini seçerek notunuzla gönderebilirsiniz.\nÖzel üretimdir; teslimat süresi 4–7 iş günüdür.\nTüm siparişlerde kargo ücretsiz. 14 gün iade.",
+      "description": "Noel'e özel kırmızı çift paketi: erkek için GMT Crimson Saat. kadın için Rubis Saat. Ayrı ayrı almaktan 2.549 TL daha uygun.\nKırmızı detaylı GMT Crimson ona. yakut kırmızısı Rubis sevdiğine.\nPaket İçeriği\n1 adet GMT Crimson Saat (erkek) ve 1 adet Rubis Saat (kadın).\nİki saat de kadranda VAELO V imzalı. paslanmaz çelik kasa.\nMekanizma ve Garanti\nPilli (quartz) mekanizma.\nSu geçirmezlik: 5 ATM (50 metre).\nHer iki saat için 2 yıl garanti.\nÖne Çıkanlar\nYılbaşına yetişmesi için 21 Aralık'a kadar sipariş verin.\nSepette hediye paketini seçerek notunuzla gönderebilirsiniz.\nÖzel üretimdir; teslimat süresi 4–7 iş günüdür.\nTüm siparişlerde kargo ücretsiz. 14 gün iade.",
       "category": "Saat",
       "grup": "noel",
       "sold": 0,
       "noel": {
-        "normal": 8898,
+        "normal": 10098,
         "ids": [
-          "71947",
-          "71935"
-        ]
+          "71950",
+          "71971"
+        ],
+        "tema": "Kırmızı",
+        "erkek": "GMT Crimson",
+        "kadin": "Rubis"
       }
     },
     {
-      "id": "79001",
-      "name": "Vaelo Noel 2'li Paket Marina + Rose Gem Saat",
-      "price": 6449,
+      "id": "79012",
+      "name": "Vaelo Noel Çift Paketi Yeşil Royal Gold ve Emeraude Saat",
+      "price": 7149,
       "images": [
-        "https://www.vaelo.com.tr/assets/saat/1926.webp",
-        "https://www.vaelo.com.tr/assets/saat/1966.webp"
+        "https://www.vaelo.com.tr/assets/saat/1960.webp",
+        "https://www.vaelo.com.tr/assets/saat/1968.webp"
       ],
-      "description": "Noel'e özel 2'li paket: Marina Saat ve Rose Gem Saat birlikte. ayrı ayrı almaktan 1.249 TL daha uygun.\nÇift saati: onun için sportif Marina. sevdiğin için taşlı Rose Gem.\nPaket İçeriği\n1 adet Marina Saat ve 1 adet Rose Gem Saat.\nİki saat de kadranda VAELO V imzalı. paslanmaz çelik kasa.\nMekanizma ve Garanti\nPilli (quartz) mekanizma.\nSu geçirmezlik: 5 ATM (50 metre).\nHer iki saat için 2 yıl garanti.\nÖne Çıkanlar\nYılbaşına yetişmesi için 21 Aralık'a kadar sipariş verin.\nSepette hediye paketini seçerek notunuzla gönderebilirsiniz.\nÖzel üretimdir; teslimat süresi 4–7 iş günüdür.\nTüm siparişlerde kargo ücretsiz. 14 gün iade.",
+      "description": "Noel'e özel yeşil çift paketi: erkek için Royal Gold Saat. kadın için Emeraude Saat. Ayrı ayrı almaktan 2.499 TL daha uygun.\nYeşil kadranlı Royal Gold ve zümrüt yeşili Emeraude: aynı ton. iki bilek.\nPaket İçeriği\n1 adet Royal Gold Saat (erkek) ve 1 adet Emeraude Saat (kadın).\nİki saat de kadranda VAELO V imzalı. paslanmaz çelik kasa.\nMekanizma ve Garanti\nPilli (quartz) mekanizma.\nSu geçirmezlik: 5 ATM (50 metre).\nHer iki saat için 2 yıl garanti.\nÖne Çıkanlar\nYılbaşına yetişmesi için 21 Aralık'a kadar sipariş verin.\nSepette hediye paketini seçerek notunuzla gönderebilirsiniz.\nÖzel üretimdir; teslimat süresi 4–7 iş günüdür.\nTüm siparişlerde kargo ücretsiz. 14 gün iade.",
       "category": "Saat",
       "grup": "noel",
       "sold": 0,
       "noel": {
-        "normal": 7698,
+        "normal": 9648,
         "ids": [
-          "71926",
+          "71960",
+          "71968"
+        ],
+        "tema": "Yeşil",
+        "erkek": "Royal Gold",
+        "kadin": "Emeraude"
+      }
+    },
+    {
+      "id": "79013",
+      "name": "Vaelo Noel Çift Paketi Siyah Obsidian ve Noir Gem Saat",
+      "price": 6249,
+      "images": [
+        "https://www.vaelo.com.tr/assets/saat/1977.webp",
+        "https://www.vaelo.com.tr/assets/saat/1967.webp"
+      ],
+      "description": "Noel'e özel siyah çift paketi: erkek için Obsidian Saat. kadın için Noir Gem Saat. Ayrı ayrı almaktan 2.149 TL daha uygun.\nKoyu ve iddialı: siyah Obsidian ve taşlı Noir Gem.\nPaket İçeriği\n1 adet Obsidian Saat (erkek) ve 1 adet Noir Gem Saat (kadın).\nİki saat de kadranda VAELO V imzalı. paslanmaz çelik kasa.\nMekanizma ve Garanti\nPilli (quartz) mekanizma.\nSu geçirmezlik: 5 ATM (50 metre).\nHer iki saat için 2 yıl garanti.\nÖne Çıkanlar\nYılbaşına yetişmesi için 21 Aralık'a kadar sipariş verin.\nSepette hediye paketini seçerek notunuzla gönderebilirsiniz.\nÖzel üretimdir; teslimat süresi 4–7 iş günüdür.\nTüm siparişlerde kargo ücretsiz. 14 gün iade.",
+      "category": "Saat",
+      "grup": "noel",
+      "sold": 0,
+      "noel": {
+        "normal": 8398,
+        "ids": [
+          "71977",
+          "71967"
+        ],
+        "tema": "Siyah",
+        "erkek": "Obsidian",
+        "kadin": "Noir Gem"
+      }
+    },
+    {
+      "id": "79014",
+      "name": "Vaelo Noel Çift Paketi Gece Mavisi Midnight ve Nuit Gem Saat",
+      "price": 6049,
+      "images": [
+        "https://www.vaelo.com.tr/assets/saat/1943.webp",
+        "https://www.vaelo.com.tr/assets/saat/1969.webp"
+      ],
+      "description": "Noel'e özel gece mavisi çift paketi: erkek için Midnight Saat. kadın için Nuit Gem Saat. Ayrı ayrı almaktan 2.049 TL daha uygun.\nGece mavisi kadranlı Midnight ve Nuit Gem: birbirine en çok yakışan ikili.\nPaket İçeriği\n1 adet Midnight Saat (erkek) ve 1 adet Nuit Gem Saat (kadın).\nİki saat de kadranda VAELO V imzalı. paslanmaz çelik kasa.\nMekanizma ve Garanti\nPilli (quartz) mekanizma.\nSu geçirmezlik: 5 ATM (50 metre).\nHer iki saat için 2 yıl garanti.\nÖne Çıkanlar\nYılbaşına yetişmesi için 21 Aralık'a kadar sipariş verin.\nSepette hediye paketini seçerek notunuzla gönderebilirsiniz.\nÖzel üretimdir; teslimat süresi 4–7 iş günüdür.\nTüm siparişlerde kargo ücretsiz. 14 gün iade.",
+      "category": "Saat",
+      "grup": "noel",
+      "sold": 0,
+      "noel": {
+        "normal": 8098,
+        "ids": [
+          "71943",
+          "71969"
+        ],
+        "tema": "Gece Mavisi",
+        "erkek": "Midnight",
+        "kadin": "Nuit Gem"
+      }
+    },
+    {
+      "id": "79015",
+      "name": "Vaelo Noel Çift Paketi Beyaz Opal ve Perle Saat",
+      "price": 5549,
+      "images": [
+        "https://www.vaelo.com.tr/assets/saat/1934.webp",
+        "https://www.vaelo.com.tr/assets/saat/1972.webp"
+      ],
+      "description": "Noel'e özel beyaz çift paketi: erkek için Opal Saat. kadın için Perle Saat. Ayrı ayrı almaktan 1.899 TL daha uygun.\nSade ve zarif: gümüş beyaz Opal ve sedef beyazı Perle.\nPaket İçeriği\n1 adet Opal Saat (erkek) ve 1 adet Perle Saat (kadın).\nİki saat de kadranda VAELO V imzalı. paslanmaz çelik kasa.\nMekanizma ve Garanti\nPilli (quartz) mekanizma.\nSu geçirmezlik: 5 ATM (50 metre).\nHer iki saat için 2 yıl garanti.\nÖne Çıkanlar\nYılbaşına yetişmesi için 21 Aralık'a kadar sipariş verin.\nSepette hediye paketini seçerek notunuzla gönderebilirsiniz.\nÖzel üretimdir; teslimat süresi 4–7 iş günüdür.\nTüm siparişlerde kargo ücretsiz. 14 gün iade.",
+      "category": "Saat",
+      "grup": "noel",
+      "sold": 0,
+      "noel": {
+        "normal": 7448,
+        "ids": [
+          "71934",
+          "71972"
+        ],
+        "tema": "Beyaz",
+        "erkek": "Opal",
+        "kadin": "Perle"
+      }
+    },
+    {
+      "id": "79016",
+      "name": "Vaelo Noel Çift Paketi Pembe Chrono Rose ve Rose Gem Saat",
+      "price": 5949,
+      "images": [
+        "https://www.vaelo.com.tr/assets/saat/1965.webp",
+        "https://www.vaelo.com.tr/assets/saat/1966.webp"
+      ],
+      "description": "Noel'e özel pembe çift paketi: erkek için Chrono Rose Saat. kadın için Rose Gem Saat. Ayrı ayrı almaktan 2.099 TL daha uygun.\nGül altın detaylı Chrono Rose ve pembe sedef Rose Gem.\nPaket İçeriği\n1 adet Chrono Rose Saat (erkek) ve 1 adet Rose Gem Saat (kadın).\nİki saat de kadranda VAELO V imzalı. paslanmaz çelik kasa.\nMekanizma ve Garanti\nPilli (quartz) mekanizma.\nSu geçirmezlik: 5 ATM (50 metre).\nHer iki saat için 2 yıl garanti.\nÖne Çıkanlar\nYılbaşına yetişmesi için 21 Aralık'a kadar sipariş verin.\nSepette hediye paketini seçerek notunuzla gönderebilirsiniz.\nÖzel üretimdir; teslimat süresi 4–7 iş günüdür.\nTüm siparişlerde kargo ücretsiz. 14 gün iade.",
+      "category": "Saat",
+      "grup": "noel",
+      "sold": 0,
+      "noel": {
+        "normal": 8048,
+        "ids": [
+          "71965",
           "71966"
-        ]
+        ],
+        "tema": "Pembe",
+        "erkek": "Chrono Rose",
+        "kadin": "Rose Gem"
       }
     },
     {
