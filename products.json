@@ -6241,11 +6241,6 @@
           "barkod": "2362505873915"
         },
         {
-          "beden": "L",
-          "stok": 1,
-          "barkod": "2362505873939"
-        },
-        {
           "beden": "XL",
           "stok": 1,
           "barkod": "2362505873946"
@@ -6295,13 +6290,8 @@
       "bedenler": [
         {
           "beden": "S",
-          "stok": 2,
-          "barkod": "2362505873991"
-        },
-        {
-          "beden": "M",
           "stok": 1,
-          "barkod": "2362505874004"
+          "barkod": "2362505873991"
         },
         {
           "beden": "L",
@@ -6798,11 +6788,6 @@
       "grup": "ceket",
       "sezon": "kis",
       "bedenler": [
-        {
-          "beden": "48",
-          "stok": 1,
-          "barkod": "2362501588295"
-        },
         {
           "beden": "50",
           "stok": 1,
