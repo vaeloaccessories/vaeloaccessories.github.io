@@ -24,6 +24,8 @@ const KUPONLAR = {
   VAELO1111: { oran: 11, vaelo: true, bas: '2026-11-08T21:00:00+03:00', bit: '2026-11-11T23:59:59+03:00' },
   // kademe: sepetteki uygun ürün adedine göre 1 ürün %10, 2 ürün %20, 3+ ürün %30 (3'lü paket bu kodla birleşmez)
   BLACKFRIDAY: { oran: 30, kademe: true, vaelo: true, bas: '2026-11-22T00:00:00+03:00', bit: '2026-11-28T23:59:59+03:00' },
+  // Yılbaşı (Ara 2026): tüm saatlerde %15, 31 Aralık 2026 23:59'a kadar
+  YILBASI15: { oran: 15, bit: '2026-12-31T23:59:59+03:00' },
 };
 // Hoş geldin çarkı: ödülün ne çıkacağına kasa karar verir (olasılıklar toplamı 1).
 // TL ödülleri kişiye özel, tek kullanımlık ve 30 gün geçerli kodla verilir; min = gereken en az sepet tutarı.

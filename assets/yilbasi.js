@@ -402,3 +402,39 @@
   }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', kur) : kur();
 })();
+
+/* VAELO Yılbaşı indirimi (YILBASI15): tüm saatlerde %15, 31 Aralık 2026 23:59'a kadar.
+ * Şerit yalnızca kasa (Cloudflare Worker) kodu kabul ediyorsa görünür; kod kasada yoksa hiç çıkmaz.
+ * Tıklanınca kod sepete kendiliğinden eklenir (sepet.js "vaelo:kupon" olayını dinler).
+ */
+(function () {
+  'use strict';
+  var KOD = 'YILBASI15';
+  if (Date.now() > new Date('2026-12-31T23:59:59+03:00').getTime()) return;
+  var ANAHTAR = 'vaelo-yb15-kapat';
+  try { if (sessionStorage.getItem(ANAHTAR)) return; } catch (e) {}
+  function kur() {
+    // Kasaya oturum başına yalnızca 1 kez sorulur (kasada istek sınırı var).
+    var hafiza = null; try { hafiza = sessionStorage.getItem('vaelo-yb15-ok'); } catch (e) {}
+    (hafiza ? Promise.resolve({ ok: hafiza === '1' }) : fetch('https://vaelo-odeme.vaeloaccessories.workers.dev/kupon?kod=' + KOD).then(function (r) { return r.ok ? r.json() : { ok: false }; }).then(function (d) { try { sessionStorage.setItem('vaelo-yb15-ok', d && d.ok ? '1' : '0'); } catch (e) {} return d; })).then(function (d) {
+      if (!d || !d.ok || document.getElementById('yb15')) return;
+      var st = document.createElement('style');
+      st.textContent = '#yb15{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#5c1520;color:#F3F1EC;font:400 12px/1.5 Jost,Helvetica,Arial,sans-serif;letter-spacing:.08em;padding:9px 40px 9px 14px;text-align:center;position:relative;z-index:50}' +
+        '#yb15 b{font-weight:500;letter-spacing:.16em}#yb15 button.u{background:#F3F1EC;color:#5c1520;border:0;font:500 11px Jost,Helvetica,Arial,sans-serif;letter-spacing:.16em;padding:6px 12px;cursor:pointer}' +
+        '#yb15 button.x{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#F3F1EC;font-size:20px;line-height:1;cursor:pointer;padding:4px}';
+      document.head.appendChild(st);
+      var bar = document.createElement('div');
+      bar.id = 'yb15';
+      bar.setAttribute('role', 'note');
+      bar.innerHTML = '<span>Yılbaşı indirimi · Tüm saatlerde <b>%15</b> · Kod: <b>' + KOD + '</b> · 31 Aralık\'a kadar</span><button type="button" class="u">KODU UYGULA</button><button type="button" class="x" aria-label="Kapat">×</button>';
+      bar.querySelector('.u').onclick = function () {
+        try { localStorage.setItem('vaelo-kupon', KOD); } catch (e) {}
+        document.dispatchEvent(new CustomEvent('vaelo:kupon', { detail: { kod: KOD } }));
+        this.textContent = '✓ SEPETE UYGULANDI';
+      };
+      bar.querySelector('.x').onclick = function () { try { sessionStorage.setItem(ANAHTAR, '1'); } catch (e) {} bar.remove(); };
+      document.body.insertBefore(bar, document.body.firstChild);
+    }).catch(function () {});
+  }
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', kur) : kur();
+})();
