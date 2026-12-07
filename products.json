@@ -6236,11 +6236,6 @@
       "sezon": "kis",
       "bedenler": [
         {
-          "beden": "S",
-          "stok": 1,
-          "barkod": "2362505873915"
-        },
-        {
           "beden": "XL",
           "stok": 1,
           "barkod": "2362505873946"
@@ -7128,7 +7123,7 @@
         },
         {
           "beden": "M",
-          "stok": 5,
+          "stok": 4,
           "barkod": "2362508504557"
         },
         {
@@ -8128,31 +8123,6 @@
           "beden": "L",
           "stok": 1,
           "barkod": "2362501585874"
-        }
-      ],
-      "tedarik": "maxi"
-    },
-    {
-      "id": "mm16869",
-      "name": "Kuşaklı Kürk Detaylı Kısa Kaşe Kaban – Bej",
-      "price": 2949,
-      "images": [
-        "https://api.sakans.com/storage/maximodena/p-38/9b1782e82234d79fcd7034818a0a28492ed343fb.jpg",
-        "https://api.sakans.com/storage/maximodena/p-38/33ce572fe8f134e0e037972eb2ae45b649219961.jpg",
-        "https://api.sakans.com/storage/maximodena/p-38/65c718e23842eb1f85a8916212147bff1dd139f0.jpg",
-        "https://api.sakans.com/storage/maximodena/p-38/0bf37ac6adfae75d2052a5fad572944bd33cc429.jpg",
-        "https://api.sakans.com/api/storefront/feed-img?src=https%3A%2F%2Fapi.sakans.com%2Fstorage%2Fmedia%2F34%2Fproducts%2FIZXw17MjCg0vrWhrHRGp.png&fit=oran&w=1000"
-      ],
-      "description": "Kuşaklı Kürk Detaylı Kısa Kaşe Kaban\nBej tonuyla dolabınıza hem sıcaklık hem de lüks bir dokunuş katan bu kısa kaşe kaban, kuşaklı ve kürk detaylı tasarımıyla şıklığın en güçlü halini yansıtıyor. Belden bağlamalı yapısı sayesinde vücut formunu kusursuzca ortaya çıkarırken modern bir siluet sunuyor.\nMateryal ve Kalite\nYumuşak dokulu kaşe kumaştan üretilen kaban, yaka ve manşet kısımlarındaki kürk detayla zarif ve lüks bir görünüm kazanıyor. Kullanılan kumaşın yumuşak yapısı, kabanı hem konforlu hem de şık kılıyor.\nKullanım Alanı\nGünlük kullanımdan özel davet stiline kadar geniş bir yelpazede rahatlıkla tercih edilebilen bu kaban, soğuk havalarda tarzınızdan ödün vermeden şıklığınızı korumanıza yardımcı oluyor.\nKimlere Uygun\nModern, güçlü ve feminen bir görünüm arayan, vücut hatlarını belirgin kılan kısa kesim kabanları seven kadınlar için ideal bir seçim.\nÖne Çıkan Özellikler\nYumuşak dokulu kaşe kumaş\nKürk yaka ve manşet detayı\nBelden bağlamalı kuşak\nKısa boy kesim\nGünlükten özel davete uyumlu kullanım\nModern, güçlü ve feminen siluet\nSık Sorulan Sorular\nBu kaban hangi dönemde giyilir?\nKaşe kumaş yapısıyla soğuk hava koşullarında tercih edilebilecek bir kaban modelidir.\nKuşak nasıl kullanılıyor?\nKaban belden bağlamalı kuşak detayına sahip olup bu sayede vücut formunuza göre şekillendirebilirsiniz.\nKürk detay nerede yer alıyor?\nKürk detaylar yaka ve manşet kısımlarında bulunuyor, kabana zarif bir görünüm katıyor.\nHangi stillerle uyumludur?\nKısa kesimi ve modern siluetiyle hem günlük hem de özel davet kombinlerinde rahatlıkla kullanılabilir.\nÜrün Bilgileri\nŞıklığın en güçlü halini yansıtan bu kuşaklı kaşe kaban, zarif kürk yaka ve manşet detaylarıyla soğuk havalarda tarzından ödün vermeyen kadınların favorisi oluyor. Kısa boy kesimi ve belden bağlamalı tasarımı, vücut formunu kusursuz şekilde ortaya çıkarırken aynı zamanda modern bir siluet sunar.\nYumuşak dokulu kaşe kumaş\nKürk yaka ve manşet detayı\nBelden bağlamalı kuşak\nGünlük kullanımdan özel davet stiline kadar uyumlu\nModern, güçlü ve feminen görünüm\nDolabınıza hem sıcaklık hem de lüks bir dokunuş katmak için ideal bir parçadır.",
-      "url": "",
-      "category": "Kadın",
-      "grup": "dis",
-      "sezon": "kis",
-      "bedenler": [
-        {
-          "beden": "XL",
-          "stok": 1,
-          "barkod": "2362501585966"
         }
       ],
       "tedarik": "maxi"
@@ -11309,32 +11279,6 @@
           "beden": "Standart",
           "stok": 5,
           "barkod": "2362506916857"
-        }
-      ],
-      "tedarik": "maxi"
-    },
-    {
-      "id": "mm93173",
-      "name": "Saten Fırfırlı Gömlek – Kırmızı",
-      "price": 2199,
-      "images": [
-        "https://api.sakans.com/storage/maximodena/xml2-7386/551568e199329f3a.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-7386/142d3abfeadfb2c1.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-7386/142d3abfeadfb2c1.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-7386/2619d42fadb84de4.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-7386/2619d42fadb84de4.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-7386/92572af8efcf0c90.jpg"
-      ],
-      "description": "Kırmızı Saten Fırfırlı Gömlek\nMateryal ve Kalite\nGömlek %100 polyester kumaştan üretilmiştir. Bu içerik sayesinde kumaş akışkan bir duruş sergiler ve saten görünümünü destekler.\nKalıp ve Beden Önerisi\nÜründe kullanılan manken 163 cm boyunda, 51 kg ağırlığında olup kol uzunluğu 56 cm, göğüs ölçüsü 84 cm, bel ölçüsü 63 cm ve kalça ölçüsü 96 cm'dir. Mankenin üzerindeki numune S/36 bedendir. Ürünlerin bedenleri Avrupa beden standartlarına göre hazırlanmıştır, beden seçiminde bu ölçüleri referans alabilirsiniz.\nÖne Çıkan Özellikler\nKırmızı renk\nSaten kumaş yapısı\nFırfırlı detay\n%100 polyester içerik\nSık Sorulan Sorular\nGömleğin kumaşı nedir?\nGömlek %100 polyester kumaştan üretilmiştir.\nBeden seçimini nasıl yapmalıyım?\nMankenin üzerindeki numune S/36 bedendir ve ürün ölçüleri Avrupa beden standartlarına göredir; beden seçerken manken ölçülerini (göğüs 84 cm, bel 63 cm, kalça 96 cm) referans alabilirsiniz.\nGömleği nasıl temizlemeliyim?\nÜrün için kuru temizleme önerilmektedir.\nEtiketi çıkarırsam ne olur?\nEtiketi sökülmüş ve kullanım hatası oluşmuş ürünlerden firma sorumlu değildir, bu nedenle etiketi çıkarmadan önce ürünü kontrol etmeniz önerilir.\nÜrün Bilgileri\nKumaş İçeriği: %100 Polyester\nModel Ölçüleri - Boy: 163 cm\nModel Ölçüleri - Kilo: 51 kg\nModel Ölçüleri - Kol Uzunluğu: 56 cm\nModel Ölçüleri - Göğüs: 84 cm\nModel Ölçüleri - Bel: 63 cm\nModel Ölçüleri - Kalça: 96 cm\nMankenin üzerindeki numune S/36 bedendir\nÜrünlerimizin bedenleri Avrupa beden standartlarındadır\nEtiketi sökülmüş ve kullanım hatası olan ürünlerden firmamız sorumlu değildir\nKuru temizleme yapınız",
-      "url": "",
-      "category": "Kadın",
-      "grup": "ust",
-      "sezon": "kis",
-      "bedenler": [
-        {
-          "beden": "Standart",
-          "stok": 5,
-          "barkod": "2362506916864"
         }
       ],
       "tedarik": "maxi"
