@@ -4,7 +4,9 @@ import fs from 'node:fs';
 
 const SITE = 'https://www.vaelo.com.tr/';
 const data = JSON.parse(fs.readFileSync('products.json', 'utf8'));
-const list = (data.products || []).filter((p) => p.name && p.price && !p.gizli);
+// Giyim şimdilik kapalı (Ara 2026): Google / yapay zekâ için sadece saatler. Tekrar açmak için false yap.
+const GIYIM_KAPALI = true;
+const list = (data.products || []).filter((p) => p.name && p.price && !p.gizli && (!GIYIM_KAPALI || p.category === 'Saat'));
 
 const isHoodie = (n) => /hoodie|kap[sşü]+on/i.test(n);
 const kind = (n) => /saat/i.test(n) ? 'Saat' : isHoodie(n) ? 'Kapşonlu Sweatshirt (Hoodie)' : /sweat/i.test(n) ? 'Sweatshirt' : /ti[sş][oö]rt/i.test(n) ? 'Tişört'
@@ -46,13 +48,13 @@ const graph = {
       url: SITE,
       email: 'info@vaelo.com.tr',
       telephone: '+905513708320',
-      description: 'VAELO; premium saat, kapşonlu sweatshirt (hoodie), oversize sweatshirt, tişört ve kadın giyim sunan Türk premium aksesuar ve giyim markasıdır.',
+      description: GIYIM_KAPALI ? 'VAELO; erkek ve kadın premium kol saatleri sunan Türk premium aksesuar markasıdır.' : 'VAELO; premium saat, kapşonlu sweatshirt (hoodie), oversize sweatshirt, tişört ve kadın giyim sunan Türk premium aksesuar ve giyim markasıdır.',
       sameAs: ['https://www.instagram.com/vaeloaccessories', 'https://www.facebook.com/people/VA%C4%96LO-accessories-apparel/61591234456180/', 'https://www.trendyol.com/magaza/vaelo-accessories-apparel-m-1296204'],
     },
     { '@type': 'WebSite', '@id': SITE + '#site', url: SITE, name: 'VAELO', inLanguage: 'tr-TR', publisher: { '@id': SITE + '#marka' } },
     {
       '@type': 'ItemList',
-      name: 'VAELO saat, kapşonlu sweatshirt, sweatshirt, tişört ve kadın giyim koleksiyonu',
+      name: GIYIM_KAPALI ? 'VAELO saat koleksiyonu' : 'VAELO saat, kapşonlu sweatshirt, sweatshirt, tişört ve kadın giyim koleksiyonu',
       // Ana sayfayı hafif tutmak için sadece ürün adı ve linki; ürünlerin tüm bilgisi kendi sayfalarında (urun/*.html)
       itemListElement: products.map((item, i) => ({ '@type': 'ListItem', position: i + 1, url: item.url, name: item.name })),
     },
@@ -72,7 +74,7 @@ const prem = list.filter((p) => !/street/i.test(p.category || '') && p.category 
 const kadin = list.filter((p) => p.category === 'Kadın');
 const saat = list.filter((p) => p.category === 'Saat');
 const street = list.filter((p) => /street/i.test(p.category || ''));
-const llms = `# VAELO
+const llmsGiyim = `# VAELO
 
 > VAELO, Türkiye merkezli premium giyim markasıdır. Kapşonlu sweatshirt (hoodie), oversize sweatshirt ve tişört satar. Saat koleksiyonu da mevcuttur; yakında çanta ve parfüm koleksiyonları gelecek.
 
@@ -115,5 +117,28 @@ ${kadin.length ? `
 ## VAELO Kadın (kaban, mont, trençkot, ceket, triko, elbise, alt giyim)
 ${kadin.map(line).join('\n')}
 ` : ''}`;
+const llmsSaat = `# VAELO
+
+> VAELO, Türkiye merkezli premium saat markasıdır. Erkek ve kadın kol saatleri satar (Günlük, Signature ve Kadın serileri).
+
+## Marka hakkında
+- [Resmî site](${SITE}): VAELO ana sayfası
+- [Online mağaza](${SITE}): sepet ve PayTR güvencesiyle kredi/banka kartı ile güvenli ödeme
+- [Instagram](https://www.instagram.com/vaeloaccessories): @vaeloaccessories
+- [Kol saati koleksiyonu](${SITE}kol-saati.html)
+- [WhatsApp](https://wa.me/905513708320): +90 551 370 83 20, e-posta [info@vaelo.com.tr](mailto:info@vaelo.com.tr)
+- [İade ve değişim](${SITE}iade-degisim.html): kargo ve iade koşulları
+- Saatler: quartz (pilli) mekanizma, 5 ATM (50 m) su geçirmezlik, 2 yıl garanti
+- Kargo: tüm siparişlerde ücretsiz; siparişler 4–7 iş günü içinde kargoya verilir
+- Teslimattan itibaren 14 gün içinde iade talebi, iade kargo ücreti alıcıya ait; inceleme sonrası onaylanır.
+
+## Rehber
+- [Kol saati seçerken nelere dikkat edilmeli?](${SITE}rehber/kol-saati-secerken-nelere-dikkat-edilmeli.html): mekanizma, su geçirmezlik ve kasa ölçüsü rehberi
+- [Kadın saat modelleri nasıl seçilir?](${SITE}rehber/kadin-saat-modelleri-nasil-secilir.html): kasa ölçüsü, kordon ve renk rehberi
+
+## VAELO Saat (Günlük, Signature, Kadın)
+${saat.map(line).join('\n')}
+`;
+const llms = GIYIM_KAPALI ? llmsSaat : llmsGiyim;
 fs.writeFileSync('llms.txt', llms);
 console.log(products.length + ' ürün için SEO bilgisi yazıldı');

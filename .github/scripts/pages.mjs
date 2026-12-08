@@ -17,6 +17,10 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const isHoodie = (n) => /hoodie|kap[sşü]+on/i.test(n);
 const isWatch = (p) => p.category === 'Saat';
 const isKadin = (p) => p.category === 'Kadın';
+// Giyim şimdilik kapalı (Ara 2026): giyim sayfaları Google'dan çıkarılır (noindex), sitemap ve Google ürün listesine girmez. Tekrar açmak için false yap.
+const GIYIM_KAPALI = true;
+const acik = (p) => !GIYIM_KAPALI || isWatch(p);
+const NOINDEX = '<meta name="robots" content="noindex, follow">';
 const KGRUP = data.kadinGruplar || {};
 // Kadın koleksiyonu (Maxi Modena): ürün türü addan
 const KTUR = [[/manto/i, 'Manto'], [/kaban/i, 'Kaban'], [/mont/i, 'Mont'], [/trençkot/i, 'Trençkot'], [/yelek/i, 'Yelek'], [/ceket/i, 'Ceket'], [/hırka/i, 'Hırka'], [/kazak/i, 'Kazak'], [/gömlek/i, 'Gömlek'], [/takım/i, 'Takım'], [/elbise/i, 'Elbise'], [/jean/i, 'Jean'], [/pantolon/i, 'Pantolon'], [/etek/i, 'Etek']];
@@ -295,7 +299,7 @@ ${others.map((o) => `  <a href="${slug(o)}.html">${o.images && o.images[0] ? `<i
 
 fs.mkdirSync('urun', { recursive: true });
 const keep = new Set();
-for (const p of list) { const f = slug(p) + '.html'; keep.add(f); fs.writeFileSync('urun/' + f, page(p)); }
+for (const p of list) { const f = slug(p) + '.html'; keep.add(f); const h = page(p); fs.writeFileSync('urun/' + f, acik(p) ? h : h.replace('<head>', '<head>\n' + NOINDEX)); }
 for (const f of fs.readdirSync('urun')) if (f.endsWith('.html') && !keep.has(f)) fs.unlinkSync('urun/' + f);   // satıştan kalkan ürünler
 
 for (const k of KATEGORILER) {
@@ -311,7 +315,7 @@ for (const k of KATEGORILER) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(k.baslik)}</title>
-<meta name="description" content="${esc(k.aciklama)}">
+${GIYIM_KAPALI && k.dosya !== 'kol-saati.html' ? NOINDEX + '\n' : ''}<meta name="description" content="${esc(k.aciklama)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VAELO">
@@ -364,7 +368,7 @@ ${ur.map((p) => `  <a href="/urun/${slug(p)}.html">${p.images && p.images[0] ? `
 `);
 }
 
-const urls = [SITE, ...KATEGORILER.map((k) => SITE + k.dosya), SITE + 'iade-degisim.html', SITE + 'bayi.html', SITE + 'mesafeli-satis-sozlesmesi.html', SITE + 'on-bilgilendirme-formu.html', SITE + 'kvkk-aydinlatma-metni.html', SITE + 'gizlilik-politikasi.html', ...REHBER.map((r) => SITE + 'rehber/' + r + '.html'), ...list.map((p) => SITE + 'urun/' + slug(p) + '.html')];
+const urls = [SITE, ...KATEGORILER.filter((k) => !GIYIM_KAPALI || k.dosya === 'kol-saati.html').map((k) => SITE + k.dosya), SITE + 'iade-degisim.html', SITE + 'bayi.html', SITE + 'mesafeli-satis-sozlesmesi.html', SITE + 'on-bilgilendirme-formu.html', SITE + 'kvkk-aydinlatma-metni.html', SITE + 'gizlilik-politikasi.html', ...REHBER.map((r) => SITE + 'rehber/' + r + '.html'), ...list.filter(acik).map((p) => SITE + 'urun/' + slug(p) + '.html')];
 fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n') + '\n</urlset>\n');
 console.log(list.length + ' ürün sayfası yazıldı');
@@ -384,7 +388,7 @@ const desenOf = (p) => {
   if (/çiçek/i.test(t)) return 'Çiçekli'; if (/baskı|grafik|logo/i.test(t)) return 'Baskılı'; return 'Düz';
 };
 const items = [];
-for (const p of list) {
+for (const p of list.filter(acik)) {
   const name = clean(p.name), imgs = (p.images || []).filter((u) => /^https:\/\//.test(u));
   if (!imgs.length) continue;
   const ozet = [renkAd(name) && 'Renk: ' + renkAd(name), desenOf(p) && 'Desen: ' + desenOf(p), malzemeOf(p) && 'Malzeme: ' + malzemeOf(p)].filter(Boolean).join(' · ');
@@ -421,7 +425,7 @@ fs.writeFileSync('google-urunler.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <channel>
 <title>VAELO</title>
 <link>${SITE}</link>
-<description>VAELO premium kapşonlu sweatshirt, sweatshirt ve tişört</description>
+<description>${GIYIM_KAPALI ? 'VAELO premium kol saatleri' : 'VAELO premium kapşonlu sweatshirt, sweatshirt ve tişört'}</description>
 ${items.join('\n')}
 </channel>
 </rss>
