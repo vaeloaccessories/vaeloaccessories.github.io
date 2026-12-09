@@ -6290,7 +6290,7 @@
         },
         {
           "beden": "L",
-          "stok": 3,
+          "stok": 2,
           "barkod": "2362505874011"
         },
         {
@@ -6441,7 +6441,7 @@
         },
         {
           "beden": "M",
-          "stok": 3,
+          "stok": 2,
           "barkod": "2362506919018"
         },
         {
@@ -6907,7 +6907,7 @@
       "bedenler": [
         {
           "beden": "Standart",
-          "stok": 5,
+          "stok": 4,
           "barkod": "2362501588400"
         }
       ],
@@ -8560,7 +8560,7 @@
         },
         {
           "beden": "M",
-          "stok": 2,
+          "stok": 1,
           "barkod": "2362501577091"
         }
       ],
@@ -9958,41 +9958,6 @@
           "beden": "L",
           "stok": 5,
           "barkod": "2362512614952"
-        }
-      ],
-      "tedarik": "maxi"
-    },
-    {
-      "id": "mm118696",
-      "name": "Dantel Detaylı Brode Elbise – Bej",
-      "price": 2949,
-      "images": [
-        "https://api.sakans.com/storage/maximodena/xml2-6810/0149f5022627047e.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-6810/6bdefd5727fdad98.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-6810/6ac22a0fc50c8fff.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-6810/6bf3dcee4b3970b4.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-6810/40dbdf4ab4dd966a.jpg"
-      ],
-      "description": "Bej Dantel Detaylı Brode Elbise\nBej Dantel Detaylı Brode Elbise, zarif dantel işçiliği ve brode detaylarıyla şık bir görünüm sunuyor. Yumuşak dokusu ve sade zarafetiyle gardırobunuzda öne çıkacak bir parça.\nMateryal ve Kalite\nElbisenin kumaşı %100 pamuktan üretilmiştir. Astarında da %100 pamuk kullanılmıştır. Doğal pamuk içeriği sayesinde cildinizle temas eden yüzeyde yumuşak ve nefes alabilen bir his sunar.\nKullanım Alanı\nZarif dantel ve brode detaylarıyla gün içindeki buluşmalardan özel davetlere kadar pek çok ortamda rahatlıkla tercih edebileceğiniz bir elbisedir.\nKombin Önerisi\nBej tonuyla nötr bir zemin sunan bu elbise, altın detaylı aksesuarlar ve zarif topuklu ayakkabılarla şık bir uyum yakalar. Daha sade bir görünüm için düz renk çantalarla tamamlayabilirsiniz.\nÖne Çıkan Özellikler\nDantel detaylı tasarım\nBrode işlemeli görünüm\n%100 pamuk kumaş\n%100 pamuk astar\nZarif bej renk\nSık Sorulan Sorular\nElbisenin kumaşı nedir?\nElbisenin kumaşı %100 pamuktan oluşmaktadır.\nAstarı var mı?\nEvet, elbise %100 pamuk astarlıdır.\nHangi ortamlarda giyilebilir?\nDantel ve brode detaylarıyla hem gündelik buluşmalarda hem de özel davetlerde rahatlıkla tercih edilebilir.\nHangi renge sahip?\nElbise zarif bir bej tonundadır.\nÜrün Bilgileri\nKUMAŞ İÇERİĞİ %100 Pamuk\nASTAR İÇERİĞİ %100 Pamuk",
-      "url": "",
-      "category": "Kadın",
-      "grup": "elbise",
-      "sezon": "yaz",
-      "bedenler": [
-        {
-          "beden": "S",
-          "stok": 5,
-          "barkod": "2362512614945"
-        },
-        {
-          "beden": "M",
-          "stok": 5,
-          "barkod": "2362512614938"
-        },
-        {
-          "beden": "L",
-          "stok": 5,
-          "barkod": "2362512614921"
         }
       ],
       "tedarik": "maxi"
