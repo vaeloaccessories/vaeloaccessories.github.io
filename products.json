@@ -5736,7 +5736,8 @@
       "description": "GMT Merlot, bordo kadranı ve bordo-siyah bezeliyle serinin en olgun ve sıcak tonu.\nKoyu kombinlerde, kahve ve bordo tonlarıyla zarif bir uyum yakalar.\nKadran ve Tasarım\nKadran: bordo, bezel: bordo-siyah · kadranda VAELO V imzası.\nİki renkli, 24 saat skalalı bezel.\nKasa ve Bileklik\nPaslanmaz çelik kasa ve bileklik.\nMekanizma ve Garanti\nPilli (quartz) mekanizma.\nSu geçirmezlik: 5 ATM (50 metre); günlük kullanımda el yıkama ve yağmura dayanıklıdır.\n2 yıl garanti.\nÖne Çıkanlar\nKalın indeksler ve ek 24 saat ibresi.\nTarih penceresi.\nÖzel üretimdir; teslimat süresi 4–7 iş günüdür.\nTüm siparişlerde kargo ücretsiz, 14 gün iade.",
       "category": "Saat",
       "grup": "signature",
-      "sold": 8
+      "sold": 8,
+      "tukendi": true
     },
     {
       "id": "71952",
