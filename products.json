@@ -6261,11 +6261,6 @@
       "sezon": "kis",
       "bedenler": [
         {
-          "beden": "S",
-          "stok": 1,
-          "barkod": "2362505873991"
-        },
-        {
           "beden": "L",
           "stok": 1,
           "barkod": "2362505874011"
@@ -6816,30 +6811,6 @@
           "beden": "Standart",
           "stok": 5,
           "barkod": "2362506889878"
-        }
-      ],
-      "tedarik": "maxi"
-    },
-    {
-      "id": "mm92296",
-      "name": "Boğazlı Örgülü Triko Kazak – Ekru",
-      "price": 1399,
-      "images": [
-        "https://api.sakans.com/storage/maximodena/xml2-6256/b59e7d5617300760.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-6256/80812b6be71c4920.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-6256/5d26c08102de3c1c.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-6256/c65e09eacc7916b6.jpg"
-      ],
-      "description": "Materyal ve Kalite\nÜrün triko kumaştan üretilmiş olup örgü dokusuyla dikkat çekiyor. Bu doku sayesinde kazak hem şık hem de dokulu bir yüzey kazanıyor.\nKalıp ve Beden Önerisi\nMankenin üzerindeki numune S/36 bedendir. Ürünlerin bedenleri Avrupa beden standartlarına göre hazırlanmıştır, bu nedenle beden seçimi yaparken Avrupa standart ölçülerini dikkate almanızı öneririz.\nKullanım Alanı\nBoğazlı yaka detayı ve örgü yapısıyla bu kazak günlük kullanıma uygun bir parça olarak öne çıkıyor.\nÖne Çıkan Özellikler\nBoğazlı yaka tasarımı\nÖrgü doku detayı\nTriko kumaş yapısı\nEkru renk seçeneği\nSık Sorulan Sorular\nKazağın bedenini nasıl seçmeliyim?\nÜrün Avrupa beden standartlarına göre üretilmiştir, manken üzerindeki numune S/36 bedendir. Beden seçiminizi Avrupa standartlarına göre yapmanız önerilir.\nKazağın malzemesi nedir?\nKazak triko kumaştan üretilmiş olup örgü dokuya sahiptir.\nKazağı nasıl temizlemeliyim?\nÜrün için kuru temizleme önerilmektedir.\nEtiket söküldüğünde ne olur?\nEtiketi sökülmüş ve kullanım hatası oluşmuş ürünlerden firma sorumlu tutulamamaktadır.\nÜrün Bilgileri\nEkru Boğazlı ve Örgülü Triko Kazak\nMankenin üzerindeki numune S/36 bedendir\nÜrünlerimizin bedenleri Avrupa beden standartlarındadır\nEtiketi sökülmüş ve kullanım hatası olan ürünlerden firmamız sorumlu değildir.\nKURU TEMİZLEME YAPINIZ",
-      "url": "",
-      "category": "Kadın",
-      "grup": "kazak",
-      "sezon": "kis",
-      "bedenler": [
-        {
-          "beden": "Standart",
-          "stok": 4,
-          "barkod": "2362506889908"
         }
       ],
       "tedarik": "maxi"
@@ -8449,7 +8420,7 @@
         },
         {
           "beden": "L",
-          "stok": 2,
+          "stok": 1,
           "barkod": "2362501577008"
         }
       ],
@@ -10748,7 +10719,7 @@
         },
         {
           "beden": "M",
-          "stok": 5,
+          "stok": 4,
           "barkod": "2362511086286"
         },
         {
@@ -10913,7 +10884,7 @@
         },
         {
           "beden": "L",
-          "stok": 5,
+          "stok": 4,
           "barkod": "2362506905929"
         }
       ],
