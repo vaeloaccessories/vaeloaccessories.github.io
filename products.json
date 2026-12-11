@@ -6221,30 +6221,6 @@
       "tedarik": "maxi"
     },
     {
-      "id": "mm73405",
-      "name": "Kürk Yakalı Kemerli Uzun Kaşe Kaban – Siyah",
-      "price": 4049,
-      "images": [
-        "https://api.sakans.com/storage/media/34/products/L0Ba9wz38AxHnzvPN0g5.jpg",
-        "https://api.sakans.com/storage/media/34/products/2wSzFVDDctMBw5SNmscb.jpg",
-        "https://api.sakans.com/storage/media/34/products/m3ZLHaz0K82VnqPytjgK.jpg",
-        "https://api.sakans.com/api/storefront/feed-img?src=https%3A%2F%2Fapi.sakans.com%2Fstorage%2Fmedia%2F34%2Fproducts%2FRbn8xj4ZyUIn9qjRdf2l.png&fit=oran&w=1000"
-      ],
-      "description": "Kürk yakalı, kemerli ve uzun kesimiyle dikkat çeken bu siyah kaşe kaban, sonbahar ve kış aylarının vazgeçilmezi olmaya aday. Zarif duruşu ve feminen detaylarıyla hem günlük hem de özel kombinlerde rahatlıkla kullanılabilir.\nMateryal ve Kalite\nKaşe dokulu kumaştan üretilen kaban, dolgun ve yumuşak dokulu kürk yaka detayıyla şıklığını tamamlıyor. Yaka kısmındaki bu doku, kabanın en dikkat çekici özelliklerinden biri.\nKalıp ve Beden Önerisi\nBelden kuşaklı, aşağı doğru genişleyen bir kalıba sahip olan kaban, vücut hatlarını zarifçe vurgulayan bir siluet sunuyor. S, M, L ve XL bedenleri arasından kendi ölçünüze uygun bedeni tercih edebilirsiniz.\nKullanım Alanı\nGünlük kullanımın yanı sıra ofis kombinlerinde ve özel günlerde de tercih edilebilecek bu kaban, çok yönlü bir kullanım alanına sahip.\nKimlere Uygun\nFeminen ve zarif bir görünüm arayan, kürk yaka detaylı şık bir kaban ile kombinlerine fark katmak isteyen kadınlar için ideal bir seçim.\nKombin Önerisi\nElbise, etek veya pantolonla kolayca kombinlenebilen kaban, çizmelerle tamamlandığında sonbahar-kış sezonuna uygun şık bir görünüm yakalamanıza yardımcı olur.\nÖne Çıkan Özellikler\nDolgun ve yumuşak dokulu kürk yaka\nBelden bağlamalı kuşak kemer detayı\nÖnü düğmeli kapama şekli\nKol uçlarında düğmeli ve kemer detaylı manşetler\nYan cep detayı\nUzun ve geniş yaka formuyla feminen kesim\nSık Sorulan Sorular\nKabanın yakası gerçek kürk mü?\nÜrün açıklamasında yaka, dolgun ve yumuşak dokulu kürk detaylı olarak belirtilmiştir.\nKaban hangi mevsimlerde kullanılabilir?\nSonbahar ve kış sezonuna uygun bir kaban modelidir.\nKabanın kemeri ayarlanabilir mi?\nEvet, belden bağlamalı kuşak kemer sayesinde beden hatlarına göre ayarlama yapabilirsiniz.\nHangi kombinlerle giyilebilir?\nElbise, etek, pantolon ve çizmelerle kolayca kombinlenebilir.\nÜrün Bilgileri\nÜrün Tipi: Kadın kaşe kaban\nModel: Uzun kaban\nYaka Tipi: Kürk detaylı geniş yaka\nKürk Dokusu: Dolgun ve yumuşak\nKumaş Görünümü: Kaşe dokulu\nKalıp: Belden kuşaklı, aşağı doğru genişleyen kesim\nKapama Şekli: Önü düğmeli\nKemer: Bağlamalı kuşak kemer\nKol Tipi: Uzun kol\nManşet: Düğmeli ve kemer detaylı\nCep: Yan cepler\nKullanım Alanı: Günlük, ofis ve özel gün kombinleri\nSezon: Sonbahar / Kış",
-      "url": "",
-      "category": "Kadın",
-      "grup": "dis",
-      "sezon": "kis",
-      "bedenler": [
-        {
-          "beden": "XL",
-          "stok": 1,
-          "barkod": "2362505873946"
-        }
-      ],
-      "tedarik": "maxi"
-    },
-    {
       "id": "mm73406",
       "name": "Kürk Yakalı Kemerli Uzun Kaşe Kaban – Bej",
       "price": 4049,
@@ -6262,7 +6238,7 @@
       "bedenler": [
         {
           "beden": "XL",
-          "stok": 2,
+          "stok": 1,
           "barkod": "2362505873984"
         }
       ],
@@ -6291,7 +6267,7 @@
         },
         {
           "beden": "L",
-          "stok": 2,
+          "stok": 1,
           "barkod": "2362505874011"
         },
         {
@@ -6447,12 +6423,12 @@
         },
         {
           "beden": "L",
-          "stok": 4,
+          "stok": 3,
           "barkod": "2362506919001"
         },
         {
           "beden": "XL",
-          "stok": 5,
+          "stok": 3,
           "barkod": "2362506919032"
         }
       ],
@@ -6862,7 +6838,7 @@
       "bedenler": [
         {
           "beden": "Standart",
-          "stok": 5,
+          "stok": 4,
           "barkod": "2362506889908"
         }
       ],
@@ -7445,33 +7421,6 @@
         }
       ],
       "video": "/assets/video/BKMTrTEmb4uyjvSxVss3.mp4",
-      "tedarik": "maxi"
-    },
-    {
-      "id": "mm16701",
-      "name": "Madonna Yaka Triko Bluz – Mürdüm",
-      "price": 899,
-      "images": [
-        "https://api.sakans.com/storage/maximodena/p-26/e62bd60017aa8f26b70d983e4b20296e4487c2e0.jpg",
-        "https://api.sakans.com/storage/maximodena/p-26/801b251cb22f7dbf5a6b837700e8741c9cb4abf9.jpg",
-        "https://api.sakans.com/storage/maximodena/p-26/265bedd973b2bfea65b329a158ca3b05a2d904d4.jpg",
-        "https://api.sakans.com/storage/maximodena/p-26/0bd2bc475f92ee5f001527da04ed14bb00b138ca.jpg",
-        "https://api.sakans.com/storage/maximodena/p-26/f8a0fe46d7471b27cf504bc0b0c459a199e0a53a.jpg",
-        "https://api.sakans.com/storage/maximodena/p-26/c5b8084dd57c79c8fd8e494a1b916632ff8cd678.jpg"
-      ],
-      "description": "Madonna Yaka Fitilli Mürdüm Triko Bluz, feminen şıklığı modern detaylarla buluşturan bir parça. Omuzları ön plana çıkaran madonna yaka kesimi ve fitilli triko dokusu sayesinde hem şık hem de kusursuz bir siluet sunuyor.\nMateryal ve Kalite\nFitilli triko kumaştan üretilen bluz, esnek ve yumuşak yapısıyla gün boyu rahatlık sağlıyor. Bu doku sayesinde hem şekil tutma özelliği hem de vücuda uyumlu bir his kazandırıyor.\nKalıp ve Beden Önerisi\nBluz, uzun kollu ve vücuda uyumlu bir kalıpla tasarlanmış olup siluetinizi şık bir şekilde ortaya çıkarıyor.\nKullanım Alanı\nGünlük, ofis ve özel davet kombinlerine kolayca uyum sağlayan bu bluz, özellikle sonbahar ve kış aylarında stilinize sofistike bir dokunuş katıyor.\nKombin Önerisi\nKlasik pantolonlar, yüksek bel etekler ve şık aksesuarlarla kolayca kombinlenebilen bu mürdüm triko bluz, farklı stil arayışlarına cevap veriyor.\nÖne Çıkan Özellikler\nMadonna yaka, omuz dekolteli tasarım\nFitilli triko kumaş\nUzun kollu, vücuda uyumlu kalıp\nŞık ve trend mürdüm renk\nGünlük, ofis ve özel davet kombinlerine uygun\nSık Sorulan Sorular\nBluzun kumaşı esnek mi?\nEvet, fitilli triko yapısı esnek ve yumuşak bir doku sunarak gün boyu rahatlık sağlıyor.\nBu bluzu hangi parçalarla kombinleyebilirim?\nKlasik pantolonlar, yüksek bel etekler ve şık aksesuarlarla kolayca kombinleyebilirsiniz.\nHangi mevsimde giyilmeye uygun?\nÖzellikle sonbahar ve kış aylarında kombinlerinize sofistike bir dokunuş katmak için tercih edilebilir.\nOfis ve özel davetlerde giyilebilir mi?\nEvet, günlük, ofis ve özel davet kombinlerine uygun bir tasarıma sahip.\nÜrün Bilgileri\nZarif ve dikkat çekici tonu ile öne çıkan Madonna Yaka Fitilli Mürdüm Triko Bluz, feminen şıklığı modern detaylarla buluşturuyor. Omuzları ön plana çıkaran madonna yaka kesimi ve fitilli triko dokusu sayesinde hem şık hem de kusursuz bir siluet sunar.\nEsnek ve yumuşak yapısı ile gün boyu rahatlık sağlayan bu mürdüm triko bluz; klasik pantolonlar, yüksek bel etekler ve şık aksesuarlarla kolayca kombinlenebilir. Özellikle sonbahar ve kış aylarında stilinize sofistike bir dokunuş katar.\nÖne Çıkan Özellikler\nMadonna yaka, omuz dekolteli tasarım\nFitilli triko kumaş\nUzun kollu, vücuda uyumlu kalıp\nŞık ve trend mürdüm renk\nGünlük, ofis ve özel davet kombinlerine uygun\nŞıklığı ve konforu aynı anda sunan bu mürdüm triko bluz ile stilinizi bir adım öne taşıyın.",
-      "url": "",
-      "category": "Kadın",
-      "grup": "kazak",
-      "sezon": "kis",
-      "bedenler": [
-        {
-          "beden": "Standart",
-          "stok": 1,
-          "barkod": "2362501584099"
-        }
-      ],
-      "video": "/assets/video/PVnfpZuvC3oooHMmFtL0.mp4",
       "tedarik": "maxi"
     },
     {
