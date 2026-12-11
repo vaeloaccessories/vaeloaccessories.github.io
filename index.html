@@ -614,6 +614,14 @@ html:not([data-view="home"]) #yeniAna{display:none}
 #yeniAna .ya-btn{display:inline-block;padding:16px 30px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;border:1px solid #fff}
 #yeniAna .ya-btn.ya-w{background:#fff;color:var(--ink)}
 #yeniAna .ya-btn.ya-d{background:var(--ink);color:#fff;border-color:var(--ink)}
+#yeniAna .ya-film{position:relative;background:#000;overflow:hidden;aspect-ratio:16/9;max-height:86vh;width:100%}
+#yeniAna .ya-film .ya-fv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#yeniAna .ya-film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 55%);pointer-events:none}
+#yeniAna .ya-film .ya-fo{position:absolute;z-index:2;left:clamp(20px,6vw,90px);bottom:clamp(22px,8vh,80px);color:#fff;max-width:440px}
+#yeniAna .ya-film .ya-fo .ya-eyebrow{color:rgba(255,255,255,.7)}
+#yeniAna .ya-film .ya-fo h2{font-size:clamp(26px,4vw,52px);line-height:1.05;margin:8px 0 18px;color:#fff}
+@media(max-width:700px){#yeniAna .ya-film{aspect-ratio:auto;max-height:none}#yeniAna .ya-film .ya-fv{position:relative;height:auto;aspect-ratio:16/9}#yeniAna .ya-film::after{display:none}#yeniAna .ya-film .ya-fo{position:static;max-width:none;padding:22px 20px 30px}}
+@media(prefers-reduced-motion:reduce){#yeniAna .ya-film .ya-fv{display:none}#yeniAna .ya-film{background:#000 url(assets/video/vaelo-film.webp) center/cover}}
 #yeniAna .ya-hero2{background:#fff;color:var(--ink);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 #yeniAna .ya-hero2 .ya-big{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-size:clamp(120px,24vw,380px);letter-spacing:.06em;color:#f1efea;white-space:nowrap;line-height:1;pointer-events:none;user-select:none}
 #yeniAna .ya-h2in{position:relative;max-width:1360px;margin:0 auto;padding:56px 28px 0;display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:end;gap:20px;min-height:600px}
@@ -812,6 +820,15 @@ a.more[href="kapsonlu-sweatshirt.html"],a.more[href="sweatshirt.html"],a.more[hr
   <span>Marina</span><i>✦</i><span>Royal Gold</span><i>✦</i><span>Imperial</span><i>✦</i><span>Velocity Chrono</span><i>✦</i><span>GMT Emerald</span><i>✦</i><span>Obsidian</span><i>✦</i><span>Rose Gem</span><i>✦</i><span>Champagne</span><i>✦</i>
   <span>Marina</span><i>✦</i><span>Royal Gold</span><i>✦</i><span>Imperial</span><i>✦</i><span>Velocity Chrono</span><i>✦</i><span>GMT Emerald</span><i>✦</i><span>Obsidian</span><i>✦</i><span>Rose Gem</span><i>✦</i><span>Champagne</span><i>✦</i>
 </div></div>
+
+<section class="ya-film" aria-label="VAELO tanıtım filmi">
+  <video class="ya-fv" src="assets/video/vaelo-film.mp4" poster="assets/video/vaelo-film.webp" autoplay muted loop playsinline preload="metadata"></video>
+  <div class="ya-fo">
+    <p class="ya-eyebrow">VAELO · Film</p>
+    <h2 class="ya-serif">Güç, sessizce taşınır.</h2>
+    <a class="ya-btn ya-w" href="#saat">Koleksiyonu Keşfet</a>
+  </div>
+</section>
 
 <section id="ya-saat">
   <div class="ya-wrap">
