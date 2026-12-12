@@ -1558,7 +1558,7 @@ function productCard(p, idx) {
   var desc = String(p.description || '').split('\n').map(function (l) { return l.trim(); })
     .filter(function (l) { return l.length >= 32; }).slice(0, 2).join(' ');
   return '<article class="item" data-price="' + price + '" data-sold="' + sold + '" data-idx="' + (idx || 0) + '"' + (p.grup ? ' data-grup="' + esc(p.grup) + '"' : '') + (p.sezon ? ' data-sezon="' + esc(p.sezon) + '"' : '') + (Array.isArray(p.bedenler) ? ' data-beden="' + esc(p.bedenler.filter(function (x) { return (+x.stok || 0) > 0; }).map(function (x) { return x.beden; }).join(',')) + '"' : '') + '><a class="ph" href="' + esc(url) + '" tabindex="-1" aria-hidden="true"><div class="ph-inner">' +
-    imgs.slice(0, 2).map(function (u) { return '<img src="' + esc(u) + '" alt="' + esc(altText(name)) + '" loading="lazy" referrerpolicy="no-referrer">'; }).join('') +
+    imgs.slice(0, /saat/i.test(name) ? 1 : 2).map(function (u) { return '<img src="' + esc(u) + '" alt="' + esc(altText(name)) + '" loading="lazy" referrerpolicy="no-referrer">'; }).join('') +
     '</div></a>' + (p.rozet ? '<p class="rozet">' + esc(p.rozet) + '</p>' : '') + '<h3>' + esc(name) + '</h3>' +
     (price ? '<p class="price"><span class="cur">₺</span>' + fmtPrice(price) + (p.tukendi ? ' <b style="color:#d11a1a;font-size:.75em;letter-spacing:.08em">SOLD OUT</b>' : '') + '</p>' : '') +
     (desc ? '<p class="desc">' + esc(desc) + '</p>' : '') +
