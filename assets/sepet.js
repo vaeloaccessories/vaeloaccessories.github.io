@@ -315,6 +315,15 @@ if(/(^|\.)vaelo\.com\.tr$/.test(location.hostname)&&(location.protocol!=='https:
       adim = 'sepet'; ciz(); ac();
     };
   }
+  // Exclusive sayfası: ürün penceresinden sepete ekleme
+  document.addEventListener('vaelo:sepete-ekle', function (e) {
+    var u = e.detail; if (!u || !u.id) return;
+    ekle({ id: String(u.id), name: u.name, price: +u.price, img: u.img, size: 'Standart' });
+    haber('vaelo:ekle', { id: u.id, name: u.name });
+    if (window.gtag) gtag('event', 'add_to_cart', { currency: 'TRY', value: +u.price });
+    if (window.fbq) fbq('track', 'AddToCart', { content_ids: [String(u.id)], content_type: 'product_group', value: +u.price, currency: 'TRY' });
+    adim = 'sepet'; ciz(); ac();
+  });
   // ürün sayfasında beden bulucu
   if (info && !info.querySelector('[data-std]') && !info.querySelector('[data-kadin]')) { var bj = document.createElement('script'); bj.src = '/assets/beden.js?v=2'; bj.defer = true; document.head.appendChild(bj); }
   // Menüdeki "Sepetim" bağlantısı sepeti açar.

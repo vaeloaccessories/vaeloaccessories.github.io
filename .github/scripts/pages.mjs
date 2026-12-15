@@ -16,6 +16,7 @@ export const slug = (p) => clean(p.name).replace(/[^\x00-\x7F]/g, (c) => TR[c] ?
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const isHoodie = (n) => /hoodie|kap[sşü]+on/i.test(n);
 const isWatch = (p) => p.category === 'Saat';
+const isExc = (p) => p.grup === 'exclusive';   // VAELO Exclusive: ayrı sayfası var (exclusive.html)
 const isKadin = (p) => p.category === 'Kadın';
 // Giyim şimdilik kapalı (Ara 2026): giyim sayfaları Google'dan çıkarılır (noindex), sitemap ve Google ürün listesine girmez. Tekrar açmak için false yap.
 const GIYIM_KAPALI = true;
@@ -26,7 +27,7 @@ const KGRUP = data.kadinGruplar || {};
 const KTUR = [[/manto/i, 'Manto'], [/kaban/i, 'Kaban'], [/mont/i, 'Mont'], [/trençkot/i, 'Trençkot'], [/yelek/i, 'Yelek'], [/ceket/i, 'Ceket'], [/hırka/i, 'Hırka'], [/kazak/i, 'Kazak'], [/gömlek/i, 'Gömlek'], [/takım/i, 'Takım'], [/elbise/i, 'Elbise'], [/jean/i, 'Jean'], [/pantolon/i, 'Pantolon'], [/etek/i, 'Etek']];
 const kadinTur = (n) => (KTUR.find(([re]) => re.test(n)) || [0, ''])[1];
 const back = (p) => isWatch(p) ? 'saat' : isKadin(p) ? 'kadin' : /street/i.test(p.category || '') ? 'street' : 'signature';
-const GRUP = { gunluk: 'Günlük', signature: 'Signature', kadin: 'Kadın', noel: 'Noel Çift Paketi' };
+const GRUP = { gunluk: 'Günlük', signature: 'Signature', kadin: 'Kadın', noel: 'Noel Çift Paketi', exclusive: 'Exclusive' };
 const kind = (n) => /saat/i.test(n) ? 'Saat' : isHoodie(n) ? 'Kapşonlu Sweatshirt (Hoodie)' : /sweat/i.test(n) ? 'Sweatshirt' : /ti[sş][oö]rt/i.test(n) ? 'Tişört' : kadinTur(n) || 'Giyim';
 const kindLow = (n) => /saat/i.test(n) ? 'saat' : isHoodie(n) ? 'kapşonlu sweatshirt' : /sweat/i.test(n) ? 'sweatshirt' : kadinTur(n) ? 'kadın ' + kadinTur(n).toLocaleLowerCase('tr-TR') : 'tişört';
 const fmt = (n) => Number(n).toLocaleString('tr-TR');
@@ -35,7 +36,7 @@ export const TRENDYOL = 'https://www.trendyol.com/magaza/vaelo-accessories-appar
 // Google'da görünen kısa açıklama (en fazla ~155 karakter, yarım kelime yok)
 const kes = (t, n = 155) => t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n - 1)).replace(/[,;:]$/, '') + '…';
 function metaYaz(p, name) {
-  if (isWatch(p)) return kes(`VAELO ${name}: quartz mekanizma, 5 ATM su geçirmez, 2 yıl garantili saat. Ücretsiz kargo, 14 gün iade.`);
+  if (isWatch(p)) return kes(`VAELO ${name}: quartz mekanizma, ${isExc(p) ? 10 : 5} ATM su geçirmez, 2 yıl garantili saat. Ücretsiz kargo, 14 gün iade.`);
   if (isKadin(p)) return kes(`VAELO ${name}: kadın ${(kadinTur(p.name) || 'giyim').toLocaleLowerCase('tr-TR')}. Ücretsiz kargo, 14 gün içinde iade ve beden değişimi.`);
   if (isHoodie(p.name)) return kes(`VAELO ${name}: %100 şardonlu pamuk, 380 GSM, oversize kapşonlu sweatshirt. S–XXL beden, ücretsiz kargo, 14 gün iade ve değişim.`);
   return kes(`VAELO ${name}: premium ${kindLow(p.name)}, oversize kalıp, S–XXL beden. Ücretsiz kargo, 14 gün içinde iade ve beden değişimi.`);
@@ -60,7 +61,7 @@ const KATEGORILER = [
     metin: ['VAELO tişörtler, %100 pamuklu yumuşak kumaşı ve rahat oversize kalıbıyla gardırobun en çok kullanılan parçası olmak için tasarlandı.',
       'Signature Premium serisinde sade V monogram, Street Division serisinde şehir stilini yansıtan grafik baskılar bulunur. Üzerine bir <a href="/kapsonlu-sweatshirt.html">kapşonlu sweatshirt</a> ekleyerek katmanlı kombinler oluşturabilirsiniz.',
       'Tüm siparişlerde kargo ücretsizdir. Siparişler 4–7 iş günü içinde teslim edilir; 14 gün içinde iade ve beden değişimi yapılabilir.'] },
-  { dosya: 'kol-saati.html', ad: 'Kol Saati', sec: isWatch,
+  { dosya: 'kol-saati.html', ad: 'Kol Saati', sec: (p) => isWatch(p) && !isExc(p),
     baslik: 'Kol Saati Modelleri – Erkek ve Kadın Saat | VAELO',
     aciklama: 'VAELO kol saati modelleri: Günlük, Signature ve Kadın serileri. Quartz mekanizma, 5 ATM su geçirmezlik, 2 yıl garanti, ücretsiz kargo.',
     metin: ['VAELO saat koleksiyonu; Günlük, Signature ve Kadın olmak üzere üç seriden oluşur. Her model sade, zamansız bir tasarım anlayışıyla hazırlanır ve hem iş hem günlük kullanıma uyum sağlar.',
@@ -136,7 +137,7 @@ function page(p) {
     { '@type': 'ListItem', position: kat ? 3 : 2, name: 'VAELO ' + name, item: url }] };
   const variants = colorsOf(p);
   const vIds = new Set(variants.map((v) => v.id));
-  const others = list.filter((o) => o.id !== p.id && !vIds.has(o.id) && (o.category || '') === (p.category || '') && (!isWatch(p) && !isKadin(p) || o.grup === p.grup)).slice(0, 4);
+  const others = list.filter((o) => o.id !== p.id && !vIds.has(o.id) && (o.category || '') === (p.category || '') && (!isWatch(p) && !isKadin(p) || o.grup === p.grup) && o.exc === p.exc).slice(0, 4);
   const bedenler = (p.bedenler || []).map((b) => b.beden);
   const sizesHtml = isWatch(p) ? '<div class="sizes" style="display:none"><span data-std>Standart</span></div>'
     : isKadin(p) ? (bedenler.length === 1 && bedenler[0] === 'Standart' ? '<p class="label">Beden: Standart</p>\n    <div class="sizes" data-kadin style="display:none"><span data-std>Standart</span></div>'
@@ -228,7 +229,7 @@ ${imgs[0] ? `<meta property="og:image" content="${esc(imgs[0])}">` : ''}
   .more img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--sand);margin-bottom:10px}
   footer{text-align:center;font-size:12px;color:var(--muted);padding:32px 16px;border-top:1px solid var(--sand)}
 </style>
-${isWatch(p) ? '<style>.gallery img,.more img{object-fit:contain;mix-blend-mode:multiply;aspect-ratio:1/1;background:transparent}</style>' : ''}
+${isExc(p) ? '<style>:root{--black:#fff;--paper:#0A0A0A;--sand:#2c2c2c;--muted:#b4b4b4}.guven{border-color:#2c2c2c!important}.vs-add.vs-sig{background:#fff!important;color:#0A0A0A!important}</style>' : isWatch(p) ? '<style>.gallery img,.more img{object-fit:contain;mix-blend-mode:multiply;aspect-ratio:1/1;background:transparent}</style>' : ''}
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -254,7 +255,7 @@ fbq('track', 'ViewContent', { content_ids: ['${esc(p.id)}'], content_type: 'prod
 <body>
 <header>
   <a class="logo" href="/">VAĖLO</a>
-  <a class="back" href="/#${back(p)}">← Koleksiyona dön</a>
+  <a class="back" href="${isExc(p) ? '/exclusive.html' : '/#' + back(p)}">← ${isExc(p) ? 'Exclusive’e dön' : 'Koleksiyona dön'}</a>
 </header>
 <main>
   <div class="gallery">
@@ -272,7 +273,7 @@ fbq('track', 'ViewContent', { content_ids: ['${esc(p.id)}'], content_type: 'prod
     ${sizeTable(p.name)}
     ${p.tukendi ? `<p class="buy" style="opacity:.45;cursor:not-allowed">Sold Out</p>` : `<a class="buy" href="/#${back(p)}" rel="noopener">Satın Al</a>`}
     <a class="wa" href="https://wa.me/905513708320?text=${encodeURIComponent('Merhaba, VAELO ' + name + ' hakkında bilgi almak istiyorum.')}" target="_blank" rel="noopener">Bize Ulaşın</a>
-    ${isKadin(p) ? `<details class="note"><summary>Kargo, iade ve ödeme detayları</summary>Ödeme PayTR güvencesiyle yapılır. Tüm siparişlerde kargo ücretsiz. Siparişler 4–7 iş günü içinde kargoya verilir. Teslimattan itibaren 14 gün içinde iade talebi oluşturabilirsiniz, iade kargo ücreti alıcıya aittir; ürün bize ulaştıktan sonra incelenir, kullanılmamış, yıkanmamış ve etiketi sökülmemişse iade onaylanır. 14 gün içinde beden değişimi de yapılabilir. <a href="/iade-degisim.html">İade Politikası</a> · <a href="/mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a></details>` : isWatch(p) ? `<details class="note"><summary>Kargo, iade ve ödeme detayları</summary>Ödeme PayTR güvencesiyle yapılır. Tüm siparişlerde kargo ücretsiz. Saatler sınırlı sayıda ve siparişinize özel hazırlanır; teslimat süresi 4–7 iş günüdür. Hediye olacaksa yetişmesi gereken tarihi bize iletebilirsiniz. Teslimattan itibaren 14 gün içinde iade talebi oluşturabilirsiniz, iade kargo ücreti alıcıya aittir; ürün bize ulaştıktan sonra incelenir, kullanılmamış ve orijinal durumundaysa iade onaylanır. <a href="/iade-degisim.html">İade Politikası</a> · <a href="/mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a></details>` : `<details class="note"><summary>Kargo, iade ve ödeme detayları</summary>Ödeme PayTR güvencesiyle yapılır. Tüm siparişlerde kargo ücretsiz. Siparişler 4–7 iş günü içinde kargoya verilir. Ürünler siparişe özel üretilir. Teslimattan itibaren 14 gün içinde iade talebi oluşturabilirsiniz, iade kargo ücreti alıcıya aittir; ürün bize ulaştıktan sonra incelenir, kullanılmamış, yıkanmamış ve etiketi sökülmemişse iade onaylanır. 14 gün içinde beden değişimi de yapılabilir. <a href="/iade-degisim.html">İade Politikası</a> · <a href="/mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a></details>`}
+    ${isKadin(p) ? `<details class="note"><summary>Kargo, iade ve ödeme detayları</summary>Ödeme PayTR güvencesiyle yapılır. Tüm siparişlerde kargo ücretsiz. Siparişler 4–7 iş günü içinde kargoya verilir. Teslimattan itibaren 14 gün içinde iade talebi oluşturabilirsiniz, iade kargo ücreti alıcıya aittir; ürün bize ulaştıktan sonra incelenir, kullanılmamış, yıkanmamış ve etiketi sökülmemişse iade onaylanır. 14 gün içinde beden değişimi de yapılabilir. <a href="/iade-degisim.html">İade Politikası</a> · <a href="/mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a></details>` : isWatch(p) ? `<details class="note"><summary>Kargo, iade ve ödeme detayları</summary>Ödeme PayTR güvencesiyle yapılır. Tüm siparişlerde kargo ücretsiz. ${isExc(p) ? 'Teslimat süresi' : 'Saatler sınırlı sayıda ve siparişinize özel hazırlanır; teslimat süresi'} 4–7 iş günüdür. Hediye olacaksa yetişmesi gereken tarihi bize iletebilirsiniz. Teslimattan itibaren 14 gün içinde iade talebi oluşturabilirsiniz, iade kargo ücreti alıcıya aittir; ürün bize ulaştıktan sonra incelenir, kullanılmamış ve orijinal durumundaysa iade onaylanır. <a href="/iade-degisim.html">İade Politikası</a> · <a href="/mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a></details>` : `<details class="note"><summary>Kargo, iade ve ödeme detayları</summary>Ödeme PayTR güvencesiyle yapılır. Tüm siparişlerde kargo ücretsiz. Siparişler 4–7 iş günü içinde kargoya verilir. Ürünler siparişe özel üretilir. Teslimattan itibaren 14 gün içinde iade talebi oluşturabilirsiniz, iade kargo ücreti alıcıya aittir; ürün bize ulaştıktan sonra incelenir, kullanılmamış, yıkanmamış ve etiketi sökülmemişse iade onaylanır. 14 gün içinde beden değişimi de yapılabilir. <a href="/iade-degisim.html">İade Politikası</a> · <a href="/mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a></details>`}
     <ul class="guven" style="list-style:none;padding:14px 16px;margin:16px 0;border:1px solid #DFDBD2;font-size:13px;line-height:1.9">
       <li>✓ TÜRKPATENT tescilli marka</li>
       <li>✓ Mağazamızdan 750+ müşteriye 15.000+ ürün teslim edildi · <a href="${TRENDYOL}" target="_blank" rel="noopener">Yorumlara bak</a></li>
@@ -288,7 +289,7 @@ ${others.map((o) => `  <a href="${slug(o)}.html">${o.images && o.images[0] ? `<i
 </div></section>` : ''}
 <footer>© ${new Date().getFullYear()} VAĖLO · Ecevit Yıldırım – VAELO Accessories &amp; Apparel · <a href="/">vaelo.com.tr</a> · <a href="mailto:info@vaelo.com.tr">info@vaelo.com.tr</a> · <a href="/mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a> · <a href="/gizlilik-politikasi.html">Gizlilik</a> · <a href="/kvkk-aydinlatma-metni.html">KVKK</a><br><a href="https://www.instagram.com/vaeloaccessories" target="_blank" rel="noopener">Instagram</a> · <a href="${FACEBOOK}" target="_blank" rel="noopener">Facebook</a> · <a href="${TRENDYOL}" target="_blank" rel="noopener">Trendyol</a></footer>
 <script src="/assets/sepet.js?v=8" defer></script>
-<script src="/assets/yilbasi.js?v=5" defer></script>
+${isExc(p) ? '' : '<script src="/assets/yilbasi.js?v=5" defer></script>'}
 <script src="/assets/cerez.js" defer></script>
 <script type="module" src="/assets/yorum.js?v=2"></script>
 <script>/* üyelik sistemi sayfa açıldıktan sonra yüklenir (site hızlı açılsın) */(function(){function y(){var s=document.createElement('script');s.type='module';s.src='/assets/uye.js?v=3';document.body.appendChild(s)}function g(){'requestIdleCallback' in window?requestIdleCallback(y,{timeout:2500}):setTimeout(y,1200)}document.readyState==='complete'?g():addEventListener('load',g)})();</script>
@@ -368,7 +369,7 @@ ${ur.map((p) => `  <a href="/urun/${slug(p)}.html">${p.images && p.images[0] ? `
 `);
 }
 
-const urls = [SITE, ...KATEGORILER.filter((k) => !GIYIM_KAPALI || k.dosya === 'kol-saati.html').map((k) => SITE + k.dosya), SITE + 'iade-degisim.html', SITE + 'bayi.html', SITE + 'mesafeli-satis-sozlesmesi.html', SITE + 'on-bilgilendirme-formu.html', SITE + 'kvkk-aydinlatma-metni.html', SITE + 'gizlilik-politikasi.html', ...REHBER.map((r) => SITE + 'rehber/' + r + '.html'), ...list.filter(acik).map((p) => SITE + 'urun/' + slug(p) + '.html')];
+const urls = [SITE, ...KATEGORILER.filter((k) => !GIYIM_KAPALI || k.dosya === 'kol-saati.html').map((k) => SITE + k.dosya), SITE + 'exclusive.html', SITE + 'iade-degisim.html', SITE + 'bayi.html', SITE + 'mesafeli-satis-sozlesmesi.html', SITE + 'on-bilgilendirme-formu.html', SITE + 'kvkk-aydinlatma-metni.html', SITE + 'gizlilik-politikasi.html', ...REHBER.map((r) => SITE + 'rehber/' + r + '.html'), ...list.filter(acik).map((p) => SITE + 'urun/' + slug(p) + '.html')];
 fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n') + '\n</urlset>\n');
 console.log(list.length + ' ürün sayfası yazıldı');
@@ -388,7 +389,7 @@ const desenOf = (p) => {
   if (/çiçek/i.test(t)) return 'Çiçekli'; if (/baskı|grafik|logo/i.test(t)) return 'Baskılı'; return 'Düz';
 };
 const items = [];
-for (const p of list.filter(acik)) {
+for (const p of list.filter((o) => acik(o) && !isExc(o))) {   // Exclusive, Google Alışveriş listesine şimdilik girmez
   const name = clean(p.name), imgs = (p.images || []).filter((u) => /^https:\/\//.test(u));
   if (!imgs.length) continue;
   const ozet = [renkAd(name) && 'Renk: ' + renkAd(name), desenOf(p) && 'Desen: ' + desenOf(p), malzemeOf(p) && 'Malzeme: ' + malzemeOf(p)].filter(Boolean).join(' · ');

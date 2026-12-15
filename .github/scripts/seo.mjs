@@ -72,7 +72,8 @@ fs.writeFileSync('index.html', html);
 const line = (p) => `- [${clean(p.name)}](${page(p)}): ${kind(p.name)}, ${p.price} TL`;
 const prem = list.filter((p) => !/street/i.test(p.category || '') && p.category !== 'Saat' && p.category !== 'Kadın');
 const kadin = list.filter((p) => p.category === 'Kadın');
-const saat = list.filter((p) => p.category === 'Saat');
+const saat = list.filter((p) => p.category === 'Saat' && p.grup !== 'exclusive');
+const exclusive = list.filter((p) => p.grup === 'exclusive');
 const street = list.filter((p) => /street/i.test(p.category || ''));
 const llmsGiyim = `# VAELO
 
@@ -138,7 +139,10 @@ const llmsSaat = `# VAELO
 
 ## VAELO Saat (Günlük, Signature, Kadın)
 ${saat.map(line).join('\n')}
-`;
+${exclusive.length ? `
+## VAELO Exclusive (10 ATM su geçirmez, ${SITE}exclusive.html)
+${exclusive.map(line).join('\n')}
+` : ''}`;
 const llms = GIYIM_KAPALI ? llmsSaat : llmsGiyim;
 fs.writeFileSync('llms.txt', llms);
 console.log(products.length + ' ürün için SEO bilgisi yazıldı');
