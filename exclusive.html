@@ -145,7 +145,7 @@ $('gal').onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;i
 fetch('/products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const y=cevir(d.products||[]);if(y.length&&JSON.stringify(y)!==JSON.stringify(D)){D=y;if(!$('dlg').open)draw()}}).catch(()=>{});
 })();
 </script>
-<script src="/assets/sepet.js?v=17" defer></script>
+<script src="/assets/sepet.js?v=18" defer></script>
 <script src="/assets/cerez.js" defer></script>
 <script>(function(){function y(){var s=document.createElement('script');s.type='module';s.src='/assets/uye.js?v=3';document.body.appendChild(s)}document.readyState==='complete'?y():addEventListener('load',function(){setTimeout(y,1200)})})();</script>
 </body>

@@ -43,10 +43,15 @@ if(/(^|\.)vaelo\.com\.tr$/.test(location.hostname)&&(location.protocol!=='https:
 
   // ---- sepet verisi ----
   var KEY = 'vaelo-sepet', mem = [];
-  function oku() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return mem; } }
+  // Giyim şimdilik kapalı (Ara 2026): saat dışı ürün sepete girmez, eski sepetlerden de düşer. Tekrar açmak için false yap (pages.mjs ve seo.mjs ile birlikte).
+  var GIYIM_KAPALI = true;
+  function satista(x) { return !GIYIM_KAPALI || (x.size === 'Standart' && !/^(mm|vk)/i.test(x.id)); }   // mm/vk: kadın giyim
+  function ham() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return mem; } }
+  function oku() { return ham().filter(satista); }
   function haber(ad, d) { try { document.dispatchEvent(new CustomEvent(ad, { detail: d })); } catch (e) {} }
   function yaz(s) { mem = s; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} ciz(); haber('vaelo:sepet', s); }
   function ekle(u) {
+    if (!satista(u)) return;
     var s = oku(), v = s.filter(function (x) { return x.id === u.id && x.size === u.size; })[0];
     if (v) v.qty = Math.min(10, v.qty + 1); else s.push({ id: u.id, name: u.name, price: u.price, img: u.img, size: u.size, qty: 1 });
     yaz(s);
@@ -329,5 +334,7 @@ if(/(^|\.)vaelo\.com\.tr$/.test(location.hostname)&&(location.protocol!=='https:
   // Menüdeki "Sepetim" bağlantısı sepeti açar.
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href="#sepet"]'); if (!a) return; e.preventDefault(); e.stopPropagation(); adim = 'sepet'; ciz(); ac(); }, true);
   if (location.hash === '#sepet') { ciz(); ac(); }
+  // Eski sepette kalan kapalı ürünleri sil (üyelik yüklendikten sonra; panel de güncellensin).
+  setTimeout(function () { var s = oku(); if (s.length !== ham().length) yaz(s); }, 6000);
   ciz();
 })();
