@@ -11522,11 +11522,6 @@
           "barkod": "2362505951637"
         },
         {
-          "beden": "M",
-          "stok": 1,
-          "barkod": "2362505951644"
-        },
-        {
           "beden": "L",
           "stok": 1,
           "barkod": "2362505951651"
@@ -11630,7 +11625,7 @@
       "bedenler": [
         {
           "beden": "S",
-          "stok": 4,
+          "stok": 3,
           "barkod": "2362506919025"
         },
         {
@@ -11640,7 +11635,7 @@
         },
         {
           "beden": "L",
-          "stok": 2,
+          "stok": 1,
           "barkod": "2362506919001"
         },
         {
@@ -12499,33 +12494,6 @@
       "tedarik": "maxi"
     },
     {
-      "id": "mm16836",
-      "name": "Sakallı Dokulu Triko Hırka – Ekru",
-      "price": 899,
-      "images": [
-        "https://api.sakans.com/storage/maximodena/p-35/b718d139a5f1802d071acb768214bd03496ded4a.jpg",
-        "https://api.sakans.com/storage/maximodena/p-35/99a03b64699fea515f5c23e575acdfcc8fe8c869.jpg",
-        "https://api.sakans.com/storage/maximodena/p-35/2c8a18ccb3ba1bcabaacc95459b800f6d6614305.jpg",
-        "https://api.sakans.com/storage/maximodena/p-35/b91ec8abc91b46aa6b40704bc0ae195ec67a3195.jpg",
-        "https://api.sakans.com/storage/maximodena/p-35/768cd1b5bc5fb4454d35d62ba0cfeba53c7c6425.jpg",
-        "https://api.sakans.com/storage/maximodena/p-35/8c1cdf82182bdcf0365e4f730d9225f801f80fb4.jpg"
-      ],
-      "description": "Ekru düğmeli sakallı dokulu kadın triko hırka, zamansız şıklığı ve yumuşak dokusuyla gardırobunuzun vazgeçilmez parçalarından biri olmaya aday. Minimal tasarımı ve zarif düğme detaylarıyla tek başına şık bir görünüm sunarken, farklı parçalarla kombinlenmeye de son derece uygun.\nMateryal ve Kalite\nSakallı/yumuşak triko dokusuyla üretilen hırka, cilde yumuşak bir his veren yapısıyla dikkat çekiyor. Bu doku sayesinde hem konforlu hem de şık bir görünüm elde ediliyor.\nKalıp ve Beden Önerisi\nStandart ve vücuda oturan kalıbıyla tasarlanan bu hırka, feminen bir siluet oluşturuyor. Vücut hatlarını ön plana çıkaran bu kalıp sayesinde zarif bir duruş yakalanıyor.\nKullanım Alanı\nHem günlük kombinlerde hem de ofis stilinde rahatlıkla tercih edilebilecek bu hırka, şık kombinler oluşturmak isteyenler için pratik bir seçenek sunuyor.\nKimlere Uygun\nŞık giyinmeyi seven, hem günlük hem de ofis ortamında zarif bir görünüm arayan kadınlar için uygun bir parça.\nKombin Önerisi\nEkru rengi siyah, kahverengi ve bej tonlarıyla mükemmel uyum sağlıyor. Ofis ortamında şık bir pantolonla kombinlenebileceği gibi, günlük kullanımda jean veya kumaş pantolonlarla da rahatlıkla bir araya getirilebilir. Ceket altına ya da bluz üzerine giyilerek katmanlı bir görünüm elde etmek de mümkün.\nÖne Çıkan Özellikler\nÖnü düğmeli tasarım\nSakallı, yumuşak triko doku\nUzun kol\nStandart, vücuda oturan kalıp\nMevsim geçişlerine uygun kalınlık\nSık Sorulan Sorular\nBu hırka hangi ortamlarda kullanılabilir?\nGünlük kombinlerde, ofis stilinde ve şık kombinler oluştururken rahatlıkla tercih edilebilir.\nHırkanın dokusu nasıl?\nSakallı/yumuşak triko dokusuna sahip olup yumuşak bir his sunar.\nHangi renklerle kombinlenebilir?\nEkru rengi siyah, kahverengi ve bej tonlarıyla mükemmel uyum sağlar.\nKalıbı nasıl?\nStandart, vücuda oturan bir kalıba sahip olup feminen bir siluet oluşturur.\nÜrün Bilgileri\nÜrün Tipi: Kadın Triko Hırka\nModel: Önü Düğmeli\nDoku: Sakallı / Yumuşak Triko\nRenk: Ekru\nKol Tipi: Uzun Kol\nKalıp: Standart / Vücuda Oturan\nKullanım Alanı: Günlük, Ofis, Şık Kombinler",
-      "url": "",
-      "category": "Kadın",
-      "grup": "kazak",
-      "sezon": "kis",
-      "bedenler": [
-        {
-          "beden": "Standart",
-          "stok": 1,
-          "barkod": "2362501585843"
-        }
-      ],
-      "video": "/assets/video/lSRheshH8Ha1sZoZVv33.mp4",
-      "tedarik": "maxi"
-    },
-    {
       "id": "mm16720",
       "name": "Madonna Yaka Triko Bluz – Siyah",
       "price": 899,
@@ -12743,41 +12711,6 @@
         }
       ],
       "video": "/assets/video/lBU2uplcsSCAr96UZrUD.mp4",
-      "tedarik": "maxi"
-    },
-    {
-      "id": "mm92637",
-      "name": "Pileli Comfort Pantolon – Füme",
-      "price": 2049,
-      "images": [
-        "https://api.sakans.com/storage/maximodena/xml2-6677/ed54cd5fe354fadd.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-6677/c34662ef528ddaf7.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-6677/a21a1d9afdb5f56d.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-6677/d720ad83a0d6c2cf.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-6677/88f2d5d1ea2dafe9.jpg"
-      ],
-      "description": "Füme Pileli Comfort Pantolon\nMateryal ve Kalite\nPantolon %100 polyester kumaştan üretilmiştir. Bu yapısı sayesinde formunu koruyan, kullanışlı bir doku sunar.\nKalıp ve Beden Önerisi\nÜrün görselinde yer alan manken 163 cm boyunda, 51 kg ağırlığında olup 84 cm göğüs, 63 cm bel ve 96 cm kalça ölçülerine sahiptir ve üzerinde S/36 beden bulunmaktadır. Bedenlerimiz Avrupa beden standartlarına göre hazırlanmıştır, bu nedenle beden seçimini yaparken kendi ölçülerinizi manken ölçüleriyle karşılaştırmanızı öneririz.\nKullanım Alanı\nComfort kalıbıyla tasarlanan bu pantolon, gün içinde rahat hareket etmek isteyenler için uygun bir seçenektir.\nÖne Çıkan Özellikler\nFüme renk\nPileli ön detay\nComfort (rahat) kalıp\n%100 polyester kumaş\nSık Sorulan Sorular\nPantolonun kumaşı nedir?\nÜrün %100 polyester kumaştan üretilmiştir.\nBeden seçimimi nasıl yapmalıyım?\nÜrün Avrupa beden standardındadır. Görseldeki manken 163 cm boy, 51 kg ağırlık, 84 cm göğüs, 63 cm bel ve 96 cm kalça ölçüleriyle S/36 beden giymektedir; kendi ölçülerinizle karşılaştırarak seçim yapmanızı öneririz.\nPantolonun bakımı nasıl yapılmalı?\nÜrünün kuru temizlemeye verilmesi önerilir.\nPileli detay nasıl bir görünüm sağlıyor?\nÖn kısımdaki pile detayı, pantolona şık ve zarif bir duruş kazandırır.\nÜrün Bilgileri\nFüme Pileli Comfort Pantolon\nKUMAŞ İÇERİĞİ: %100 Polyester\nMODEL ÖLÇÜLERİ: Boy 163 cm, Kilo 51 kg, Kol Uzunluğu 56 cm, Göğüs 84 cm, Bel 63 cm, Kalça 96 cm\nMankenin üzerindeki numune S/36 bedendir\nÜrünlerimizin bedenleri Avrupa beden standartlarındadır\nEtiketi sökülmüş ve kullanım hatası olan ürünlerden firmamız sorumlu değildir\nKURU TEMİZLEME YAPINIZ",
-      "url": "",
-      "category": "Kadın",
-      "grup": "alt",
-      "sezon": "kis",
-      "bedenler": [
-        {
-          "beden": "S",
-          "stok": 5,
-          "barkod": "2362506900283"
-        },
-        {
-          "beden": "M",
-          "stok": 5,
-          "barkod": "2362506900276"
-        },
-        {
-          "beden": "L",
-          "stok": 5,
-          "barkod": "2362506900269"
-        }
-      ],
       "tedarik": "maxi"
     },
     {
@@ -13718,7 +13651,7 @@
       "bedenler": [
         {
           "beden": "Standart",
-          "stok": 35,
+          "stok": 33,
           "barkod": "2362501586161"
         }
       ],
