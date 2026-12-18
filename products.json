@@ -12264,7 +12264,7 @@
         },
         {
           "beden": "M",
-          "stok": 4,
+          "stok": 3,
           "barkod": "2362508504557"
         },
         {
@@ -13488,7 +13488,7 @@
       "bedenler": [
         {
           "beden": "Standart",
-          "stok": 5,
+          "stok": 4,
           "barkod": "2362501588417"
         }
       ],
@@ -13651,7 +13651,7 @@
       "bedenler": [
         {
           "beden": "Standart",
-          "stok": 33,
+          "stok": 32,
           "barkod": "2362501586161"
         }
       ],
