@@ -85,7 +85,8 @@
         "tema": "Yeşil",
         "erkek": "Royal Gold",
         "kadin": "Emeraude"
-      }
+      },
+      "gizli": true
     },
     {
       "id": "79013",
@@ -131,7 +132,8 @@
         "tema": "Gece Mavisi",
         "erkek": "Midnight",
         "kadin": "Nuit Gem"
-      }
+      },
+      "gizli": true
     },
     {
       "id": "79015",
@@ -177,7 +179,8 @@
         "tema": "Pembe",
         "erkek": "Chrono Rose",
         "kadin": "Rose Gem"
-      }
+      },
+      "gizli": true
     },
     {
       "id": "50995025",
