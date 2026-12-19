@@ -66,6 +66,8 @@ for (const k of kayitlar) {
     if (i >= 0) data.products.splice(i, 1);
     continue;
   }
+  // Son kalanlar: indirimli fiyat panelden ezilmesin
+  if (i >= 0 && data.products[i].sonKalan) p.price = data.products[i].price;
   if (i >= 0) data.products[i] = { ...data.products[i], ...p };
   else data.products.push(p);
 }
