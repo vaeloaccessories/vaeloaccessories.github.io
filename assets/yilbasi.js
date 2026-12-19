@@ -93,7 +93,7 @@
       sec.id = 'yb-rehber';
       sec.innerHTML = '<div class="ya-wrap"><div class="ya-head" style="flex-wrap:wrap;gap:18px"><div><p class="ya-eyebrow" style="color:var(--bordo)">Yılbaşı hediye rehberi</p><h2 class="ya-serif">Bütçene göre seç.</h2></div>' +
         '<div class="yb-tabs" role="group" aria-label="Bütçe"><button type="button" class="on" data-b="all">Tümü</button><button type="button" data-b="a">4.000 TL altı</button><button type="button" data-b="b">4.000 – 5.000 TL</button><button type="button" data-b="c">5.000 TL üstü</button></div></div>' +
-        '<div class="ya-grid"></div><p class="yb-not">Yılbaşına yetişmesi için 21 Aralık\'a kadar sipariş verin. Tüm siparişlerde kargo bedava.</p></div>';
+        '<div class="ya-grid"></div><p class="yb-not">' + (new Date() < new Date(2026, 11, 22) ? 'Yılbaşına yetişmesi için 21 Aralık\'a kadar sipariş verin. ' : '') + 'Tüm siparişlerde kargo bedava.</p></div>';
       var grid = q('.ya-grid', sec);
       Array.prototype.slice.call(kartlar).sort(function (a, b) { return fiyat(a) - fiyat(b); }).forEach(function (c) {
         var k = c.cloneNode(true); var r = q('.ya-rozet', k); if (r) r.remove();
