@@ -13256,41 +13256,6 @@
       "tedarik": "maxi"
     },
     {
-      "id": "mm16448",
-      "name": "Kürk Detaylı Kemerli Ceket – Gri",
-      "price": 2949,
-      "images": [
-        "https://api.sakans.com/storage/maximodena/p-111/fac07dbbeb9466bc74e7132b3f222392d51ebc58.jpg",
-        "https://api.sakans.com/storage/maximodena/p-111/bb79902001668c2181147a99e96ab25372001c2e.jpg",
-        "https://api.sakans.com/storage/maximodena/p-111/cd99b773274fbfe9a51a0c343c936971d2ff737d.jpg",
-        "https://api.sakans.com/storage/maximodena/p-111/1e8d004e1c7f4ad9e250276ddabf219b9af90157.jpg",
-        "https://api.sakans.com/api/storefront/feed-img?src=https%3A%2F%2Fapi.sakans.com%2Fstorage%2Fmedia%2F34%2Fproducts%2Fd8NHddBHR43hJnOOFI0A.png&fit=oran&w=1000"
-      ],
-      "description": "Kürk Detaylı Kemerli Kadın Ceket\nStory İstanbul imzalı bu gri ceket, kürk detayı ve kemerli kesimiyle kışlık dolabınıza şık bir dokunuş katıyor. Kaban kategorisinde yer alan model, hem günlük hem de daha özenli kombinler için tercih edilebilecek bir tasarıma sahiptir.\nMateryal ve Kalite\nCeketin en dikkat çeken detayı kürk uygulamasıdır. Bu detay, parçaya daha sıcak ve dokulu bir görünüm kazandırarak kışlık bir parça olarak öne çıkmasını sağlar.\nKullanım Alanı\nModel, günlük kullanımdan daha özenli davetlere kadar geniş bir yelpazede tercih edilebilecek bir tasarıma sahiptir. Kemerli kesimi sayesinde her ortamda derli toplu bir duruş sunar.\nKombin Önerisi\nGri rengi sayesinde kot pantolon, elbise ya da sade bir alt parçayla kolayca kombinlenebilir. Kemerli yapısı sayesinde belde vurgu yaparak siluete oturan bir duruş sağlar.\nÖne Çıkan Özellikler\nKürk detay\nKemerli kesim\nGri renk\nStory İstanbul imzası\nSık Sorulan Sorular\nCeketin rengi nasıl?\nÜrün gri renk seçeneğiyle sunulmaktadır.\nKürk detay nerede bulunuyor?\nCeket üzerinde kürk uygulaması, dikkat çeken bir tasarım detayı olarak yer almaktadır.\nCeket kemerli mi?\nEvet, modelin kemerli bir kesimi bulunmaktadır ve bu kesim belde vurgu oluşturur.\nÜrün Bilgileri\nKürk Detaylı Kemerli Kadın Ceket\nMarka: Story İstanbul\nKategori: Kaban\nRenk: Gri\nKürk detay\nKemerli kesim",
-      "url": "",
-      "category": "Kadın",
-      "grup": "ceket",
-      "sezon": "kis",
-      "bedenler": [
-        {
-          "beden": "S",
-          "stok": 1,
-          "barkod": "2362501576827"
-        },
-        {
-          "beden": "M",
-          "stok": 1,
-          "barkod": "2362501576834"
-        },
-        {
-          "beden": "XL",
-          "stok": 1,
-          "barkod": "2362501576858"
-        }
-      ],
-      "tedarik": "maxi"
-    },
-    {
       "id": "mm92294",
       "name": "Boğazlı Örgülü Triko Kazak – Mavi",
       "price": 1399,
