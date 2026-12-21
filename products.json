@@ -12381,16 +12381,6 @@
       "sezon": "kis",
       "bedenler": [
         {
-          "beden": "S",
-          "stok": 5,
-          "barkod": "2362508504564"
-        },
-        {
-          "beden": "M",
-          "stok": 5,
-          "barkod": "2362508504557"
-        },
-        {
           "beden": "L",
           "stok": 1,
           "barkod": "2362508504540"
@@ -12743,11 +12733,6 @@
           "beden": "S",
           "stok": 6,
           "barkod": "2362501581067"
-        },
-        {
-          "beden": "L",
-          "stok": 1,
-          "barkod": "2362501581043"
         }
       ],
       "video": "/assets/video/y6FemwnFMFmNnbdBFXJQ.mp4",
