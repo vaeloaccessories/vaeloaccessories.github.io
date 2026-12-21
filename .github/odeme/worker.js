@@ -18,6 +18,7 @@ const KUPONLAR = {
   VAELOHERE: { oran: 10 },
   FOTO10: { oran: 10 },   // fotoğraf paylaşan müşteriye verilen teşekkür kodu
   BAYRAMT: { oran: 10 },  // influencer kodu (Ara 2026)
+  TORUBEG20: { oran: 20 }, // TÖRÜ-BEG topluluk iş birliği (Ara 2026), satış başına %10 komisyon
   BERK20: { oran: 20, bit: '2026-11-18T23:59:59+03:00' },
   // Black Friday: yalnızca 22–28 Kasım 2026; tüm giyimde + 5.500 TL ve üstü saatlerde (saat geliş fiyatı 4.100 TL, ucuz saatler zarar etmesin)
   // 11.11: 8 Kasım 2026 21:00 – 11 Kasım 2026 23:59; tüm giyimde + 5.500 TL ve üstü saatlerde %11
