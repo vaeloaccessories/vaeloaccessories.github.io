@@ -12,7 +12,7 @@ for (const f of D) {
   h = h.replace(/<link rel="stylesheet" href="\/assets\/tema\/tema\.css[^>]*>\n?/g, '').replace('</head>', () => CSS + '\n</head>');
   h = h.replace(/<link[^>]*fonts\.g(oogleapis|static)\.com[^>]*>\n?/g, '');
   if (!/<body class="eski"/.test(h)) h = h.replace(/<body[^>]*>/, '<body class="eski">');
-  if (!h.includes('sepet.js')) h = h.replace('</body>', '<script src="/assets/sepet.js?v=18" defer></script>\n</body>');
+  if (!h.includes('sepet.js')) h = h.replace('</body>', '<script src="/assets/sepet.js?v=19" defer></script>\n</body>');
   if (h.includes('uye.js')) h = h.replace(/uye\.js\?v=\d+/g, 'uye.js?v=4'); else h = h.replace('</body>', '<script type="module" src="/assets/uye.js?v=4"></script>\n</body>');
   fs.writeFileSync(f + '.html', h); console.log('tamam', f);
 }

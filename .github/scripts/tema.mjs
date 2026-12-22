@@ -109,7 +109,7 @@ ${UST}
 ${govde}
 ${ALT}
 ${son}
-<script src="/assets/sepet.js?v=18" defer></script>
+<script src="/assets/sepet.js?v=19" defer></script>
 <script src="/assets/cerez.js" defer></script>
 ${UYE}
 </body>
