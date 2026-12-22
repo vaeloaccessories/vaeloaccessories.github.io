@@ -1,6 +1,7 @@
 // products.json'dan her ürün için vaelo.com.tr/urun/... sayfası ve sitemap.xml üretir.
 // Google Alışveriş ve arama için ürünlerin kendi sitemizde sayfası olması gerekiyor.
 import fs from 'node:fs';
+import { tema } from './tema.mjs';
 
 const SITE = 'https://www.vaelo.com.tr/';
 const data = JSON.parse(fs.readFileSync('products.json', 'utf8'));
@@ -127,7 +128,7 @@ function page(p) {
       shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: String(ship), currency: 'TRY' },
         shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'TR' } },
       hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'TR', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-        merchantReturnDays: 7, returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/FreeReturn' },
+        merchantReturnDays: 14, returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility' },
       seller: { '@id': SITE + '#marka' } },
   };
   const kat = kategoriOf(p);
@@ -135,6 +136,7 @@ function page(p) {
     { '@type': 'ListItem', position: 1, name: 'VAELO', item: SITE },
     ...(kat ? [{ '@type': 'ListItem', position: 2, name: kat.ad, item: SITE + kat.dosya }] : []),
     { '@type': 'ListItem', position: kat ? 3 : 2, name: 'VAELO ' + name, item: url }] };
+  if (isWatch(p)) return temaUrun(p, { baslik: title, meta, seo: [ld, bc], yol: 'urun/' + slug(p) + '.html', aciklama: descHtml(p.description) });   // saatler yeni temada
   const variants = colorsOf(p);
   const vIds = new Set(variants.map((v) => v.id));
   const others = list.filter((o) => o.id !== p.id && !vIds.has(o.id) && (o.category || '') === (p.category || '') && (!isWatch(p) && !isKadin(p) || o.grup === p.grup) && o.exc === p.exc).slice(0, 4);
@@ -299,11 +301,12 @@ ${isExc(p) ? '' : '<script src="/assets/yilbasi.js?v=5" defer></script>'}
 }
 
 fs.mkdirSync('urun', { recursive: true });
+const temaUrun = tema(list, slug);
 const keep = new Set();
 for (const p of list) { const f = slug(p) + '.html'; keep.add(f); const h = page(p); fs.writeFileSync('urun/' + f, acik(p) ? h : h.replace('<head>', '<head>\n' + NOINDEX)); }
 for (const f of fs.readdirSync('urun')) if (f.endsWith('.html') && !keep.has(f)) fs.unlinkSync('urun/' + f);   // satıştan kalkan ürünler
 
-for (const k of KATEGORILER) {
+for (const k of KATEGORILER.filter((x) => x.dosya !== 'kol-saati.html')) {   // kol-saati.html: tema.mjs
   const ur = list.filter(k.sec);
   const url = SITE + k.dosya;
   const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: k.baslik, url, description: k.aciklama,
@@ -369,7 +372,7 @@ ${ur.map((p) => `  <a href="/urun/${slug(p)}.html">${p.images && p.images[0] ? `
 `);
 }
 
-const urls = [SITE, ...KATEGORILER.filter((k) => !GIYIM_KAPALI || k.dosya === 'kol-saati.html').map((k) => SITE + k.dosya), SITE + 'exclusive.html', SITE + 'iade-degisim.html', SITE + 'bayi.html', SITE + 'mesafeli-satis-sozlesmesi.html', SITE + 'on-bilgilendirme-formu.html', SITE + 'kvkk-aydinlatma-metni.html', SITE + 'gizlilik-politikasi.html', ...REHBER.map((r) => SITE + 'rehber/' + r + '.html'), ...list.filter(acik).map((p) => SITE + 'urun/' + slug(p) + '.html')];
+const urls = [SITE, ...KATEGORILER.filter((k) => !GIYIM_KAPALI || k.dosya === 'kol-saati.html').map((k) => SITE + k.dosya), ...['kadin-saatleri', 'erkek-saatleri', 'ozel-tasarim', 'cift-saatleri', 'hikaye', 'sss', 'iletisim'].map((f) => SITE + f + '.html'), SITE + 'iade-degisim.html', SITE + 'bayi.html', SITE + 'mesafeli-satis-sozlesmesi.html', SITE + 'on-bilgilendirme-formu.html', SITE + 'kvkk-aydinlatma-metni.html', SITE + 'gizlilik-politikasi.html', ...REHBER.map((r) => SITE + 'rehber/' + r + '.html'), ...list.filter((p) => acik(p) && (!isWatch(p) || isExc(p))).map((p) => SITE + 'urun/' + slug(p) + '.html')];
 fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n') + '\n</urlset>\n');
 console.log(list.length + ' ürün sayfası yazıldı');

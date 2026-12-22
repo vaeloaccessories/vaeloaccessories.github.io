@@ -39,14 +39,14 @@ jobs:
 
       - name: Google ve yapay zekâ için ürün bilgisini yenile
         continue-on-error: true
-        run: node .github/scripts/seo.mjs && node .github/scripts/pages.mjs
+        run: node .github/scripts/pages.mjs && node .github/scripts/seo.mjs
 
       - name: Değişiklik varsa kaydet
         run: |
-          if [ -n "$(git status --porcelain products.json index.html llms.txt urun sitemap.xml google-urunler.xml kapsonlu-sweatshirt.html sweatshirt.html tisort.html kol-saati.html kadin-giyim.html assets/urun assets/video)" ]; then
+          if [ -n "$(git status --porcelain products.json index.html llms.txt urun sitemap.xml google-urunler.xml kapsonlu-sweatshirt.html sweatshirt.html tisort.html kol-saati.html kadin-giyim.html exclusive.html kadin-saatleri.html erkek-saatleri.html ozel-tasarim.html cift-saatleri.html son-kalanlar.html assets/urun assets/video)" ]; then
             git config user.name "vaelo-panel"
             git config user.email "actions@users.noreply.github.com"
-            git add -A products.json index.html llms.txt urun sitemap.xml google-urunler.xml kapsonlu-sweatshirt.html sweatshirt.html tisort.html kol-saati.html kadin-giyim.html assets/urun assets/video
+            git add -A products.json index.html llms.txt urun sitemap.xml google-urunler.xml kapsonlu-sweatshirt.html sweatshirt.html tisort.html kol-saati.html kadin-giyim.html exclusive.html kadin-saatleri.html erkek-saatleri.html ozel-tasarim.html cift-saatleri.html son-kalanlar.html assets/urun assets/video
             git commit -m "Admin panelinden ürün güncellemesi"
             git pull --rebase -q
             git push

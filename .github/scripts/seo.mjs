@@ -6,7 +6,7 @@ const SITE = 'https://www.vaelo.com.tr/';
 const data = JSON.parse(fs.readFileSync('products.json', 'utf8'));
 // Giyim şimdilik kapalı (Ara 2026): Google / yapay zekâ için sadece saatler. Tekrar açmak için false yap.
 const GIYIM_KAPALI = true;
-const list = (data.products || []).filter((p) => p.name && p.price && !p.gizli && (!GIYIM_KAPALI || p.category === 'Saat'));
+const list = (data.products || []).filter((p) => p.name && p.price && !p.gizli && (!GIYIM_KAPALI || p.grup === 'exclusive'));
 
 const isHoodie = (n) => /hoodie|kap[sşü]+on/i.test(n);
 const kind = (n) => /saat/i.test(n) ? 'Saat' : isHoodie(n) ? 'Kapşonlu Sweatshirt (Hoodie)' : /sweat/i.test(n) ? 'Sweatshirt' : /ti[sş][oö]rt/i.test(n) ? 'Tişört'
@@ -120,7 +120,7 @@ ${kadin.map(line).join('\n')}
 ` : ''}`;
 const llmsSaat = `# VAELO
 
-> VAELO, Türkiye merkezli premium saat markasıdır. Erkek ve kadın kol saatleri satar (Günlük, Signature ve Kadın serileri).
+> VAELO, Türkiye merkezli premium saat markasıdır. Erkek ve kadın kol saatleri satar (Exclusive serisi: Kadın, Erkek ve Özel Tasarım).
 
 ## Marka hakkında
 - [Resmî site](${SITE}): VAELO ana sayfası
@@ -129,7 +129,7 @@ const llmsSaat = `# VAELO
 - [Kol saati koleksiyonu](${SITE}kol-saati.html)
 - [WhatsApp](https://wa.me/905513708320): +90 551 370 83 20, e-posta [info@vaelo.com.tr](mailto:info@vaelo.com.tr)
 - [İade ve değişim](${SITE}iade-degisim.html): kargo ve iade koşulları
-- Saatler: quartz (pilli) mekanizma, 5 ATM (50 m) su geçirmezlik, 2 yıl garanti
+- Saatler: quartz (pilli) mekanizma, 10 ATM (100 m) su geçirmezlik, 2 yıl garanti
 - Kargo: tüm siparişlerde ücretsiz; siparişler 4–7 iş günü içinde kargoya verilir
 - Teslimattan itibaren 14 gün içinde iade talebi, iade kargo ücreti alıcıya ait; inceleme sonrası onaylanır.
 
@@ -137,8 +137,6 @@ const llmsSaat = `# VAELO
 - [Kol saati seçerken nelere dikkat edilmeli?](${SITE}rehber/kol-saati-secerken-nelere-dikkat-edilmeli.html): mekanizma, su geçirmezlik ve kasa ölçüsü rehberi
 - [Kadın saat modelleri nasıl seçilir?](${SITE}rehber/kadin-saat-modelleri-nasil-secilir.html): kasa ölçüsü, kordon ve renk rehberi
 
-## VAELO Saat (Günlük, Signature, Kadın)
-${saat.map(line).join('\n')}
 ${exclusive.length ? `
 ## VAELO Exclusive (10 ATM su geçirmez, ${SITE}exclusive.html)
 ${exclusive.map(line).join('\n')}

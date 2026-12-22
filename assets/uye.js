@@ -275,8 +275,7 @@ function hosGeldin(ad) {
   requestAnimationFrame(() => requestAnimationFrame(() => k.classList.add('on')));
   const git = (sonra) => { k.classList.remove('on'); setTimeout(() => { k.remove(); sonra(); }, 600); };
   k.querySelector('.vu-hg-a').onclick = () => git(() => {
-    const a = document.querySelector('a[data-view="signature"]');
-    if (a) a.click(); else location.href = '/#signature';
+    location.href = '/kol-saati.html';
   });
   k.querySelector('.vu-hg-b').onclick = () => git(() => ac());
   k.querySelector('.vu-hg-a').focus();
@@ -345,7 +344,7 @@ document.addEventListener('click', (e) => {
 onAuthStateChanged(auth, (u) => {
   uye = u;
   window.VAELO_UYE = u ? { ad: u.displayName || '', email: u.email || '' } : null;
-  document.querySelectorAll('a[href="#hesap"]').forEach((a) => { a.textContent = u || a.dataset.kisa ? 'Hesabım' : 'Giriş / Üye Ol'; });
+  document.querySelectorAll('a[href="#hesap"]').forEach((a) => { if (a.querySelector('svg')) { a.classList.toggle('on', !!u); return; } if (a.closest('p')) return; a.textContent = u || a.dataset.kisa ? 'Hesabım' : 'Giriş / Üye Ol'; });
   if (document.documentElement.classList.contains('vu-open')) ciz();
   if (!ilkDurum) { ilkDurum = true; if (location.hash === '#hesap') ac(); }
 });
