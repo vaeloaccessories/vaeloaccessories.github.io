@@ -11640,11 +11640,6 @@
       "sezon": "kis",
       "bedenler": [
         {
-          "beden": "S",
-          "stok": 1,
-          "barkod": "2362505873991"
-        },
-        {
           "beden": "XL",
           "stok": 2,
           "barkod": "2362505874028"
@@ -12046,31 +12041,6 @@
           "beden": "XL",
           "stok": 5,
           "barkod": "2362506922032"
-        }
-      ],
-      "tedarik": "maxi"
-    },
-    {
-      "id": "mm93327",
-      "name": "Koyun Yünü Yakalı Süet Ceket – Lacivert",
-      "price": 4649,
-      "images": [
-        "https://api.sakans.com/storage/maximodena/xml2-7571/add552cee1f92657.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-7571/1c5bd9d89b419f7e.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-7571/9f82f19d36accddf.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-7571/c57ce5318dee4864.jpg",
-        "https://api.sakans.com/storage/maximodena/xml2-7571/fcab3b602f0873aa.jpg"
-      ],
-      "description": "Materyal ve Kalite\nCeketin yapımında koyun yünü süet kullanılmış olup, lacivert renkli yaka detayı ürüne şık ve dikkat çekici bir görünüm kazandırıyor. Kaliteli kumaş seçimi, ürünün hem dokusal hem de görsel olarak öne çıkmasını sağlıyor.\nÖne Çıkan Özellikler\nKoyun yünü süet kumaş\nLacivert yaka detayı",
-      "url": "",
-      "category": "Kadın",
-      "grup": "ceket",
-      "sezon": "kis",
-      "bedenler": [
-        {
-          "beden": "XL",
-          "stok": 1,
-          "barkod": "2362506922391"
         }
       ],
       "tedarik": "maxi"
