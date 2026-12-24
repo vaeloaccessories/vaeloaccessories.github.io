@@ -12550,33 +12550,6 @@
       "tedarik": "maxi"
     },
     {
-      "id": "mm16825",
-      "name": "Sakallı Dokulu Triko Hırka – Siyah",
-      "price": 899,
-      "images": [
-        "https://api.sakans.com/storage/maximodena/p-34/e4c57b2bc785e3c9cc7b9babd32e397205210f1f.jpg",
-        "https://api.sakans.com/storage/maximodena/p-34/f0f5a01f77bafc35a99182c7ea255c11861fcc14.jpg",
-        "https://api.sakans.com/storage/maximodena/p-34/25e1164ee899d110c52480e72cdf8c598f08fee7.jpg",
-        "https://api.sakans.com/storage/maximodena/p-34/1cacc861485bc23023547a6ca87db9fe4ec90d84.jpg",
-        "https://api.sakans.com/storage/maximodena/p-34/5a230bd0874b5f65a9ff4a2052816f26ec0aa9d8.jpg",
-        "https://api.sakans.com/storage/maximodena/p-34/6d6924bcd2b35e326564a5ff76dfb1d182f3dddc.jpg"
-      ],
-      "description": "Siyah Düğmeli Sakallı Dokulu Kadın Triko Hırka\nZamansız şıklığı ve yumuşak dokusuyla öne çıkan bu siyah hırka, hem günlük kombinlerde hem de ofis stilinde rahatlıkla tercih edilebilecek özel bir parça. Minimal tasarımı ve zarif düğme detayları sayesinde tek başına şık bir görünüm sunarken, ceket altına veya bluz üzerine kombinlenerek de kullanılabiliyor.\nMateryal ve Kalite\nSakallı ve yumuşak triko dokusuyla üretilen hırka, cilde yumuşak bir his veren yapısıyla dikkat çekiyor. Bu doku, parçaya hem görsel hem dokunsal bir zenginlik katıyor.\nKalıp ve Beden Önerisi\nStandart ve vücuda oturan bir kalıba sahip olan hırka, feminen bir siluet oluşturuyor. Her zamanki bedeninizi tercih etmeniz yeterli olacaktır.\nKullanım Alanı\nGünlük, ofis ve şık kombinler için uygun olan bu hırka, mevsim geçişlerinde ideal kalınlığı sayesinde konforlu bir kullanım sunuyor.\nKimlere Uygun\nŞık giyinmeyi seven, hem günlük hem ofis hayatında zarif ve rahat bir parça arayan kadınlar için uygun bir seçenek.\nKombin Önerisi\nSiyah rengi sayesinde siyah, kahverengi ve bej tonlarıyla kolayca uyum sağlayan hırka, ofis ortamında şık bir pantolonla, günlük kullanımda ise jean veya kumaş pantolonlarla rahatlıkla kombinlenebilir.\nÖne Çıkan Özellikler\nÖnü düğmeli model\nSakallı, yumuşak triko doku\nUzun kol\nStandart, vücuda oturan kalıp\nGünlük, ofis ve şık kombinlere uygun kullanım\nSık Sorulan Sorular\nHırcanın kalıbı nasıl?\nStandart ve vücuda oturan bir kalıba sahiptir, feminen bir siluet oluşturur.\nHangi renklerle kombinlenebilir?\nSiyah rengi, siyah, kahverengi ve bej tonlarıyla uyum sağlar.\nHangi mevsimde kullanılabilir?\nMevsim geçişlerinde ideal kalınlığı sayesinde konforlu bir kullanım sunar.\nOfiste kullanılabilir mi?\nEvet, minimal ve şık tasarımı sayesinde ofis ortamında şık bir pantolonla rahatlıkla kombinlenebilir.\nÜrün Bilgileri\nÜrün Tipi: Kadın Triko Hırka\nModel: Önü Düğmeli\nDoku: Sakallı / Yumuşak Triko\nRenk: Siyah\nKol Tipi: Uzun Kol\nKalıp: Standart / Vücuda Oturan\nKullanım Alanı: Günlük, Ofis, Şık Kombinler",
-      "url": "",
-      "category": "Kadın",
-      "grup": "kazak",
-      "sezon": "kis",
-      "bedenler": [
-        {
-          "beden": "Standart",
-          "stok": 1,
-          "barkod": "2362501585836"
-        }
-      ],
-      "video": "/assets/video/DGTeHKseBSssO8YXqNMm.mp4",
-      "tedarik": "maxi"
-    },
-    {
       "id": "mm16720",
       "name": "Madonna Yaka Triko Bluz – Siyah",
       "price": 899,
@@ -13449,7 +13422,7 @@
         },
         {
           "beden": "L",
-          "stok": 1,
+          "stok": 2,
           "barkod": "2362501577008"
         }
       ],
