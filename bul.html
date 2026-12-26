@@ -22,7 +22,7 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px}input:focus-vi
 <body>
 <a class="logo" href="/"><img src="/assets/tema/logo.png" alt="VAELO ana sayfa"></a>
 <h1>Fotoğrafla saat bul</h1>
-<p>Saati ortala, kadranı kareye doldur.</p>
+<p>Saati ortalayın, kadran kareyi doldursun. Fotoğrafınız telefonunuzdan çıkmaz.</p>
 <label class="d ana"><input type="file" accept="image/*" capture="environment"><span>Fotoğraf çek</span></label>
 <label class="d"><input type="file" accept="image/*"><span>Galeriden seç</span></label>
 <div id="on"></div>
@@ -50,7 +50,7 @@ document.querySelectorAll('input[type=file]').forEach((g) => g.onchange = async 
       a.href = '/urun/' + D.sayfa[D.saat.indexOf(id)]; i.src = `/assets/exclusive/studyo/${id}.webp`; i.alt = ''; b.textContent = p.name; s.textContent = p.price.toLocaleString('tr-TR') + ' TL' + (p.tukendi ? ' · Tükendi' : '');
       a.append(i, b, s); return a;
     }));
-  } catch (e) { console.error(e); $('durum').textContent = 'Olmadı. İnternetini kontrol edip tekrar dene.'; }
+  } catch (e) { console.error(e); $('durum').textContent = 'Olmadı. İnternetinizi kontrol edip tekrar deneyin.'; }
   URL.revokeObjectURL(u); g.value = ''; document.body.classList.remove('mesgul');
 });
 </script>

@@ -117,3 +117,6 @@ html.lite .sld img{mix-blend-mode:darken!important}
 .eski main label{font-size:14px}.eski main .btn,.eski main .home,.eski main button{font-size:15px;font-weight:500}
 .eski main .num{font-style:normal;font-weight:500}.eski .door img{object-fit:cover}
 .eski main .num+h1+p{margin-inline:auto;text-align:center}body>header#ust button{margin:0}
+
+.fbl{display:flex;align-items:center;justify-content:center;gap:7px;padding:12px;font-size:14px;color:inherit}
+.fbl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}

@@ -91,8 +91,8 @@
   if (slr) { nok(); slr.addEventListener('scroll', nok, { passive: true }); }
   var byk = $('#byk'); if (byk) byk.addEventListener('scroll', function () { var n = Math.round(byk.scrollLeft / byk.clientWidth); $$('.kth button').forEach(function (b, i) { if (i === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }, { passive: true });
 
-  // asistan düğmesi telefonda ilk ekranı kapatmasın
-  var as = $('.as'); function asg() { if (as) as.classList.toggle('gz', innerWidth < 901 && scrollY < 500); } asg(); addEventListener('scroll', asg, { passive: true });
+  // asistan düğmesi telefonda ilk ekranı kapatmasın (ana sayfada hep görünür)
+  var as = $('.as'); function asg() { if (as) as.classList.toggle('gz', !$('#slr') && innerWidth < 901 && scrollY < 500); } asg(); addEventListener('scroll', asg, { passive: true });
 
   document.addEventListener('click', function (e) {
     var t = e.target.closest('button,a,[data-kapat]'); if (!t) return; var d = t.dataset;
