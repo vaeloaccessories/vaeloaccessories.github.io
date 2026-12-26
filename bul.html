@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fotoğrafla saat bul | VAELO</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="/yonetim/ikon-192.png">
+<style>
+@font-face{font-family:Jost;src:url(/assets/tema/jost-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box}body{margin:0 auto;max-width:640px;padding:20px 16px 48px;font:16px/1.5 Jost,system-ui,sans-serif;color:#111;background:#fff}
+.logo{display:block;text-align:center}.logo img{height:34px}h1{font-size:26px;font-weight:500;margin:22px 0 4px}p{margin:0 0 16px;color:#555}
+label.d{display:block;text-align:center;padding:15px;margin:0 0 10px;border:1px solid #111;cursor:pointer;font-weight:500}label.d.ana{background:#111;color:#fff}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}input:focus-visible+span{outline:2px solid #1a6dff;outline-offset:4px}
+.mesgul label.d{opacity:.4;pointer-events:none}
+#on canvas{display:block;width:180px;height:180px;margin:18px auto 0}#durum{min-height:24px;margin:14px 0;text-align:center;color:#111}
+#sonuc{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}#sonuc a{color:inherit;text-decoration:none}#sonuc img{width:100%;aspect-ratio:1;object-fit:cover;background:#f5f5f5;display:block}
+#sonuc b{display:block;font-weight:500;margin-top:6px}#sonuc span{color:#555}#sonuc a:first-child{grid-column:1/-1}
+</style>
+</head>
+<body>
+<a class="logo" href="/"><img src="/assets/tema/logo.png" alt="VAELO ana sayfa"></a>
+<h1>Fotoğrafla saat bul</h1>
+<p>Saati ortala, kadranı kareye doldur.</p>
+<label class="d ana"><input type="file" accept="image/*" capture="environment"><span>Fotoğraf çek</span></label>
+<label class="d"><input type="file" accept="image/*"><span>Galeriden seç</span></label>
+<div id="on"></div>
+<div id="durum" role="status"></div>
+<div id="sonuc"></div>
+<script src="/assets/bul/ort.wasm.min.js"></script>
+<script src="/assets/bul/bul.js"></script>
+<script>
+const $ = (i) => document.getElementById(i);
+let hazir;
+const hazirla = () => hazir ||= Promise.all([dizinAl(), fetch('/products.json').then((r) => r.json()), modelAl()]).catch((e) => { hazir = null; model = null; throw e; });
+hazirla().catch(() => {});
+document.querySelectorAll('input[type=file]').forEach((g) => g.onchange = async () => {
+  const f = g.files[0]; if (!f) return;
+  document.body.classList.add('mesgul'); $('sonuc').replaceChildren(); $('on').replaceChildren(); $('durum').textContent = 'Hazırlanıyor, ilk seferde biraz sürebilir…';
+  const u = URL.createObjectURL(f);
+  try {
+    const img = await resim(u), c = kare(img, .5, .5, Math.min(1, img.naturalHeight / img.naturalWidth));
+    $('on').append(c);
+    const [D, J] = await hazirla(), U = new Map(J.products.filter((p) => !p.gizli).map((p) => [p.id, p]));
+    const L = await ara(c, D, (o) => $('durum').textContent = 'Aranıyor… %' + Math.round(o * 100));
+    $('durum').textContent = 'En çok benzeyenler';
+    $('sonuc').append(...L.filter(([id]) => U.has(id)).slice(0, 7).map(([id]) => {
+      const p = U.get(id), a = document.createElement('a'), i = new Image(), b = document.createElement('b'), s = document.createElement('span');
+      a.href = '/urun/' + D.sayfa[D.saat.indexOf(id)]; i.src = `/assets/exclusive/studyo/${id}.webp`; i.alt = ''; b.textContent = p.name; s.textContent = p.price.toLocaleString('tr-TR') + ' TL' + (p.tukendi ? ' · Tükendi' : '');
+      a.append(i, b, s); return a;
+    }));
+  } catch (e) { console.error(e); $('durum').textContent = 'Olmadı. İnternetini kontrol edip tekrar dene.'; }
+  URL.revokeObjectURL(u); g.value = ''; document.body.classList.remove('mesgul');
+});
+</script>
+</body>
+</html>
