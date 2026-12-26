@@ -73,7 +73,6 @@
 - [Nova Pembe Saat](https://www.vaelo.com.tr/urun/nova-pembe-saat-72052.html): Saat, 6500 TL
 - [Vega Gold Saat](https://www.vaelo.com.tr/urun/vega-gold-saat-72053.html): Saat, 8900 TL
 - [Roma Donna İki Ton Saat](https://www.vaelo.com.tr/urun/roma-donna-iki-ton-saat-72054.html): Saat, 9500 TL
-- [Roma Donna İki Ton II Saat](https://www.vaelo.com.tr/urun/roma-donna-iki-ton-ii-saat-72055.html): Saat, 9500 TL
 - [Milano Lacivert Saat](https://www.vaelo.com.tr/urun/milano-lacivert-saat-72056.html): Saat, 9500 TL
 - [Tempo Yeşil Gold Saat](https://www.vaelo.com.tr/urun/tempo-yesil-gold-saat-72057.html): Saat, 8900 TL
 - [Divan Beyaz Saat](https://www.vaelo.com.tr/urun/divan-beyaz-saat-72058.html): Saat, 8900 TL
@@ -83,9 +82,7 @@
 - [Lava Gümüş Saat](https://www.vaelo.com.tr/urun/lava-gumus-saat-72062.html): Saat, 9500 TL
 - [Lava Gold Saat](https://www.vaelo.com.tr/urun/lava-gold-saat-72063.html): Saat, 9500 TL
 - [Siena Gold Saat](https://www.vaelo.com.tr/urun/siena-gold-saat-72064.html): Saat, 9900 TL
-- [Siena Gold II Saat](https://www.vaelo.com.tr/urun/siena-gold-ii-saat-72065.html): Saat, 9900 TL
 - [Siena Rose Saat](https://www.vaelo.com.tr/urun/siena-rose-saat-72066.html): Saat, 9900 TL
-- [Siena Rose II Saat](https://www.vaelo.com.tr/urun/siena-rose-ii-saat-72067.html): Saat, 9900 TL
 - [Siena Taşlı Gümüş Saat](https://www.vaelo.com.tr/urun/siena-tasli-gumus-saat-72068.html): Saat, 10900 TL
 - [Siena Taşlı Şampanya Saat](https://www.vaelo.com.tr/urun/siena-tasli-sampanya-saat-72069.html): Saat, 10900 TL
 - [Amora Gümüş Saat](https://www.vaelo.com.tr/urun/amora-gumus-saat-72070.html): Saat, 7500 TL
@@ -94,7 +91,6 @@
 - [Amora Yeşil Saat](https://www.vaelo.com.tr/urun/amora-yesil-saat-72073.html): Saat, 7500 TL
 - [Valentina Gümüş Saat](https://www.vaelo.com.tr/urun/valentina-gumus-saat-72074.html): Saat, 7900 TL
 - [Valentina Pembe Saat](https://www.vaelo.com.tr/urun/valentina-pembe-saat-72075.html): Saat, 7900 TL
-- [Valentina Pembe II Saat](https://www.vaelo.com.tr/urun/valentina-pembe-ii-saat-72076.html): Saat, 7900 TL
 - [Valentina Gold Saat](https://www.vaelo.com.tr/urun/valentina-gold-saat-72077.html): Saat, 7900 TL
 - [Valentina Bordo Saat](https://www.vaelo.com.tr/urun/valentina-bordo-saat-72078.html): Saat, 7900 TL
 - [Bella Gold Saat](https://www.vaelo.com.tr/urun/bella-gold-saat-72079.html): Saat, 7900 TL
@@ -168,8 +164,6 @@
 - [Diva Siyah İki Ton Saat](https://www.vaelo.com.tr/urun/diva-siyah-iki-ton-saat-72147.html): Saat, 8900 TL
 - [Diva Lacivert İki Ton Saat](https://www.vaelo.com.tr/urun/diva-lacivert-iki-ton-saat-72148.html): Saat, 8900 TL
 - [Diva Lacivert Gold Saat](https://www.vaelo.com.tr/urun/diva-lacivert-gold-saat-72149.html): Saat, 8900 TL
-- [Diva Lacivert Gold II Saat](https://www.vaelo.com.tr/urun/diva-lacivert-gold-ii-saat-72150.html): Saat, 8900 TL
-- [Diva Lacivert Gold III Saat](https://www.vaelo.com.tr/urun/diva-lacivert-gold-iii-saat-72151.html): Saat, 8900 TL
 - [Faset Lacivert Saat](https://www.vaelo.com.tr/urun/faset-lacivert-saat-72152.html): Saat, 8900 TL
 - [Faset Gümüş Saat](https://www.vaelo.com.tr/urun/faset-gumus-saat-72153.html): Saat, 8900 TL
 - [Nil Gümüş Saat](https://www.vaelo.com.tr/urun/nil-gumus-saat-72154.html): Saat, 7500 TL
@@ -241,7 +235,6 @@
 - [Karaköy Siyah Saat](https://www.vaelo.com.tr/urun/karakoy-siyah-saat-72220.html): Saat, 8500 TL
 - [Moda Siyah Saat](https://www.vaelo.com.tr/urun/moda-siyah-saat-72221.html): Saat, 7900 TL
 - [Orbit Siyah Saat](https://www.vaelo.com.tr/urun/orbit-siyah-saat-72222.html): Saat, 10500 TL
-- [Orbit Siyah II Saat](https://www.vaelo.com.tr/urun/orbit-siyah-ii-saat-72223.html): Saat, 10500 TL
 - [Pista Lacivert Saat](https://www.vaelo.com.tr/urun/pista-lacivert-saat-72224.html): Saat, 10500 TL
 - [Pista Turkuaz Saat](https://www.vaelo.com.tr/urun/pista-turkuaz-saat-72225.html): Saat, 10500 TL
 - [Pista Pembe Saat](https://www.vaelo.com.tr/urun/pista-pembe-saat-72226.html): Saat, 10500 TL

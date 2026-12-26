@@ -7322,7 +7322,8 @@
         "Gümüş kadran, Roma rakamlı, üç alt göstergeli",
         "Gold ve gümüş metal bileklik"
       ],
-      "sold": 0
+      "sold": 0,
+      "gizli": true
     },
     {
       "id": "72056",
@@ -7512,7 +7513,8 @@
         "Gümüş kadran, Roma rakamlı, üç alt göstergeli",
         "Gold renkli metal bileklik"
       ],
-      "sold": 0
+      "sold": 0,
+      "gizli": true
     },
     {
       "id": "72066",
@@ -7550,7 +7552,8 @@
         "Gümüş kadran, Roma rakamlı, üç alt göstergeli",
         "Rose renkli metal bileklik"
       ],
-      "sold": 0
+      "sold": 0,
+      "gizli": true
     },
     {
       "id": "72068",
@@ -7721,7 +7724,8 @@
         "Pembe kadran",
         "Kalp baklalı gümüş renkli bileklik"
       ],
-      "sold": 0
+      "sold": 0,
+      "gizli": true
     },
     {
       "id": "72077",
@@ -9127,7 +9131,8 @@
         "Lacivert kadran, büyüteçli tarih",
         "Gold renkli metal bileklik"
       ],
-      "sold": 0
+      "sold": 0,
+      "gizli": true
     },
     {
       "id": "72151",
@@ -9146,7 +9151,8 @@
         "Lacivert kadran, büyüteçli tarih",
         "Gold renkli metal bileklik"
       ],
-      "sold": 0
+      "sold": 0,
+      "gizli": true
     },
     {
       "id": "72152",
@@ -10515,7 +10521,8 @@
         "Siyah kadran, alt göstergeli",
         "Metal bileklik"
       ],
-      "sold": 0
+      "sold": 0,
+      "gizli": true
     },
     {
       "id": "72224",
