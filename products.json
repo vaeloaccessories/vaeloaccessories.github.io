@@ -6367,7 +6367,8 @@
         "Yeşil kadran",
         "Metal bileklik"
       ],
-      "sold": 0
+      "sold": 0,
+      "tukendi": true
     },
     {
       "id": "72006",
@@ -10019,7 +10020,8 @@
         "Turkuaz kadran, büyüteçli tarih",
         "Metal bileklik"
       ],
-      "sold": 0
+      "sold": 0,
+      "tukendi": true
     },
     {
       "id": "72198",
@@ -10855,7 +10857,8 @@
         "Siyah kadran, Roma rakamlı",
         "Siyah silikon kordon"
       ],
-      "sold": 0
+      "sold": 0,
+      "tukendi": true
     },
     {
       "id": "72242",
