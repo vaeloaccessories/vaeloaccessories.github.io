@@ -13389,7 +13389,7 @@
       "bedenler": [
         {
           "beden": "Standart",
-          "stok": 6,
+          "stok": 5,
           "barkod": "2362501578203"
         }
       ],
@@ -14602,11 +14602,6 @@
       "grup": "alt",
       "sezon": "yaz",
       "bedenler": [
-        {
-          "beden": "L",
-          "stok": 1,
-          "barkod": "2362505873182"
-        },
         {
           "beden": "XL",
           "stok": 2,
