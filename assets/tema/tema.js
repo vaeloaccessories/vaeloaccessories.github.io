@@ -50,7 +50,7 @@
 
   // liste filtresi
   var iz = $('.iz[data-liste]'), F = { rn: [], ks: [], kd: [], fy: [], ad: [] }, sira = '', adet = 24;
-  var FY = { a: ['7.500 TL altı', 0, 7499.99], b: ['7.500 – 8.999 TL', 7500, 8999.99], c: ['9.000 – 10.499 TL', 9000, 10499.99], d: ['10.500 TL ve üzeri', 10500, 1e9] };
+  var FY = { a: ['6.000 TL altı', 0, 5999.99], b: ['6.000 – 6.999 TL', 6000, 6999.99], c: ['7.000 – 7.999 TL', 7000, 7999.99], d: ['8.000 TL ve üzeri', 8000, 1e9] };
   var AD = window.VAELO_FILTRE || {}, kart = iz ? $$('.k', iz) : [];
   kart.forEach(function (k, i) { k._i = i; });
   function uyar(k, haric) {
