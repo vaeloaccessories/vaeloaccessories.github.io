@@ -12687,37 +12687,6 @@
       "tedarik": "maxi"
     },
     {
-      "id": "mm16933",
-      "name": "Vatkalı Kemer Detaylı Uzun Elbise – Siyah",
-      "price": 2099,
-      "images": [
-        "https://api.sakans.com/storage/maximodena/p-6213/deaf342d18ca42e115de177f256cf19d80332668.jpg",
-        "https://api.sakans.com/storage/maximodena/p-6213/d33106d0023627fc82090930776e5a2a5bff4e53.jpg",
-        "https://api.sakans.com/storage/maximodena/p-6213/2163f457d2174f5cbfc213826e94467cf5766b4a.jpg",
-        "https://api.sakans.com/storage/maximodena/p-6213/08928d5b3ebd517f0e874e0536ac4f23785a3459.jpg",
-        "https://api.sakans.com/storage/maximodena/p-6213/1412191e6bcd77a4aab425f64cc11484a6f5cf74.jpg"
-      ],
-      "description": "Öne Çıkan Özellikler\nKumaş ve doku(kendinden ışıltılı kumaş, likralı)\nTasarım detayları(deri ve altın detaylı kemer,vatkalı omuz)\nÇok yönlü kullanım(gündüz/gece)\nÜrün Ölçüleri\nÜrün boy:1.15 cm\nGöğüs çevresi:89 cm\nBel çevresi:62 cm\nKol boyu:55 cm\nModel Bilgileri\nManken Ölçüleri:\nBoy: 1.63 cm\nKilo: 51\nBeden: S\nMankenin üzerindeki numune S/36 bedendir. Ürünlerimizin bedenleri Avrupa beden standartlarındadır\nEtiketi sökülmüş ve kullanım hatası olan ürünlerden firmamız sorumlu değildir.\nKURU TEMİZLEME YAPINIZ",
-      "url": "",
-      "category": "Kadın",
-      "grup": "elbise",
-      "sezon": "kis",
-      "bedenler": [
-        {
-          "beden": "M",
-          "stok": 2,
-          "barkod": "2362501587748"
-        },
-        {
-          "beden": "L",
-          "stok": 1,
-          "barkod": "2362501587755"
-        }
-      ],
-      "video": "/assets/video/3NcEIS48XGAQnqVh6CgJ.mp4",
-      "tedarik": "maxi"
-    },
-    {
       "id": "mm16888",
       "name": "Saten Degaje Yaka Elbise – Siyah",
       "price": 1749,
@@ -13412,7 +13381,7 @@
       "bedenler": [
         {
           "beden": "S",
-          "stok": 4,
+          "stok": 3,
           "barkod": "2362501576988"
         },
         {
