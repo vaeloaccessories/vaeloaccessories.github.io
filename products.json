@@ -11632,7 +11632,7 @@
       "bedenler": [
         {
           "beden": "XL",
-          "stok": 3,
+          "stok": 2,
           "barkod": "2362505874028"
         }
       ],
@@ -12681,6 +12681,11 @@
           "beden": "S",
           "stok": 6,
           "barkod": "2362501581067"
+        },
+        {
+          "beden": "M",
+          "stok": 1,
+          "barkod": "2362501581050"
         }
       ],
       "video": "/assets/video/y6FemwnFMFmNnbdBFXJQ.mp4",
@@ -12729,6 +12734,11 @@
       "grup": "elbise",
       "sezon": "kis",
       "bedenler": [
+        {
+          "beden": "S",
+          "stok": 1,
+          "barkod": "2362501586338"
+        },
         {
           "beden": "M",
           "stok": 1,
@@ -13068,7 +13078,7 @@
         },
         {
           "beden": "M",
-          "stok": 1,
+          "stok": 2,
           "barkod": "2362501585867"
         }
       ],
@@ -13281,7 +13291,7 @@
       "bedenler": [
         {
           "beden": "Standart",
-          "stok": 4,
+          "stok": 5,
           "barkod": "2362506889885"
         }
       ],
@@ -13682,7 +13692,7 @@
       "bedenler": [
         {
           "beden": "Standart",
-          "stok": 32,
+          "stok": 31,
           "barkod": "2362501586161"
         }
       ],
@@ -15306,6 +15316,11 @@
       "grup": "alt",
       "sezon": "kis",
       "bedenler": [
+        {
+          "beden": "M",
+          "stok": 1,
+          "barkod": "2362509764691"
+        },
         {
           "beden": "L",
           "stok": 1,
