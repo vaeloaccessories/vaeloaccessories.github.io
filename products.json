@@ -12503,7 +12503,7 @@
         },
         {
           "beden": "M",
-          "stok": 5,
+          "stok": 4,
           "barkod": "2362508504595"
         },
         {
@@ -12997,11 +12997,6 @@
       "grup": "dis",
       "sezon": "kis",
       "bedenler": [
-        {
-          "beden": "L",
-          "stok": 1,
-          "barkod": "2362506920410"
-        },
         {
           "beden": "XL",
           "stok": 1,
