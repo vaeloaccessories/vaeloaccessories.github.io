@@ -12498,22 +12498,12 @@
       "bedenler": [
         {
           "beden": "S",
-          "stok": 5,
+          "stok": 1,
           "barkod": "2362508504601"
         },
         {
-          "beden": "M",
-          "stok": 4,
-          "barkod": "2362508504595"
-        },
-        {
-          "beden": "L",
-          "stok": 4,
-          "barkod": "2362508504588"
-        },
-        {
           "beden": "XL",
-          "stok": 5,
+          "stok": 1,
           "barkod": "2362508504618"
         }
       ],
